@@ -1,59 +1,74 @@
 {
-  "fetched_at": "2026-12-24T14:32:09Z",
+  "fetched_at": "2026-12-24T20:25:56Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "michael olise",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "ahaber",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "sırrı sakık",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "umut nayir",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "india vs sri lanka",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "sibirya",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "transfer sezonu ne zaman açılıyor",
+      "title": "başak dizer",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "kaan",
+      "title": "foden",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "ösym aday işlemleri",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "isıtma",
+      "title": "hbo max",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "dezenflasyon",
+      "title": "zelal",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "200+"
     },
     {
-      "title": "MSB’den S-400 açıklaması: S-400’lerin sahipliğinden çıkma sürecini başlattık",
+      "title": "denetim",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "beşiktaş puan durumu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "sam altman",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "mükemmel anneler",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "yenibelde neresi",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Mehmet Şimşek'ten emekli maaşı açıklaması: \"Ailemde de emekliler var\"",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "'Darp' iddialarının ardından: YRP'li Suat Kılıç istifa ettiğini duyurdu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "AK Parti Sözcüsü Ömer Çelik'ten Kılıçdaroğlu'na tepki",
       "source": "google_news",
       "meta": ""
     },
@@ -63,67 +78,52 @@
       "meta": ""
     },
     {
-      "title": "Yeniden Refah'ta istifa krizi ve dayak iddiaları: \"Genel başkan yardımcılarını odaya kapatıp dövdü!\"",
+      "title": "MSB’den S-400 açıklaması: S-400’lerin sahipliğinden çıkma sürecini başlattık",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İmar yönetmeliği değişti: Cam balkonlara dört yeni şart",
+      "title": "Kıdem, GSS, borçlanma, işsizlik ödeneği: Yeni asgari ücretle birlikte hangi ödemeler değişti?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Telekulak skandalına Türkiye kılıfı",
+      "title": "Termometre dibi gördü! Sokaklarda sıra dışı çözümler devreye girdi: Güneşin üşüdüğü şehir",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Zemheri soğukları geldi, 40 gün sürecek... Yılbaşında kar yağacak mı? Prof. Dr. Orhan Şen'den açıklama",
+      "title": "Bakan Kacır: Türkiye'nin otomotiv sektörü \"Made in EU\"ya hazır",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2027 asgari ücretinin dolar karşılığı belli oldu: Enflasyon hesaba katılınca tablo değişti",
+      "title": "Merdan Yanardağ: \"TELE 1'i geri almak için elimizden geleni yapacağız\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'Casusluk' davasında ara karar: Merdan Yanardağ ev hapsiyle tahliye edildi",
+      "title": "Şam'da araç patlaması: 2 ölü, 6 yaralı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TÜSİAD Başkanı Diren'den \"Made in EU\" çağrısı",
+      "title": "Rusya'dan AB'ye misilleme: 146 kişi kara listeye alındı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Enkazdaki çocuğun kahramanlığı ortaya çıktı | Konya'daki apartmandan çarpıcı detaylar: Kurtulan vatandaş konuştu",
+      "title": "BM'de büyük güçler uzlaşamadı, tarihî bir ilk yaşandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Avrupa’da ‘evde nakit bulundurun’ çağrıları artıyor",
+      "title": "Zelenskiy'den Putin'e açık çağrı: Biz hazırız",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Rusya ile Ukrayna arasında ateşkes başladı! 48 saatlik sessizlik",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Trump’ın tek bir korkusu var: Ya Türkiye İsrail’e saldırırsa! İsrail Başbakanı’nın yüzüne: “Sakın Türkiye’yi karşına alma, buna gücün yetmez”. Araplar, İsrail savaşlarının bedelini artık ödememeli. İntihar ederler, Körfez yok olur. Türkiye’nin İsrail için bir “zaman pla",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "BM'de ilk! Guterres'in yerine gelecek isim belli oldu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Stanford: Yapay zekânın faturası 2027’de kesilecek",
+      "title": "Altında toparlanma arayışı: İşte 24 Aralık 2026 çeyrek, gram ve yarım altın satış fiyatları",
       "source": "google_news",
       "meta": ""
     },
