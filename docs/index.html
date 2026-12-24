@@ -1,0 +1,2013 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#833ab4">
+<title>Instagram Otomasyon Paneli</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23833ab4'/%3E%3Cpath d='M50 20c-16.5 0-30 13.5-30 30s13.5 30 30 30 30-13.5 30-30-13.5-30-30-30z' fill='white'/%3E%3C/svg%3e">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0f;--bg2:#121220;--card:#171825;--card2:#1e1f30;--line:#2c2e44;
+  --text:#f0f0f8;--muted:#9aa0c2;--accent:#833ab4;--accent2:#fd1d1d;
+  --good:#34d399;--warn:#fbbf24;--bad:#f87171;--pink:#e879f9;
+  --radius:18px;--shadow:0 12px 34px rgba(0,0,0,.4);
+  --grad:linear-gradient(135deg,#833ab4,#fd1d1d);
+  --grad2:linear-gradient(135deg,#4f46e3,#833ab4,#d6336c);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5f0ff;--bg2:#ffffff;--card:#ffffff;--card2:#f3f0ff;--line:#d8d4f0;
+  --text:#1a102e;--muted:#6b6b8c;--accent:#6d28d9;--accent2:#dc2626;
+  --shadow:0 8px 24px rgba(131,58,180,.12);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.5;
+  background-image:radial-gradient(1100px 520px at 8% -8%,rgba(131,58,180,.14),transparent 60%),radial-gradient(900px 480px at 108% -4%,rgba(253,29,29,.10),transparent 55%);
+  background-attachment:fixed;
+}
+[data-theme="light"] body{background-image:radial-gradient(1100px 520px at 8% -8%,rgba(131,58,180,.09),transparent 60%),radial-gradient(900px 480px at 108% -4%,rgba(220,38,38,.07),transparent 55%)}
+.hidden{display:none!important}
+a{color:var(--accent)}
+/* ---------- üst bar ---------- */
+.topbar-in{max-width:1000px;margin:0 auto;padding:14px 16px 8px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:15px;flex:none;box-shadow:0 6px 18px rgba(131,58,180,.4)}
+.brand h1{font-size:16.5px;margin:0;letter-spacing:-.2px;white-space:nowrap}
+.brand .sub{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none;transition:.2s}
+.dot.ok{background:var(--good);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.16)}
+.dot.busy{background:var(--warn);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.top-actions{display:flex;gap:8px;flex:none}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.15s;padding:0}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn.spin{animation:spin .8s linear infinite}
+/* ---------- sekmeler ---------- */
+.tabs-wrap{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+[data-theme="dark"] .tabs-wrap{background:rgba(10,10,15,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+[data-theme="light"] .tabs-wrap{background:rgba(245,240,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tabs{max-width:1000px;margin:0 auto;padding:0 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:13.5px;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.15s}
+.tab:hover{color:var(--text)}
+.tab.active{background:linear-gradient(135deg,rgba(131,58,180,.24),rgba(253,29,29,.16));color:var(--text);border-color:rgba(131,58,180,.42)}
+[data-theme="light"] .tab.active{background:linear-gradient(135deg,rgba(109,40,217,.15),rgba(220,38,38,.1))}
+/* ---------- yerleşim ---------- */
+.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 40px}
+.panel{display:none}
+.panel.active{display:block;animation:rise .22s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 2px 12px;flex-wrap:wrap}
+.panel-head h2{margin:0;font-size:19px;letter-spacing:-.3px}
+.panel-head p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-title{font-weight:700;font-size:14.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-title .spacer{flex:1}
+.hint{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.5}
+.hint b{color:var(--text);font-weight:600}
+.hint code{background:var(--card2);padding:1px 5px;border-radius:5px;font-size:11.5px;border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.banner{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);font-size:13px;margin-bottom:14px;flex-wrap:wrap}
+/* ---------- form öğeleri ---------- */
+input[type=text],input[type=password],input[type=number],input[type=time],input[type=url],select,textarea{
+  width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:12px;
+  padding:11px 13px;font:inherit;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s;min-width:0;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(131,58,180,.2)}
+textarea{resize:vertical;line-height:1.5}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace!important;font-size:12.5px!important;line-height:1.55!important}
+select option{background:var(--card);color:var(--text)}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 15px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.primary{background:var(--grad2);border-color:transparent;color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.big{padding:14px 20px;font-size:15.5px;width:100%;border-radius:14px}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad);border-color:rgba(248,113,113,.35)}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn-row .grow{flex:1}
+.check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);background:var(--card2);border-radius:12px;cursor:pointer;font-size:13.5px;font-weight:600}
+.check input{width:18px;height:18px;accent-color:var(--accent);margin:0;flex:none;padding:0}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.field.full{grid-column:1/-1}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px 14px}
+.switch-row{display:flex;flex-wrap:wrap;gap:8px}
+.switch-row .check{font-weight:600;font-size:12.5px;padding:9px 11px}
+/* ---------- seçim kartları ---------- */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:14px;padding:12px 10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s}
+.seg button small{font-weight:500;font-size:11.5px;color:var(--muted)}
+.seg button.on{border-color:var(--accent);background:linear-gradient(135deg,rgba(131,58,180,.22),rgba(253,29,29,.1));box-shadow:inset 0 0 0 1px var(--accent)}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:9px}
+.mode-card{position:relative;text-align:left;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:14px;padding:12px;cursor:pointer;font:inherit;transition:.15s;display:flex;flex-direction:column;gap:4px}
+.mode-card:hover{border-color:rgba(131,58,180,.55)}
+.mode-card .mi{font-size:20px;line-height:1.1}
+.mode-card .mt{font-weight:700;font-size:13.5px}
+.mode-card .md{font-size:11.5px;color:var(--muted);line-height:1.38}
+.mode-card.on{border-color:var(--accent);background:linear-gradient(150deg,rgba(131,58,180,.22),rgba(253,29,29,.08));box-shadow:inset 0 0 0 1px var(--accent)}
+.mode-card.on:after{content:"✓";position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--grad2);color:#0a0a0f;font-size:12px;font-weight:800;display:grid;place-items:center}
+/* ---------- rozetler ---------- */
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(131,58,180,.14);color:#c4a6ff;border:1px solid rgba(131,58,180,.28);white-space:nowrap;letter-spacing:.15px}
+[data-theme="light"] .pill{color:#5b21b6;background:rgba(109,40,217,.09)}
+.pill.good{background:rgba(52,211,153,.13);color:#5ee5b5;border-color:rgba(52,211,153,.3)}
+.pill.warn{background:rgba(251,191,36,.13);color:#fcd34d;border-color:rgba(251,191,36,.3)}
+.pill.bad{background:rgba(248,113,113,.13);color:#fca5a5;border-color:rgba(248,113,113,.3)}
+.pill.cyan{background:rgba(34,211,238,.12);color:#67e8f9;border-color:rgba(34,211,238,.28)}
+.pill.pink{background:rgba(232,121,249,.13);color:#f0abfc;border-color:rgba(232,121,249,.3)}
+.pill.muted{background:var(--card2);color:var(--muted);border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+.chip.sel{background:var(--grad2);color:#fff;border-color:transparent}
+.chip button{all:unset;cursor:pointer}
+/* ---------- listeler ---------- */
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);margin-bottom:8px}
+.row .idx{font-size:11.5px;font-weight:700;color:var(--muted);width:24px;flex:none;text-align:center}
+.row .grow{flex:1;min-width:0}
+.row .title{font-size:13.5px;font-weight:600;overflow-wrap:anywhere;line-height:1.4}
+.row .meta{font-size:11.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.row .x{border:none;background:transparent;color:var(--muted);font-size:17px;cursor:pointer;padding:4px 6px;border-radius:8px;flex:none;line-height:1}
+.row .x:hover{color:var(--bad);background:rgba(248,113,113,.1)}
+.row.used .title{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(154,160,194,.5)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:13.5px}
+.empty .big{font-size:30px;display:block;margin-bottom:6px}
+/* ---------- çalışma kutusu ---------- */
+.run-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:12px 14px;font-size:13px}
+.run-box .rt{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:3px;flex-wrap:wrap}
+.run-box a{color:var(--accent);font-weight:600;text-decoration:none}
+.run-box a:hover{text-decoration:underline}
+.spinner{width:15px;height:15px;border:2px solid rgba(131,58,180,.3);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:none;display:inline-block}
+/* ---------- hikâyeler ---------- */
+.story-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.story-title{font-size:16.5px;font-weight:800;letter-spacing:-.2px;margin:0;line-height:1.3}
+.story-premise{font-size:13px;color:var(--muted);margin:6px 0 10px;line-height:1.5}
+.ep{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:9px 12px;margin-bottom:7px}
+.ep summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep summary::-webkit-details-marker{display:none}
+.ep summary .caret{color:var(--muted);font-size:10px;transition:transform .15s}
+.ep[open] summary .caret{transform:rotate(90deg)}
+.ep .ep-body{margin-top:9px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.ep .ep-body b{color:var(--text)}
+.ep .ep-body p{margin:0 0 6px}
+details.sec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;background:var(--card2)}
+details.sec summary{cursor:pointer;font-weight:600;font-size:13px}
+details.sec[open] summary{margin-bottom:9px}
+/* ---------- geçmiş ---------- */
+.hist-item{display:flex;gap:11px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:9px}
+.hist-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none;background:rgba(131,58,180,.15);border:1px solid rgba(131,58,180,.25)}
+.hist-icon.reels{background:rgba(253,29,29,.12);border-color:rgba(253,29,29,.25)}
+.hist-main{flex:1;min-width:0}
+.hist-title{font-size:14px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.hist-meta{font-size:11.5px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center}
+.hist-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.hist-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* ---------- modal & toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(3,2,8,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:90;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:.2s}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:760px;max-height:88vh;overflow:auto;padding:18px;transform:translateY(16px);transition:.2s}
+.modal.show .modal-box{transform:none}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;position:sticky;top:-18px;background:var(--card);padding:6px 0;z-index:2}
+.modal-head h3{margin:0;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+@media(min-width:640px){.modal{align-items:center;padding:20px}.modal-box{border-radius:20px}}
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card2);margin-bottom:8px;font-size:13px;line-height:1.5}
+.sc .n{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sc .note{font-size:11.5px;color:var(--accent2);margin-top:5px;font-weight:600}
+.sc pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#11101a;color:#fff;border:1px solid var(--line);padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:100;transition:.25s;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-color:rgba(52,211,153,.55)}
+.toast.err{border-color:rgba(248,113,113,.6)}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.6}
+@media(max-width:480px){
+  .wrap{padding:12px 12px 36px}
+  .topbar-in{padding:12px 12px 6px}
+  .card{padding:14px;border-radius:16px}
+  .brand h1{font-size:15px}
+  .panel-head h2{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">📸</div>
+      <div>
+        <h1>Instagram Otomasyon</h1>
+        <div class="sub"><span class="dot" id="connDot"></span><span id="repoLabel">bağlanıyor…</span></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnRefresh" type="button" title="Verileri yenile" aria-label="Verileri yenile">↻</button>
+      <button class="icon-btn" id="btnTheme" type="button" title="Tema değiştir" aria-label="Tema değiştir">◐</button>
+    </div>
+  </div>
+</div>
+<div class="tabs-wrap">
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="produce" type="button">⚡ Üret</button>
+    <button class="tab" data-tab="queue" type="button">📋 Kuyruk</button>
+    <button class="tab" data-tab="trends" type="button">📈 Trendler</button>
+    <button class="tab" data-tab="stories" type="button">📖 Hikâyeler</button>
+    <button class="tab" data-tab="history" type="button">🕘 Geçmiş</button>
+    <button class="tab" data-tab="settings" type="button">⚙️ Ayarlar</button>
+  </nav>
+</div>
+<div class="wrap">
+  <div id="setupBanner" class="banner hidden">
+    <span>🔑 GitHub bağlantısı kurulmamış. Paneli kullanmak için kendi token'ını gir.</span>
+    <button class="btn sm primary" id="bannerGoSettings" type="button">Ayarlara git</button>
+  </div>
+
+  <!-- ================= ÜRET ================= -->
+  <section class="panel active" id="tab-produce">
+    <div class="panel-head">
+      <div><h2>Yeni video üret</h2><p>Reels veya Feed formatında içerik üret, sistem gerisini halleder.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">1 · Video türü</div>
+      <div class="seg" id="kindSeg">
+        <button data-kind="reels" class="on" type="button">📱 Reels <small>dikey · 15-90 sn</small></button>
+        <button data-kind="feed" type="button">📷 Feed <small>kare · 5-7 dk</small></button>
+      </div>
+      <div class="hint" id="scheduleHint"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">2 · İçerik türü</div>
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card on" data-mode="auto" type="button"><div class="mi">🤖</div><div class="mt">Otomatik</div><div class="md">Trend motoru karar verir; çoğunlukla gerçekçi, arada bilim kurgu.</div></button>
+        <button class="mode-card" data-mode="realistic" type="button"><div class="mi">🔬</div><div class="mt">Gerçekçi</div><div class="md">Kanıt + kaynakça zorunlu; kaynaklar açıklamada listelenir.</div></button>
+        <button class="mode-card" data-mode="fiction" type="button"><div class="mi">🚀</div><div class="mt">Hayal Ürünü</div><div class="md">Bilim kurgu, fantastik, "ya olsaydı" senaryosu.</div></button>
+        <button class="mode-card" data-mode="story" type="button"><div class="mi">📖</div><div class="mt">Hikâye Serisi</div><div class="md">Önceki bölümleri hatırlar, kaldığı yerden devam eder.</div></button>
+      </div>
+      <div class="hint" id="modeHint"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">3 · Konu</div>
+      <div class="field" id="topicField">
+        <label id="topicLbl" for="topicInput">Konu (opsiyonel)</label>
+        <textarea id="topicInput" rows="2" placeholder="Boş bırakırsan güncel trendlerden otomatik seçilir"></textarea>
+      </div>
+      <div class="hint" id="topicHint"></div>
+      <div id="storyFields" class="hidden">
+        <div class="field" style="margin-top:12px">
+          <label for="storySeriesSel">Hikâye serisi</label>
+          <select id="storySeriesSel"><option value="">En son seri — otomatik devam et</option><option value="__new">➕ Yeni seri başlat</option></select>
+        </div>
+        <div class="field" id="directiveWrap" style="margin-top:12px">
+          <label for="directiveInput">Yönlendirme (opsiyonel)</label>
+          <input type="text" id="directiveInput" placeholder="Örn: Bu bölümde kapının sırrı çözülsün" autocomplete="off">
+        </div>
+        <div class="hint" id="storyHint"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">4 · Çalıştır</div>
+      <label class="check"><input type="checkbox" id="dryRunChk"><span>Sadece üret, Instagram'a yükleme (test modu)</span></label>
+      <div class="btn-row"><button id="btnProduce" class="btn primary big" type="button">🚀 Şimdi Üret</button></div>
+      <div class="hint">Üretim genellikle 5-15 dakika sürer. Reels videoları 9:16 dikey, Feed videoları 1:1 kare formatında olur. Test modunda hiçbir şey yüklenmez, hikâye hafızası değişmez.</div>
+      <div id="runBox" class="run-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ================= KUYRUK ================= -->
+  <section class="panel" id="tab-queue">
+    <div class="panel-head"><div><h2>Konu kuyruğu</h2><p>Trend bulunamazsa veya öncelik kuyruktaysa sıradaki konular kullanılır.</p></div></div>
+    <div class="card">
+      <div class="card-title">Sıradaki konular <span class="pill muted" id="queueStats">—</span><span class="spacer"></span><span class="pill warn hidden" id="queueDirty">kaydedilmedi</span></div>
+      <div class="seg" style="margin-bottom:12px">
+        <button id="qBtnList" class="on" type="button">📋 Liste</button>
+        <button id="qBtnRaw" type="button">🧾 Ham YAML</button>
+      </div>
+      <div id="qListWrap">
+        <div class="row" style="background:transparent;border-style:dashed">
+          <input type="text" id="newTopic" placeholder="Yeni konu yaz ve Ekle'ye bas…" autocomplete="off">
+          <button class="btn sm" id="btnAddTopic" type="button">Ekle</button>
+        </div>
+        <div id="queueList"></div>
+        <div class="btn-row">
+          <button class="btn primary grow" id="btnQueueSave" type="button">💾 Kuyruğu Kaydet</button>
+          <button class="btn ghost" id="btnQueueReset" type="button">↺ Sıfırla</button>
+        </div>
+        <div class="hint">Liste olarak kaydedince <code>topics.yaml</code> yeniden yazılır (bölüm yorumları temizlenir). Yorumları korumak istersen <b>Ham YAML</b> sekmesini kullan.</div>
+      </div>
+      <div id="qRawWrap" class="hidden">
+        <textarea id="queueRaw" class="mono" rows="16" spellcheck="false"></textarea>
+        <div class="btn-row">
+          <button class="btn primary grow" id="btnQueueRawSave" type="button">💾 Ham YAML'i Kaydet</button>
+          <button class="btn ghost" id="btnQueueRawReset" type="button">↺ Sıfırla</button>
+        </div>
+        <div class="hint">YAML biçimi: <code>topics:</code> altında her satır <code>- "konu"</code>. Kaydedince panel bu dosyayı olduğu gibi repoya işler.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRENDLER ================= -->
+  <section class="panel" id="tab-trends">
+    <div class="panel-head"><div><h2>Güncel trendler</h2><p>Google Trends TR, Google Haberler TR ve Wikipedia'dan ücretsiz sinyaller.</p></div></div>
+    <div class="card">
+      <div class="card-title">Sinyaller <span class="pill muted" id="trendsMeta">—</span><span class="spacer"></span><button class="btn sm" id="btnTrendsUpdate" type="button">🔄 Şimdi Güncelle</button></div>
+      <div id="trendsRunBox" class="run-box hidden" style="margin:0 0 12px"></div>
+      <div class="chips" id="trendFilters"></div>
+      <div id="trendsList"></div>
+      <div class="hint">Bir sinyalin yanındaki <b>Kullan</b>'a basarsan konu üretim formuna taşınır. Trend güncelleme workflow'u günde 4 kez otomatik çalışır; üretim her seferinde trendleri taze çeker.</div>
+    </div>
+  </section>
+
+  <!-- ================= HİKAYELER ================= -->
+  <section class="panel" id="tab-stories">
+    <div class="panel-head">
+      <div><h2>Hikâye serileri</h2><p>Her serinin bölümleri, karakterleri ve dünya kuralları hafızada tutulur.</p></div>
+      <button class="btn sm primary" id="btnNewStory" type="button">➕ Yeni seri başlat</button>
+    </div>
+    <div id="storiesList"></div>
+  </section>
+
+  <!-- ================= GEÇMİŞ ================= -->
+  <section class="panel" id="tab-history">
+    <div class="panel-head"><div><h2>Üretim geçmişi</h2><p>Yüklenen ve test edilen videolar; senaryolara göz atabilirsin.</p></div></div>
+    <div class="card">
+      <div class="chips" id="histFilters"></div>
+      <div id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- ================= AYARLAR ================= -->
+  <section class="panel" id="tab-settings">
+    <div class="panel-head"><div><h2>Ayarlar</h2><p>Bağlantı ve hesap yapılandırması.</p></div></div>
+    <div class="card">
+      <div class="card-title">🔑 GitHub bağlantısı <span class="pill muted" id="connPill">kontrol ediliyor…</span></div>
+      <div class="form-grid">
+        <div class="field"><label for="setOwner">Depo sahibi (owner)</label><input type="text" id="setOwner" autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="setRepo">Depo adı (repo)</label><input type="text" id="setRepo" autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="setBranch">Dal (branch)</label><input type="text" id="setBranch" autocapitalize="off" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="setToken">GitHub token (fine-grained PAT)</label><input type="password" id="setToken" placeholder="github_pat_… veya ghp_…" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnSaveConn" type="button">Kaydet ve Bağlan</button>
+        <button class="btn danger ghost" id="btnClearToken" type="button">Bağlantıyı kes</button>
+      </div>
+      <div class="hint">Token yalnızca bu tarayıcıda saklanır ve sadece <code>api.github.com</code>'a gönderilir. Fine-grained token: <b>Only select repositories</b> → bu depo; izinler <b>Contents: Read and write</b>, <b>Actions: Read and write</b>, <b>Metadata: Read</b> (zorunlu). Klasik token kullanırsan <code>repo</code> + <code>workflow</code>. Oluştur: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎛️ Hesap ve yayın ayarları <span class="pill warn hidden" id="cfgDirty">kaydedilmedi</span><span class="spacer"></span><span class="pill muted" id="cfgState">—</span></div>
+      <div class="form-grid" id="cfgForm">
+        <div class="field"><label for="cfgAccountName">Hesap adı</label><input type="text" id="cfgAccountName" autocomplete="off"></div>
+        <div class="field"><label for="cfgVoice">Seslendirme sesi</label><select id="cfgVoice"><option value="tr-TR-EmelNeural">Emel — kadın, sıcak (önerilen)</option><option value="tr-TR-AhmetNeural">Ahmet — erkek, net</option></select></div>
+        <div class="field"><label for="cfgPitch">Ses tonu (pitch)</label><select id="cfgPitch"><option>-6Hz</option><option>-4Hz</option><option>-2Hz</option><option>+0Hz</option><option>+2Hz</option><option>+4Hz</option><option>+6Hz</option></select></div>
+        <div class="field"><label for="cfgRateReels">Reels konuşma hızı</label><select id="cfgRateReels"><option>+0%</option><option>+4%</option><option>+8%</option><option>+12%</option><option>+16%</option></select></div>
+        <div class="field"><label for="cfgRateFeed">Feed video konuşma hızı</label><select id="cfgRateFeed"><option>-4%</option><option>+0%</option><option>+4%</option></select></div>
+        <div class="field"><label for="cfgContentType">Varsayılan içerik türü</label><select id="cfgContentType"><option value="auto">Otomatik</option><option value="realistic">Gerçekçi (kanıt + kaynakça)</option><option value="fiction">Hayal ürünü</option><option value="story">Hikâye serisi</option></select></div>
+        <div class="field"><label for="cfgReelsSeconds">Reels hedef süresi (sn)</label><input type="number" id="cfgReelsSeconds" min="15" max="90" step="1"></div>
+        <div class="field"><label for="cfgFeedSeconds">Feed hedef süresi (sn)</label><input type="number" id="cfgFeedSeconds" min="120" max="600" step="1"></div>
+        <div class="field"><label for="cfgScifiChance">Bilim kurgu şansı (0-1)</label><input type="number" id="cfgScifiChance" min="0" max="1" step="0.05"></div>
+        <div class="field"><label for="cfgMinSources">Min. kaynak (gerçekçi)</label><input type="number" id="cfgMinSources" min="0" max="5" step="1"></div>
+        <div class="field"><label for="cfgMaxSources">Maks. kaynak (gerçekçi)</label><input type="number" id="cfgMaxSources" min="1" max="8" step="1"></div>
+        <div class="field"><label for="cfgMaxHashtags">Maks. hashtag</label><input type="number" id="cfgMaxHashtags" min="3" max="15" step="1"></div>
+        <div class="field"><label for="cfgMusicVol">Müzik seviyesi (0-1)</label><input type="number" id="cfgMusicVol" min="0" max="0.5" step="0.01"></div>
+        <div class="field"><label for="cfgStoryActive">Aktif hikâye serisi kimliği (boş = en son)</label><input type="text" id="cfgStoryActive" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+        <div class="field full"><label for="cfgDisclaimer">Hayal ürünü kurgu notu</label><input type="text" id="cfgDisclaimer" autocomplete="off"></div>
+        <div class="field full"><label for="cfgDriveFolder">Google Drive yedek klasörü</label><input type="text" id="cfgDriveFolder" autocomplete="off"></div>
+        <div class="field full"><div class="switch-row">
+          <label class="check"><input type="checkbox" id="cfgPreferTrends"><span>Trendler kuyruktan önce gelsin</span></label>
+          <label class="check"><input type="checkbox" id="cfgMusicEnabled"><span>Arka plan müziği</span></label>
+          <label class="check"><input type="checkbox" id="cfgHumanize"><span>İnsansı ses varyasyonu</span></label>
+          <label class="check"><input type="checkbox" id="cfgVoiceFx"><span>Ses işleme (EQ / kompresör)</span></label>
+          <label class="check"><input type="checkbox" id="cfgSubtitles"><span>Gömülü altyazı</span></label>
+          <label class="check"><input type="checkbox" id="cfgDriveBackup"><span>Google Drive yedeği</span></label>
+        </div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary grow" id="btnCfgSave" type="button">💾 config.yaml Kaydet</button>
+        <button class="btn ghost" id="btnCfgReload" type="button">↺ Yeniden Yükle</button>
+      </div>
+      <details class="sec" id="cfgRawSec">
+        <summary>🧾 Gelişmiş: config.yaml (ham YAML)</summary>
+        <textarea id="cfgRaw" class="mono" rows="18" spellcheck="false"></textarea>
+        <div class="hint">Ham metni düzenlersen üstteki alanlar otomatik güncellenmez; kaydettikten sonra "Yeniden Yükle" ile form tazelenir. Alanları değiştirmek de ham metni günceller; yorumlar korunur.</div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📌 Bilgi</div>
+      <div class="hint" style="margin-top:0" id="infoBox"></div>
+    </div>
+  </section>
+
+  <div class="foot" id="foot">Instagram Otomasyon Paneli · GitHub Pages üzerinde sunucusuz çalışır · veriler doğrudan GitHub deposundan okunur</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h3 id="modalTitle">Senaryo</h3><button class="icon-btn" id="modalClose" type="button" aria-label="Kapat">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ====================================================================
+   1) DURUM, YARDIMCILAR, GITHUB API, MİNİ YAML
+   ==================================================================== */
+const LS_KEY = 'ig_otomasyon_panel_v1';
+const WATCH_KEY = 'ig_otomasyon_watch_v1';
+const WORKFLOW = { reels: 'reels.yml', feed: 'feed.yml', trends: 'trends.yml' };
+const API = 'https://api.github.com';
+const DEFAULT_FICTION_DISCLAIMER = 'Bu video hayal ürünü bir kurgudur; gerçek olay, kişi ve kurumlarla ilgisi yoktur.';
+
+function readJSON(key) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+}
+function detectRepo() {
+  let owner = 'emregkhnygt', repo = 'instagram-otomasyon', branch = 'main';
+  try {
+    const host = location.hostname || '';
+    const m = host.match(/^([^.]+)\.github\.io$/i);
+    if (m) {
+      owner = m[1];
+      const seg = location.pathname.split('/').filter(Boolean);
+      if (seg.length && !seg[0].includes('.')) repo = seg[0];
+    }
+  } catch (e) { /* yoksay */ }
+  return { owner, repo, branch };
+}
+const saved = readJSON(LS_KEY) || {};
+const conn = Object.assign(detectRepo(), { token: '', theme: 'dark' }, saved);
+function saveConn() { try { localStorage.setItem(LS_KEY, JSON.stringify(conn)); } catch (e) { /* yoksay */ } }
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const state = {
+  tab: 'produce',
+  kind: 'reels',
+  mode: 'auto',
+  modeUserSet: false,
+  pendingStory: null,
+  cache: {},
+  repoInfo: null,
+  config: null, configText: null, configSha: null, configDirty: false,
+  stories: null, history: null, trends: null,
+  queue: { mode: 'list', base: [], draft: [], raw: '', rawBase: '', sha: null, dirty: false, rawDirty: false, loaded: false },
+  trendFilter: 'all', histFilter: 'all',
+  watching: {}, // workflow -> {runId, html_url, ...}
+  pollTimers: {},
+};
+
+const MODE_LABEL = { auto: 'Otomatik', realistic: 'Gerçekçi', fiction: 'Hayal Ürünü', story: 'Hikâye' };
+const MODE_HINT = {
+  auto: 'Her üretimde zar atılır: çoğunlukla gerçekçi, <code>trends.scifi_chance</code> oranında hayal ürünü (bilim kurgu) seçilir. Güncel trendler konuyu yönlendirir.',
+  realistic: 'Her önemli iddia için Wikipedia\'dan kaynaklar çekilir ve doğrulanır. Açıklamada <b>Kanıtlar</b> + <b>Kaynakça</b> listesi olur. Yeterli kaynak bulunamazsa video yine üretilir ve izleyiciye kaynak durumu açıkça yazılır.',
+  fiction: 'Bilim kurgu, fantastik veya "ya olsaydı" senaryosu; kaynak aranmaz. Açıklamaya kurgu notu eklenir, ilk sahnede "Hayal ürünü — kurgu" etiketi çıkar.',
+  story: 'Seçilen serinin önceki bölüm özetleri, kapanış kancası, karakterleri ve dünya kuralları modele otomatik verilir; hikâye kaldığı yerden devam eder. Mevcut seride konu alanı yönlendirme, yeni seride başlangıç fikri olur.',
+};
+const TOPIC_PLACEHOLDER = {
+  auto: 'Boş bırakırsan güncel trendlerden otomatik seçilir',
+  realistic: 'Boş bırakırsan güncel trendlerden otomatik seçilir (ör. Kara delikler neden bu kadar tuhaf?)',
+  fiction: 'Boş bırakırsan trendlerden bilim kurgu fikri üretilir (ör. Mars\'ta ilk şehir nasıl kurulurdu?)',
+  story: 'Yeni hikâye serisi için başlangıç fikri (ör. Haritada olmayan bir şehre giden gece treni)',
+};
+const PLACEHOLDER_TOPIC = {
+  auto: 'Konu (opsiyonel)',
+  realistic: 'Konu (opsiyonel)',
+  fiction: 'Konu (opsiyonel)',
+  story: 'Hikâye fikri / öncül (opsiyonel)',
+};
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function hasToken() { return !!(conn.token && conn.owner && conn.repo); }
+function repoFull() { return `${conn.owner}/${conn.repo}`; }
+function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+function kindLabel(kind) { return kind === 'feed' ? 'Feed' : 'Reels'; }
+function igPostUrl(videoId, type) {
+  if (!videoId) return '';
+  const slug = String(type || '').toLowerCase() === 'feed' ? 'p' : 'reel';
+  return `https://www.instagram.com/${slug}/${encodeURIComponent(videoId)}/`;
+}
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  try { return d.toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return d.toISOString().replace('T', ' ').slice(0, 16); }
+}
+function fmtDay(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  try { return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }); }
+  catch (e) { return d.toISOString().slice(0, 10); }
+}
+function timeAgo(iso) {
+  const d = new Date(iso || '');
+  if (isNaN(d.getTime())) return '';
+  const sec = Math.max(0, Math.round((Date.now() - d.getTime()) / 1000));
+  if (sec < 60) return 'az önce';
+  if (sec < 3600) return `${Math.floor(sec / 60)} dk önce`;
+  if (sec < 86400) return `${Math.floor(sec / 3600)} sa önce`;
+  return `${Math.floor(sec / 86400)} gün önce`;
+}
+function fmtDuration(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  return m ? `${m} dk ${s % 60} sn` : `${s} sn`;
+}
+let toastTimer = null;
+function toast(msg, kind = '') {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + kind;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast ' + kind; }, 3400);
+}
+function emptyBox(icon, text) {
+  return `<div class="empty"><span class="big">${icon}</span>${text}</div>`;
+}
+function needTokenBox(what) {
+  return `<div class="empty"><span class="big">🔑</span>${esc(what || 'Bu bölümü görmek için')} GitHub bağlantısı gerekli.<br><br><button class="btn sm primary" type="button" onclick="window.__igGoSettings()">Ayarlara git</button></div>`;
+}
+
+/* ---------------- GitHub API ---------------- */
+class HttpError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+async function gh(method, path, body) {
+  const headers = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (conn.token) headers['Authorization'] = 'Bearer ' + conn.token;
+  if (body !== undefined) headers['Content-Type'] = 'application/json; charset=utf-8';
+  let res;
+  try {
+    res = await fetch(API + path, {
+      method, headers, cache: 'no-store',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (e) {
+    throw new HttpError(0, 'Ağ hatası: GitHub\'a ulaşılamadı. İnternet bağlantını kontrol et.');
+  }
+  if (res.status === 204) return null;
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!res.ok) {
+    let msg = (data && data.message) || res.statusText || 'Bilinmeyen hata';
+    if (res.status === 401) msg = 'Token geçersiz veya süresi dolmuş (401). Ayarlar\'dan yeni bir token gir.';
+    else if (res.status === 403) msg = 'İzin yetersiz ya da istek limiti aşıldı (403): ' + msg;
+    else if (res.status === 404) msg = 'Bulunamadı (404): ' + msg;
+    else if (res.status === 409) msg = 'Dosya başka bir yerde değişmiş (409). Sayfayı yenileyip tekrar dene.';
+    else if (res.status === 422) msg = 'Doğrulama hatası (422): ' + msg;
+    throw new HttpError(res.status, msg);
+  }
+  return data;
+}
+
+function b64ToText(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function textToB64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+function encPath(path) { return String(path).split('/').map(encodeURIComponent).join('/'); }
+
+async function getFile(path, useCache = true) {
+  const now = Date.now();
+  const cached = state.cache[path];
+  if (useCache && cached && now - cached.at < 45000) return cached;
+  let data;
+  try {
+    data = await gh('GET', `/repos/${repoFull()}/contents/${encPath(path)}?ref=${encodeURIComponent(conn.branch || 'main')}&t=${now}`);
+  } catch (e) {
+    if (e.status === 404) {
+      const miss = { text: null, sha: null, json: null, at: now, missing: true };
+      state.cache[path] = miss;
+      return miss;
+    }
+    throw e;
+  }
+  const text = b64ToText(data.content || '');
+  let json = null;
+  if (path.endsWith('.json')) { try { json = JSON.parse(text); } catch (e) { json = null; } }
+  const entry = { text, sha: data.sha, json, at: now, size: data.size };
+  state.cache[path] = entry;
+  return entry;
+}
+async function putFile(path, text, message, sha) {
+  const body = { message, content: textToB64(text), branch: conn.branch || 'main' };
+  if (sha) body.sha = sha;
+  const res = await gh('PUT', `/repos/${repoFull()}/contents/${encPath(path)}`, body);
+  delete state.cache[path];
+  return res;
+}
+async function latestRunId(workflow) {
+  try {
+    const data = await gh('GET', `/repos/${repoFull()}/actions/workflows/${workflow}/runs?per_page=1`);
+    const runs = (data && data.workflow_runs) || [];
+    return runs.length ? runs[0].id : 0;
+  } catch (e) { return 0; }
+}
+async function getRun(runId) { return gh('GET', `/repos/${repoFull()}/actions/runs/${runId}`); }
+function dispatchWorkflow(workflow, inputs) {
+  const body = { ref: conn.branch || 'main' };
+  if (inputs && Object.keys(inputs).length) body.inputs = inputs;
+  return gh('POST', `/repos/${repoFull()}/actions/workflows/${workflow}/dispatches`, body);
+}
+
+/* ---------------- mini YAML (config.yaml / topics.yaml için) ---------------- */
+function stripYamlComment(s) {
+  let out = '', q = null;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) {
+      out += ch;
+      if (ch === '\\' && q === '"' && i + 1 < s.length) { out += s[++i]; continue; }
+      if (ch === q) q = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { q = ch; out += ch; continue; }
+    if (ch === '#' && (i === 0 || /\s/.test(s[i - 1]))) break;
+    out += ch;
+  }
+  return out;
+}
+function splitFlow(inner) {
+  const parts = []; let cur = '', q = null;
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i];
+    if (q) {
+      cur += ch;
+      if (ch === '\\' && q === '"' && i + 1 < inner.length) { cur += inner[++i]; continue; }
+      if (ch === q) q = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+    if (ch === ',') { parts.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  if (cur.trim() !== '') parts.push(cur);
+  return parts.map(p => p.trim()).filter(p => p !== '');
+}
+function yamlScalar(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (s === '') return '';
+  if (s.startsWith('[') && s.endsWith(']')) return splitFlow(s.slice(1, -1)).map(p => yamlScalar(p));
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    const q = s[0], body = s.slice(1, -1);
+    if (q === "'") return body.replace(/''/g, "'");
+    try { return JSON.parse('"' + body.replace(/\\'/g, "'") + '"'); }
+    catch (e) { return body.replace(/\\"/g, '"').replace(/\\\\/g, '\\'); }
+  }
+  if (s === 'true') return true;
+  if (s === 'false') return false;
+  if (s === 'null' || s === '~') return null;
+  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  return s;
+}
+function parseYaml(text) {
+  const rawLines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const lines = [];
+  for (const raw of rawLines) {
+    const cleaned = stripYamlComment(raw).replace(/\s+$/, '');
+    if (!cleaned.trim()) continue;
+    const trimmed = cleaned.trim();
+    if (trimmed === '---' || trimmed === '...') continue;
+    lines.push({ indent: cleaned.match(/^ */)[0].length, text: trimmed });
+  }
+  let i = 0;
+  function parseBlock(indent) {
+    if (i >= lines.length) return null;
+    const first = lines[i];
+    if (first.indent < indent) return null;
+    if (first.text.startsWith('- ') || first.text === '-') {
+      const arr = [];
+      const base = first.indent;
+      while (i < lines.length && lines[i].indent === base && (lines[i].text.startsWith('- ') || lines[i].text === '-')) {
+        const rest = lines[i].text === '-' ? '' : lines[i].text.slice(2).trim();
+        i++;
+        if (rest === '') {
+          if (i < lines.length && lines[i].indent > base) arr.push(parseBlock(lines[i].indent));
+          else arr.push(null);
+        } else arr.push(yamlScalar(rest));
+      }
+      return arr;
+    }
+    const obj = {};
+    while (i < lines.length && lines[i].indent === first.indent) {
+      const ln = lines[i];
+      if (ln.text.startsWith('- ')) break;
+      const m = ln.text.match(/^([^:]+?):(?:\s+(.*))?$/);
+      if (!m) { i++; continue; }
+      const key = m[1].trim().replace(/^["']|["']$/g, '');
+      const rest = (m[2] || '').trim();
+      i++;
+      if (rest === '') {
+        if (i < lines.length && lines[i].indent > ln.indent) obj[key] = parseBlock(lines[i].indent);
+        else obj[key] = null;
+      } else obj[key] = yamlScalar(rest);
+    }
+    return obj;
+  }
+  if (!lines.length) return null;
+  return parseBlock(lines[0].indent);
+}
+function yamlGet(obj, path) {
+  let cur = obj;
+  for (const key of String(path).split('.')) {
+    if (cur == null || typeof cur !== 'object') return undefined;
+    cur = cur[key];
+  }
+  return cur;
+}
+function formatYamlValue(value, oldRaw) {
+  if (Array.isArray(value)) {
+    return '[' + value.map(v => {
+      const s = String(v);
+      return /^[A-Za-z0-9_+-]+$/.test(s) ? s : '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+    }).join(', ') + ']';
+  }
+  if (typeof value === 'boolean' || typeof value === 'number') return String(value);
+  const s = String(value == null ? '' : value);
+  const old = String(oldRaw || '').trim();
+  const wasQuoted = (old.startsWith('"') && old.endsWith('"')) || (old.startsWith("'") && old.endsWith("'"));
+  const safeBare = /^[A-Za-z0-9_./-]+$/.test(s) && !['true', 'false', 'null', '~'].includes(s.toLowerCase()) && !/^-?\d+(\.\d+)?$/.test(s);
+  if (!wasQuoted && safeBare && s !== '') return s;
+  return '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+}
+function yamlSet(raw, path, value) {
+  const target = String(path).split('.');
+  const eol = raw.includes('\r\n') ? '\r\n' : '\n';
+  const lines = raw.split(/\r?\n/);
+  const stack = [];
+  for (let idx = 0; idx < lines.length; idx++) {
+    const line = lines[idx];
+    if (/^\s*#/.test(line) || !line.trim()) continue;
+    const m = line.match(/^(\s*)([A-Za-z0-9_.-]+):(.*)$/);
+    if (!m) continue;
+    const indent = m[1].length;
+    while (stack.length && stack[stack.length - 1].indent >= indent) stack.pop();
+    stack.push({ indent, key: m[2] });
+    if (stack.length !== target.length) continue;
+    if (stack.some((s, n) => s.key !== target[n])) continue;
+    const afterColon = m[3];
+    const stripped = stripYamlComment(afterColon);
+    const comment = afterColon.slice(stripped.length);
+    const oldVal = stripped.trim();
+    const newVal = formatYamlValue(value, oldVal);
+    lines[idx] = `${m[1]}${m[2]}: ${newVal}${comment ? '  ' + comment.trim() : ''}`;
+    return lines.join(eol);
+  }
+  console.warn('yamlSet: alan bulunamadı', path);
+  return raw;
+}
+
+/* ====================================================================
+   2) BAĞLANTI, SEKMELER, DOSYALAR, ÇALIŞMA TAKİBİ
+   ==================================================================== */
+window.__igGoSettings = () => switchTab('settings');
+window.__igDismissWatch = (key) => {
+  clearTimeout(state.pollTimers[key]);
+  delete state.watching[key];
+  saveWatching();
+  renderRunBox();
+};
+
+async function checkConn(silent) {
+  const dot = $('#connDot'), label = $('#repoLabel'), pill = $('#connPill');
+  if (!hasToken()) {
+    state.repoInfo = null;
+    dot.className = 'dot bad';
+    label.textContent = 'token yok — Ayarlar sekmesi';
+    pill.className = 'pill warn'; pill.textContent = 'bağlı değil';
+    updateBanner();
+    return false;
+  }
+  dot.className = 'dot busy';
+  label.textContent = `${repoFull()} · kontrol ediliyor…`;
+  pill.className = 'pill muted'; pill.textContent = 'kontrol ediliyor…';
+  try {
+    const repo = await gh('GET', `/repos/${repoFull()}`);
+    let login = '';
+    try { const user = await gh('GET', '/user'); login = (user && user.login) ? '@' + user.login : ''; } catch (e) { /* yoksay */ }
+    state.repoInfo = repo;
+    dot.className = 'dot ok';
+    label.textContent = `${repo.full_name || repoFull()}${repo.private ? ' · gizli' : ''}${login ? ' · ' + login : ''}`;
+    pill.className = 'pill good'; pill.textContent = 'bağlı' + (login ? ' · ' + login : '');
+    updateBanner();
+    return true;
+  } catch (e) {
+    state.repoInfo = null;
+    dot.className = 'dot bad';
+    label.textContent = 'bağlantı hatası';
+    pill.className = 'pill bad'; pill.textContent = 'hata';
+    updateBanner();
+    if (!silent) toast(e.message, 'err');
+    return false;
+  }
+}
+function updateBanner() { $('#setupBanner').classList.toggle('hidden', !!state.repoInfo); }
+
+function switchTab(name) {
+  if (!['produce', 'queue', 'trends', 'stories', 'history', 'settings'].includes(name)) name = 'produce';
+  state.tab = name;
+  $$('#tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  try { history.replaceState(null, '', '#' + name); } catch (e) { /* yoksay */ }
+  loadTab(name);
+}
+function loadTab(name) {
+  const run = {
+    produce: loadProduceTab,
+    queue: loadQueueTab,
+    trends: loadTrendsTab,
+    stories: loadStoriesTab,
+    history: loadHistoryTab,
+    settings: loadSettingsTab,
+  }[name];
+  if (run) Promise.resolve(run()).catch(e => toast(e.message || String(e), 'err'));
+}
+
+async function loadConfig(useCache = true) {
+  if (!hasToken()) return null;
+  const f = await getFile('config.yaml', useCache);
+  if (f.missing || !f.text) { state.config = null; state.configText = null; state.configSha = null; return null; }
+  state.configText = f.text;
+  state.configSha = f.sha;
+  state.config = parseYaml(f.text) || {};
+  return state.config;
+}
+async function loadStoriesFile(useCache = true) {
+  if (!hasToken()) return { stories: [] };
+  const f = await getFile('state/stories.json', useCache);
+  const data = (f.json && Array.isArray(f.json.stories)) ? f.json : { stories: [] };
+  state.stories = data;
+  return data;
+}
+async function loadHistoryFile(useCache = true) {
+  if (!hasToken()) return { videos: [], used_topics: [] };
+  const f = await getFile('state/history.json', useCache);
+  const data = (f.json && typeof f.json === 'object') ? f.json : {};
+  if (!Array.isArray(data.videos)) data.videos = [];
+  if (!Array.isArray(data.used_topics)) data.used_topics = [];
+  state.history = data;
+  return data;
+}
+
+/* ---------------- çalışma takibi (workflow_dispatch → Actions run) ---------------- */
+function loadWatching() {
+  try {
+    const w = JSON.parse(localStorage.getItem(WATCH_KEY) || '{}');
+    if (w && typeof w === 'object' && !Array.isArray(w)) state.watching = w;
+  } catch (e) { /* yoksay */ }
+}
+function saveWatching() {
+  try { localStorage.setItem(WATCH_KEY, JSON.stringify(state.watching)); } catch (e) { /* yoksay */ }
+}
+function runStatusInfo(status, conclusion) {
+  if (status !== 'completed') {
+    if (!status || ['queued', 'waiting', 'pending', 'requested'].includes(status)) return { cls: 'muted', text: 'Sırada bekliyor' };
+    return { cls: 'cyan', text: 'Üretiliyor…' };
+  }
+  const map = {
+    success: ['good', 'Tamamlandı'], failure: ['bad', 'Başarısız oldu'], cancelled: ['warn', 'İptal edildi'],
+    timed_out: ['bad', 'Zaman aşımı'], skipped: ['muted', 'Atlandı'], neutral: ['muted', 'Bitti'],
+  };
+  const m = map[conclusion] || ['muted', conclusion || 'Bitti'];
+  return { cls: m[0], text: m[1] };
+}
+function watchHtml(meta) {
+  const done = meta.status === 'completed';
+  const info = runStatusInfo(meta.status, meta.conclusion);
+  const parts = [];
+  parts.push(`<div class="rt">${done ? '' : '<span class="spinner"></span>'}<span class="pill ${info.cls}">${esc(info.text)}</span><span style="font-weight:600">${esc(meta.label || 'Üretim')}</span></div>`);
+  if (!done) {
+    const mins = meta.dispatchedAt ? Math.max(0, Math.round((Date.now() - meta.dispatchedAt) / 60000)) : 0;
+    parts.push(`<div>${meta.runId ? `GitHub'da çalışıyor · geçen süre ~${mins} dk` : 'GitHub sıraya alıyor…'}</div>`);
+  } else if (meta.conclusion === 'success') {
+    if (meta.key === 'trends') parts.push('<div>Trendler güncellendi.</div>');
+    else if (meta.dryRun) parts.push('<div>Test üretimi tamamlandı; Instagram\'a yükleme yapılmadı, hikâye hafızası değişmedi.</div>');
+    else parts.push('<div>Video üretildi ve Instagram\'a yüklendi (INSTAGRAM_VIDEO_URL yoksa yükleme atlanır, MP4 yerelde kalır). Kayıt birkaç dakika içinde <b>Geçmiş</b> sekmesine düşer.</div>');
+  } else {
+    parts.push(`<div>${esc(meta.error || 'Çalışma başarısız oldu. Ayrıntılar Actions loglarında.')}</div>`);
+  }
+  if (meta.html_url) parts.push(`<div style="margin-top:6px"><a href="${esc(safeUrl(meta.html_url))}" target="_blank" rel="noopener">Actions'ta aç →</a></div>`);
+  parts.push(`<div style="margin-top:8px"><button class="btn sm ghost" type="button" onclick="window.__igDismissWatch('${esc(meta.key || 'reels')}')">${done ? 'Kapat' : 'Takibi bırak'}</button></div>`);
+  return parts.join('');
+}
+function renderRunBox() {
+  const box = $('#runBox');
+  if (box) {
+    const meta = state.watching[state.kind];
+    if (!meta) box.classList.add('hidden');
+    else { box.classList.remove('hidden'); box.innerHTML = watchHtml(meta); }
+  }
+  const btn = $('#btnProduce');
+  if (btn) {
+    const m = state.watching[state.kind];
+    const busy = !!m && m.status !== 'completed';
+    btn.disabled = busy;
+    btn.innerHTML = busy ? '<span class="spinner"></span> Üretim sürüyor…' : '🚀 Şimdi Üret';
+  }
+  const tbox = $('#trendsRunBox');
+  const tm = state.watching.trends;
+  if (tbox) {
+    if (!tm) tbox.classList.add('hidden');
+    else { tbox.classList.remove('hidden'); tbox.innerHTML = watchHtml(tm); }
+  }
+  const tbtn = $('#btnTrendsUpdate');
+  if (tbtn) {
+    const tbusy = !!tm && tm.status !== 'completed';
+    tbtn.disabled = tbusy;
+    tbtn.innerHTML = tbusy ? '<span class="spinner"></span> Güncelleniyor…' : '🔄 Şimdi Güncelle';
+  }
+}
+function schedulePoll(key, delay) {
+  clearTimeout(state.pollTimers[key]);
+  state.pollTimers[key] = setTimeout(() => pollWorkflow(key), delay);
+}
+function watchWorkflow(key, meta) {
+  meta.key = key;
+  state.watching[key] = meta;
+  saveWatching();
+  renderRunBox();
+  schedulePoll(key, 2500);
+}
+async function pollWorkflow(key) {
+  const meta = state.watching[key];
+  if (!meta || !hasToken()) return;
+  if (meta.dispatchedAt && Date.now() - meta.dispatchedAt > 45 * 60 * 1000) {
+    meta.status = 'completed';
+    meta.conclusion = meta.conclusion || 'timed_out';
+    meta.error = meta.error || 'Takip süresi doldu (45 dk). Durumu Actions sayfasından kontrol et.';
+  }
+  const workflow = WORKFLOW[key];
+  if (meta.status !== 'completed') {
+    try {
+      if (meta.runId) {
+        const run = await getRun(meta.runId);
+        meta.status = run.status;
+        meta.conclusion = run.conclusion;
+        meta.html_url = run.html_url || meta.html_url;
+      } else {
+        const data = await gh('GET', `/repos/${repoFull()}/actions/workflows/${workflow}/runs?per_page=5`);
+        const runs = (data && data.workflow_runs) || [];
+        const found = runs.find(r => r.id > (meta.prevId || 0));
+        if (found) {
+          meta.runId = found.id; meta.status = found.status; meta.conclusion = found.conclusion; meta.html_url = found.html_url;
+        } else if (Date.now() - meta.dispatchedAt > 90000) {
+          meta.status = 'completed'; meta.conclusion = 'cancelled'; meta.error = 'Çalışma listede görünmedi. Token izinlerinde "Actions: Read and write" olduğundan emin ol.';
+          meta.html_url = `https://github.com/${repoFull()}/actions/workflows/${workflow}`;
+        }
+      }
+    } catch (e) {
+      if ([401, 403, 404].includes(e.status)) {
+        meta.status = 'completed'; meta.conclusion = 'neutral'; meta.error = e.message;
+      }
+    }
+  }
+  if (state.watching[key] !== meta) return; // bu arada kapatıldı / yeniden başlatıldı
+  saveWatching();
+  renderRunBox();
+  if (meta.status !== 'completed') {
+    schedulePoll(key, meta.runId ? 6000 : 3000);
+    return;
+  }
+  if (meta.conclusion === 'success') {
+    if (key === 'trends') {
+      delete state.cache['state/trends.json'];
+      if (state.tab === 'trends') loadTrendsTab(true);
+    } else {
+      state.cache = {};
+      if (state.tab === 'produce') { loadStoriesFile(true).then(() => { fillStorySelect(); applyProduceForm(); }).catch(() => {}); }
+      if (state.tab === 'history') loadHistoryTab(true);
+      if (state.tab === 'stories') loadStoriesTab(true);
+    }
+  }
+}
+function resumeWatching() {
+  if (!hasToken()) return;
+  for (const key of Object.keys(state.watching)) {
+    const meta = state.watching[key];
+    if (!meta || !meta.key) { delete state.watching[key]; continue; }
+    if (meta.status === 'completed') continue;
+    if (meta.dispatchedAt && Date.now() - meta.dispatchedAt > 45 * 60 * 1000) { delete state.watching[key]; continue; }
+    pollWorkflow(key);
+  }
+  saveWatching();
+  renderRunBox();
+}
+
+/* ---------------- ÜRET sekmesi ---------------- */
+function fillStorySelect() {
+  const sel = $('#storySeriesSel');
+  if (!sel) return;
+  const prev = sel.value;
+  const stories = ((state.stories && state.stories.stories) || []).slice()
+    .sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+  const opts = ['<option value="">En son seri — otomatik devam et</option>'];
+  for (const s of stories) {
+    const title = s.title || s.premise || s.id;
+    const n = (s.episodes || []).length;
+    opts.push(`<option value="${esc(s.id)}">${esc(title)} — ${n} bölüm · sıradaki: Bölüm ${n + 1}</option>`);
+  }
+  opts.push('<option value="__new">➕ Yeni seri başlat</option>');
+  sel.innerHTML = opts.join('');
+  if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+}
+function storyHintText() {
+  const stories = ((state.stories && state.stories.stories) || []).slice()
+    .sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+  const selVal = $('#storySeriesSel').value;
+  if (selVal === '__new') {
+    return 'Yeni seri: ilk bölüm yazılır; karakterler, dünya kuralları ve kapanış kancası <code>state/stories.json</code> dosyasına kaydedilir. Sonraki bölümler otomatik devam eder.';
+  }
+  const series = selVal ? stories.find(s => s.id === selVal) : stories[0];
+  if (!series) {
+    return 'Henüz kayıtlı hikâye serisi yok. Bu ilk bölüm yeni bir seri başlatır; konu alanına başlangıç fikrini yazabilirsin.';
+  }
+  const eps = (series.episodes || []).slice().sort((a, b) => Number(a.number || 0) - Number(b.number || 0));
+  const last = eps[eps.length - 1];
+  const nextNo = last ? Number(last.number || eps.length) + 1 : 1;
+  const title = series.title || series.premise || series.id;
+  let html = `Devam edecek seri: <b>${esc(title)}</b> · sıradaki <b>Bölüm ${nextNo}</b>`;
+  if (last) {
+    html += `<br>Önceki bölüm: <b>B${esc(last.number)} — ${esc(last.title || '')}</b>`;
+    if (last.ending_hook) html += `<br>Kaldığı kanca: "${esc(String(last.ending_hook).slice(0, 170))}${String(last.ending_hook).length > 170 ? '…' : ''}"`;
+  } else {
+    html += '<br>Bu serinin henüz yayınlanmış bölümü yok; ilk bölüm yazılacak.';
+  }
+  return html;
+}
+function applyProduceForm() {
+  $$('#kindSeg button').forEach(b => b.classList.toggle('on', b.dataset.kind === state.kind));
+  $$('#modeGrid .mode-card').forEach(b => b.classList.toggle('on', b.dataset.mode === state.mode));
+  const mh = $('#modeHint');
+  if (mh) mh.innerHTML = MODE_HINT[state.mode] || '';
+  const isStory = state.mode === 'story';
+  const selVal = $('#storySeriesSel') ? $('#storySeriesSel').value : '';
+  const isNew = isStory && (selVal === '__new' || (!selVal && !(((state.stories && state.stories.stories) || []).length)));
+  $('#storyFields').classList.toggle('hidden', !isStory);
+  $('#topicField').classList.toggle('hidden', isStory && !isNew);
+  $('#directiveWrap').classList.toggle('hidden', !isStory || isNew);
+  const lbl = $('#topicLbl'), ta = $('#topicInput');
+  if (isStory && isNew) {
+    lbl.textContent = 'Yeni hikâye serisi fikri (opsiyonel)';
+    ta.placeholder = TOPIC_PLACEHOLDER.story;
+    const ti = $('#topicHint'); if (ti) ti.textContent = MODE_HINT.story;
+  } else if (isStory) {
+    $('#directiveInput').placeholder = 'Örn: Bu bölümde kapının sırrı çözülsün (boş = kendi akışında devam)';
+    const ti = $('#topicHint'); if (ti) ti.textContent = '';
+  } else {
+    lbl.textContent = PLACEHOLDER_TOPIC[state.mode];
+    ta.placeholder = TOPIC_PLACEHOLDER[state.mode];
+    const ti = $('#topicHint'); if (ti) ti.textContent = '';
+  }
+  if (isStory) $('#storyHint').innerHTML = storyHintText();
+}
+function renderScheduleHint() {
+  const el = $('#scheduleHint');
+  if (!el) return;
+  if (state.kind === 'reels') {
+    el.innerHTML = '⏰ Otomatik: <b>her gün 09:00</b> (İstanbul) çalışır ve Reels üretilir. Instagram\'da zamanlanmış yayın olmadığı için video üretildiği anda yayınlanır; elle tetiklersen iş hemen kuyruğa alınır.';
+  } else {
+    el.innerHTML = '⏰ Otomatik: <b>Çarşamba ve Cumartesi 14:00</b> (İstanbul) çalışır ve Feed videosu üretilir. Instagram\'da zamanlanmış yayın olmadığı için video üretildiği anda yayınlanır; elle tetiklersen iş hemen kuyruğa alınır.';
+  }
+}
+function applyConfigDefaults() {
+  if (!state.config || state.modeUserSet) return;
+  const t = String(yamlGet(state.config, 'content.type') || 'auto').toLowerCase();
+  if (['auto', 'realistic', 'fiction', 'story'].includes(t) && t !== state.mode) state.mode = t;
+}
+async function loadProduceTab() {
+  if (hasToken()) {
+    try { await Promise.all([loadConfig(), loadStoriesFile()]); } catch (e) { toast(e.message, 'err'); }
+  }
+  applyConfigDefaults();
+  fillStorySelect();
+  if (state.pendingStory) {
+    const sel = $('#storySeriesSel');
+    const val = state.pendingStory;
+    if (sel && (val === '__new' || Array.from(sel.options).some(o => o.value === val))) sel.value = val;
+    state.pendingStory = null;
+  }
+  applyProduceForm();
+  renderScheduleHint();
+  renderRunBox();
+}
+function buildInputs() {
+  const topic = $('#topicInput').value.trim();
+  const directive = $('#directiveInput').value.trim();
+  const inputs = {
+    kind: state.kind,
+    topic: '', content_type: state.mode, series: '', directive: '',
+    dry_run: $('#dryRunChk').checked ? 'true' : 'false',
+  };
+  if (state.mode === 'story') {
+    const sel = $('#storySeriesSel').value;
+    const hasStories = ((state.stories && state.stories.stories) || []).length > 0;
+    if (sel === '__new' || (!sel && !hasStories)) {
+      inputs.series = 'new';
+      inputs.topic = topic;
+    } else {
+      inputs.series = sel;
+      inputs.directive = directive;
+    }
+  } else {
+    inputs.topic = topic;
+  }
+  return inputs;
+}
+function describeDispatch(inputs) {
+  const kindTxt = kindLabel(state.kind);
+  const modeTxt = MODE_LABEL[state.mode] || state.mode;
+  let detail = inputs.topic;
+  if (!detail && state.mode === 'story') detail = inputs.series === 'new' ? 'yeni hikâye serisi' : 'hikâye devamı';
+  if (!detail) detail = inputs.series && state.mode === 'story' ? 'hikâye devamı' : 'otomatik konu';
+  if (detail.length > 44) detail = detail.slice(0, 43) + '…';
+  return `${kindTxt} · ${modeTxt} · ${detail}${inputs.dry_run === 'true' ? ' · test' : ''}`;
+}
+async function onProduceClick() {
+  if (!hasToken()) { toast('Önce Ayarlar\'dan GitHub bağlantısını kur', 'err'); switchTab('settings'); return; }
+  if ($('#btnProduce').disabled) return;
+  const key = state.kind;
+  const workflow = WORKFLOW[key];
+  const inputs = buildInputs();
+  const btn = $('#btnProduce');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Başlatılıyor…';
+  try {
+    const prevId = await latestRunId(workflow);
+    await dispatchWorkflow(workflow, inputs);
+    toast('Üretim başlatıldı 🚀', 'ok');
+    watchWorkflow(key, {
+      workflow, kind: key, mode: state.mode, dryRun: inputs.dry_run === 'true',
+      dispatchedAt: Date.now(), prevId, runId: 0, label: describeDispatch(inputs),
+    });
+    if (inputs.dry_run !== 'true') {
+      $('#topicInput').value = '';
+      $('#directiveInput').value = '';
+    }
+  } catch (e) {
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Şimdi Üret';
+    toast(e.message, 'err');
+  }
+}
+
+/* ====================================================================
+   3) KUYRUK (topics.yaml) ve TRENDLER (state/trends.json)
+   ==================================================================== */
+const TOPICS_HEADER = [
+  '# ============================================================',
+  '#  Instagram Konu Kuyruğu',
+  '#  Trend motoru açıkken sistem önce güncel trendlerden konu seçer.',
+  '#  Bu liste yedek ve manuel seçim içindir (panelden düzenlenebilir).',
+  '#  Manuel üretim: panelde konuyu yaz ya da GitHub\'da Actions > Run workflow.',
+  '# ============================================================',
+  '',
+  'topics:',
+  '',
+].join('\n');
+
+function normTopic(t) { return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function serializeTopics(items) {
+  const body = items.map(t => '  - "' + String(t).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"').join('\n');
+  return TOPICS_HEADER + body + (body ? '\n' : '');
+}
+function queueUsedSet() {
+  return new Set(((state.history && state.history.used_topics) || []).map(normTopic));
+}
+function queueStatsUpdate() {
+  const q = state.queue;
+  const used = queueUsedSet();
+  const unused = q.draft.filter(t => !used.has(normTopic(t))).length;
+  $('#queueStats').textContent = `${q.draft.length} konu · ${unused} kullanılmamış`;
+}
+function renderQueueList() {
+  const q = state.queue;
+  const used = queueUsedSet();
+  const list = $('#queueList');
+  if (!q.draft.length) {
+    list.innerHTML = emptyBox('📭', 'Kuyruk boş. Yukarıdan yeni konu ekleyebilirsin.');
+  } else {
+    list.innerHTML = q.draft.map((t, i) => {
+      const isUsed = used.has(normTopic(t));
+      return `<div class="row${isUsed ? ' used' : ''}"><div class="idx">${i + 1}</div>` +
+        `<div class="grow"><div class="title">${esc(t)}</div>${isUsed ? '<div class="meta">daha önce kullanıldı — sıra atlanır</div>' : ''}</div>` +
+        `<button class="x" type="button" data-remove="${i}" title="Kaldır" aria-label="Kaldır">✕</button></div>`;
+    }).join('');
+  }
+  queueStatsUpdate();
+  updateQueueModeUi();
+}
+function updateQueueModeUi() {
+  const q = state.queue;
+  const listMode = q.mode === 'list';
+  $('#qBtnList').classList.toggle('on', listMode);
+  $('#qBtnRaw').classList.toggle('on', !listMode);
+  $('#qListWrap').classList.toggle('hidden', !listMode);
+  $('#qRawWrap').classList.toggle('hidden', listMode);
+  $('#queueDirty').classList.toggle('hidden', !(q.dirty || q.rawDirty));
+  const saveList = $('#btnQueueSave');
+  if (saveList) { saveList.disabled = !q.dirty; saveList.innerHTML = '💾 Kuyruğu Kaydet'; }
+  const saveRaw = $('#btnQueueRawSave');
+  if (saveRaw) { saveRaw.disabled = !q.rawDirty; saveRaw.innerHTML = '💾 Ham YAML\'i Kaydet'; }
+}
+async function loadQueueTab(force = false) {
+  const list = $('#queueList');
+  if (!hasToken()) {
+    list.innerHTML = needTokenBox('Konu kuyruğunu düzenlemek için');
+    $('#queueStats').textContent = '—';
+    updateQueueModeUi();
+    return;
+  }
+  try {
+    const [f] = await Promise.all([getFile('topics.yaml', !force), loadHistoryFile(!force)]);
+    const text = f.missing ? '' : (f.text || '');
+    let topics = [];
+    if (text) {
+      try {
+        const parsed = parseYaml(text);
+        if (parsed && Array.isArray(parsed.topics)) topics = parsed.topics.map(t => String(t));
+      } catch (e) { topics = []; }
+    }
+    const q = state.queue;
+    q.base = topics; q.draft = topics.slice();
+    q.sha = f.sha || null;
+    q.rawBase = text || TOPICS_HEADER;
+    q.raw = q.rawBase;
+    q.dirty = false; q.rawDirty = false; q.loaded = true;
+    $('#queueRaw').value = q.raw;
+    renderQueueList();
+  } catch (e) {
+    list.innerHTML = emptyBox('⚠️', esc(e.message));
+    toast(e.message, 'err');
+  }
+}
+function addQueueTopic() {
+  const inp = $('#newTopic');
+  const val = inp.value.replace(/\s+/g, ' ').trim();
+  if (!val) { inp.focus(); return; }
+  const q = state.queue;
+  if (!q.loaded) { toast('Kuyruk henüz yüklenmedi', ''); return; }
+  if (q.draft.some(t => normTopic(t) === normTopic(val))) { toast('Bu konu zaten kuyrukta', ''); return; }
+  q.draft.push(val);
+  q.dirty = true;
+  inp.value = '';
+  renderQueueList();
+  toast('Konu listeye eklendi — kaydetmeyi unutma', '');
+  inp.focus();
+}
+async function saveQueueList() {
+  const q = state.queue;
+  if (!hasToken()) { toast('Önce GitHub bağlantısını kur', 'err'); return; }
+  if (!q.dirty) return;
+  const btn = $('#btnQueueSave');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Kaydediliyor…';
+  try {
+    const text = serializeTopics(q.draft);
+    const res = await putFile('topics.yaml', text, 'chore(instagram): konu kuyruğu panelden güncellendi', q.sha);
+    q.sha = (res && res.content && res.content.sha) || q.sha;
+    q.base = q.draft.slice(); q.dirty = false;
+    q.rawBase = text; q.raw = text; q.rawDirty = false;
+    $('#queueRaw').value = text;
+    toast('Kuyruk kaydedildi ✅', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+    if (e.status === 409) loadQueueTab(true);
+  }
+  renderQueueList();
+}
+async function saveQueueRaw() {
+  const q = state.queue;
+  if (!hasToken()) { toast('Önce GitHub bağlantısını kur', 'err'); return; }
+  q.raw = $('#queueRaw').value;
+  let parsed = null;
+  try { parsed = parseYaml(q.raw); } catch (e) { parsed = null; }
+  if (!parsed || !Array.isArray(parsed.topics)) {
+    toast('YAML geçersiz: "topics:" altında bir liste olmalı (ör. - "Konu")', 'err');
+    return;
+  }
+  const btn = $('#btnQueueRawSave');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Kaydediliyor…';
+  try {
+    const res = await putFile('topics.yaml', q.raw, 'chore(instagram): konu kuyruğu (ham YAML) panelden güncellendi', q.sha);
+    q.sha = (res && res.content && res.content.sha) || q.sha;
+    q.rawBase = q.raw; q.rawDirty = false;
+    q.base = parsed.topics.map(t => String(t)); q.draft = q.base.slice(); q.dirty = false;
+    $('#queueRaw').value = q.raw;
+    toast('topics.yaml kaydedildi ✅', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+  renderQueueList();
+}
+
+/* ---------------- trendler ---------------- */
+const TREND_SOURCES = {
+  google_trends: { label: 'Google Trends', icon: '🔥', cls: 'warn' },
+  google_news: { label: 'Haberler', icon: '📰', cls: '' },
+  wikipedia: { label: 'Wikipedia', icon: '📚', cls: 'cyan' },
+};
+async function loadTrendsTab(force = false) {
+  if (!hasToken()) {
+    state.trends = { signals: [] };
+    renderTrends();
+    renderRunBox();
+    return;
+  }
+  try {
+    const f = await getFile('state/trends.json', !force);
+    state.trends = (f.json && Array.isArray(f.json.signals)) ? f.json : { signals: [] };
+    state.trendFilter = state.trendFilter || 'all';
+    renderTrends();
+  } catch (e) {
+    $('#trendsList').innerHTML = emptyBox('⚠️', esc(e.message));
+    toast(e.message, 'err');
+  }
+  renderRunBox();
+}
+function renderTrends() {
+  const data = state.trends || { signals: [] };
+  const signals = Array.isArray(data.signals) ? data.signals : [];
+  const meta = $('#trendsMeta');
+  const list = $('#trendsList');
+  const filters = $('#trendFilters');
+  if (!hasToken()) {
+    meta.textContent = '—';
+    filters.innerHTML = '';
+    list.innerHTML = needTokenBox('Trendleri görmek için');
+    return;
+  }
+  meta.textContent = signals.length ? `${signals.length} sinyal · ${fmtDate(data.fetched_at)}` : 'veri yok';
+  const active = state.trendFilter || 'all';
+  if (active !== 'all' && !signals.some(s => s.source === active)) state.trendFilter = 'all';
+  const counts = {};
+  for (const s of signals) counts[s.source] = (counts[s.source] || 0) + 1;
+  const chips = [`<button class="chip${state.trendFilter === 'all' ? ' sel' : ''}" type="button" data-src="all">Tümü (${signals.length})</button>`];
+  for (const src of Object.keys(TREND_SOURCES)) {
+    if (!counts[src]) continue;
+    chips.push(`<button class="chip${state.trendFilter === src ? ' sel' : ''}" type="button" data-src="${src}">${TREND_SOURCES[src].icon} ${TREND_SOURCES[src].label} (${counts[src]})</button>`);
+  }
+  filters.innerHTML = signals.length ? chips.join('') : '';
+  if (!signals.length) {
+    list.innerHTML = emptyBox('📡', 'Henüz trend verisi yok. "Şimdi Güncelle" ile çekebilirsin.');
+    return;
+  }
+  const rows = [];
+  signals.forEach((s, idx) => {
+    if (state.trendFilter !== 'all' && s.source !== state.trendFilter) return;
+    const info = TREND_SOURCES[s.source] || { label: s.source || 'Diğer', icon: '•', cls: 'muted' };
+    rows.push(
+      `<div class="row"><div class="idx">${rows.length + 1}</div>` +
+      `<div class="grow"><div class="title">${esc(s.title)}</div>` +
+      `<div class="meta"><span class="pill ${info.cls}">${info.icon} ${esc(info.label)}</span>${s.meta ? ' ' + esc(s.meta) : ''}</div></div>` +
+      `<button class="btn sm" type="button" data-use="${idx}">Kullan</button></div>`
+    );
+  });
+  list.innerHTML = rows.join('') || emptyBox('🔍', 'Bu kaynakta sinyal yok.');
+}
+function useTrendTopic(title) {
+  state.mode = 'realistic';
+  state.modeUserSet = true;
+  switchTab('produce');
+  fillStorySelect();
+  applyProduceForm();
+  const ta = $('#topicInput');
+  if (ta) { ta.value = title; if (ta.scrollIntoView) setTimeout(() => { try { ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus(); } catch (e) { /* yoksay */ } }, 80); }
+  toast('Konu forma eklendi (gerçekçi mod)', 'ok');
+}
+async function onTrendsUpdate() {
+  if (!hasToken()) { toast('Önce GitHub bağlantısını kur', 'err'); switchTab('settings'); return; }
+  const btn = $('#btnTrendsUpdate');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Başlatılıyor…';
+  try {
+    const prevId = await latestRunId(WORKFLOW.trends);
+    await dispatchWorkflow(WORKFLOW.trends, {});
+    toast('Trend güncelleme başlatıldı', 'ok');
+    watchWorkflow('trends', {
+      workflow: WORKFLOW.trends, key: 'trends', dispatchedAt: Date.now(), prevId, runId: 0,
+      label: 'Trend güncelleme',
+    });
+  } catch (e) {
+    toast(e.message, 'err');
+    renderRunBox();
+  }
+}
+
+/* ====================================================================
+   4) HİKÂYELER, GEÇMİŞ, SENARYO GÖRÜNTÜLEYİCİ
+   ==================================================================== */
+async function loadStoriesTab(force = false) {
+  if (!hasToken()) {
+    state.stories = { stories: [] };
+    renderStories();
+    return;
+  }
+  try {
+    await loadStoriesFile(!force);
+    renderStories();
+  } catch (e) {
+    $('#storiesList').innerHTML = emptyBox('⚠️', esc(e.message));
+    toast(e.message, 'err');
+  }
+}
+function episodeHtml(ep) {
+  const n = ep.number;
+  const title = ep.title || `Bölüm ${n}`;
+  const kindTxt = ep.kind === 'feed' ? '📷 Feed' : '📱 Reels';
+  let body = '';
+  if (ep.summary) body += `<p><b>Özet:</b> ${esc(ep.summary)}</p>`;
+  if (ep.ending_hook) body += `<p><b>Kapanış kancası:</b> ${esc(ep.ending_hook)}</p>`;
+  if (Array.isArray(ep.continuity_notes) && ep.continuity_notes.length) {
+    body += `<p><b>Süreklilik notları:</b> ${ep.continuity_notes.map(esc).join(' · ')}</p>`;
+  }
+  if (ep.duration_seconds) body += `<p><b>Süre:</b> ${esc(fmtDuration(ep.duration_seconds))}</p>`;
+  if (ep.publish_at_utc) body += `<p><b>Yayın:</b> ${esc(fmtDate(ep.publish_at_utc))}</p>`;
+  if (!body) body = '<p>Bu bölüm için ek bilgi kaydedilmemiş.</p>';
+  const links = [];
+  const epUrl = igPostUrl(ep.video_id, ep.kind);
+  if (epUrl) links.push(`<a class="btn sm ghost" href="${esc(epUrl)}" target="_blank" rel="noopener">▶ Instagram</a>`);
+  if (ep.archive_path) links.push(`<button class="btn sm ghost" type="button" data-viewscript="${esc(ep.archive_path)}">📄 Senaryoyu gör</button>`);
+  if (links.length) body += `<div class="btn-row" style="margin-top:8px">${links.join('')}</div>`;
+  return `<details class="ep"><summary><span class="caret">▶</span><span class="pill cyan">B${esc(n)}</span><span>${esc(title)}</span>` +
+    `<span class="pill muted">${kindTxt}</span><span class="pill muted">${esc(timeAgo(ep.created_at) || fmtDay(ep.publish_at_utc || ep.created_at))}</span></summary>` +
+    `<div class="ep-body">${body}</div></details>`;
+}
+function storyCardHtml(s) {
+  const title = s.title || 'İsimsiz Seri';
+  const premise = s.premise || '';
+  const eps = (s.episodes || []).slice().sort((a, b) => Number(a.number || 0) - Number(b.number || 0));
+  const last = eps[eps.length - 1];
+  const chars = (s.characters || []).filter(c => c && c.name);
+  const facts = (s.world_facts || []).filter(Boolean);
+  const nextNo = last ? Math.max(Number(last.number || eps.length), eps.length) + 1 : 1;
+  const firstKind = (last && last.kind) || s.first_kind || 'reels';
+  const h = [];
+  h.push('<div class="card">');
+  h.push(`<div class="story-head"><div style="min-width:0;flex:1"><h3 class="story-title">📖 ${esc(title)}</h3>`);
+  h.push(`<div class="hist-badges"><span class="pill cyan">${eps.length} bölüm</span><span class="pill">Sıradaki: Bölüm ${nextNo}</span>`);
+  h.push(`<span class="pill muted">${firstKind === 'feed' ? '📷 Feed' : '📱 Reels'}</span><span class="pill muted">Güncelleme: ${esc(timeAgo(s.updated_at) || fmtDay(s.updated_at))}</span></div></div></div>`);
+  if (premise) h.push(`<div class="story-premise">${esc(premise)}</div>`);
+  if (chars.length) {
+    h.push('<div class="chips">' + chars.map(c => `<span class="chip">👤 ${esc(c.name)}${c.role ? ' · ' + esc(c.role) : ''}${c.trait ? ' · ' + esc(c.trait) : ''}</span>`).join('') + '</div>');
+  }
+  if (eps.length) h.push('<div style="margin-top:10px">' + eps.slice().reverse().map(episodeHtml).join('') + '</div>');
+  else h.push('<div class="hint">Bu serinin henüz bölümü yok — ilk bölümü üretmek için aşağıdaki butona bas.</div>');
+  if (facts.length) {
+    h.push(`<details class="sec"><summary>🌍 Dünya kuralları (${facts.length})</summary><ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6">` +
+      facts.map(f => `<li>${esc(f)}</li>`).join('') + '</ul></details>');
+  }
+  h.push(`<div class="btn-row"><button class="btn primary grow" type="button" data-continue="${esc(s.id)}" data-kind="${esc(firstKind)}">▶ Seriyi devam ettir — Bölüm ${nextNo}</button></div>`);
+  h.push('</div>');
+  return h.join('');
+}
+function renderStories() {
+  const wrap = $('#storiesList');
+  if (!hasToken()) { wrap.innerHTML = needTokenBox('Hikâye serilerini görmek için'); return; }
+  const stories = ((state.stories && state.stories.stories) || []).slice()
+    .sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+  if (!stories.length) {
+    wrap.innerHTML = `<div class="card">${emptyBox('📖', 'Henüz hikâye serisi yok.<br>İlk bölümü üretmek için yukarıdaki <b>➕ Yeni seri başlat</b> butonuna bas.')}</div>`;
+    return;
+  }
+  wrap.innerHTML = stories.map(storyCardHtml).join('');
+}
+function startStoryFlow(seriesId, kind) {
+  state.mode = 'story';
+  state.modeUserSet = true;
+  if (kind) state.kind = kind === 'feed' ? 'feed' : 'reels';
+  state.pendingStory = seriesId || '__new';
+  switchTab('produce');
+  toast(seriesId === '__new' ? 'Yeni hikâye serisi — fikri yazıp üretebilirsin' : 'Hikâye serisi seçildi — yönlendirme ekleyip üretebilirsin', 'ok');
+}
+
+/* ---------------- geçmiş ---------------- */
+async function loadHistoryTab(force = false) {
+  if (!hasToken()) {
+    state.history = { videos: [], used_topics: [] };
+    renderHistory();
+    return;
+  }
+  try {
+    await loadHistoryFile(!force);
+    renderHistory();
+  } catch (e) {
+    $('#historyList').innerHTML = emptyBox('⚠️', esc(e.message));
+    toast(e.message, 'err');
+  }
+}
+function histItemHtml(v) {
+  const isFeed = v.type === 'feed' || v.kind === 'feed';
+  const mode = String(v.mode || 'realistic');
+  const modeBadge = {
+    realistic: '<span class="pill good">🔬 Gerçekçi</span>',
+    fiction: '<span class="pill pink">🚀 Hayal ürünü</span>',
+    story: '<span class="pill cyan">📖 Hikâye</span>',
+  }[mode] || `<span class="pill muted">${esc(mode)}</span>`;
+  const title = v.title || v.topic || 'Başlıksız video';
+  const badges = [];
+  badges.push(`<span class="pill">${isFeed ? '📷 Feed' : '📱 Reels'}</span>`);
+  badges.push(modeBadge);
+  if (v.dry_run) badges.push('<span class="pill warn">🧪 Test</span>');
+  else if (v.video_id) badges.push('<span class="pill good">✅ Instagram\'da yayınlandı</span>');
+  else badges.push('<span class="pill muted">📁 Yerelde hazır</span>');
+  if (v.story && v.story.episode_number) badges.push(`<span class="pill cyan">Bölüm ${esc(v.story.episode_number)}</span>`);
+  if (mode === 'realistic' && v.sources_count) badges.push(`<span class="pill muted">📚 ${esc(v.sources_count)} kaynak</span>`);
+  const metaBits = [];
+  if (v.topic) metaBits.push(esc(v.topic.length > 90 ? v.topic.slice(0, 89) + '…' : v.topic));
+  if (v.publish_at_utc) metaBits.push('🗓 ' + esc(fmtDate(v.publish_at_utc)));
+  if (v.duration_seconds) metaBits.push('⏱ ' + esc(fmtDuration(v.duration_seconds)));
+  const links = [];
+  const url = safeUrl(v.url) || igPostUrl(v.video_id, v.type || v.kind);
+  if (url) links.push(`<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">▶ Instagram</a>`);
+  if (v.archive_path && /^state\/archive\/[A-Za-z0-9._-]+\.json$/.test(String(v.archive_path))) {
+    links.push(`<button class="btn sm ghost" type="button" data-viewscript="${esc(v.archive_path)}">📄 Senaryo &amp; açıklama</button>`);
+  }
+  if (safeUrl(v.drive_link)) links.push(`<a class="btn sm ghost" href="${esc(safeUrl(v.drive_link))}" target="_blank" rel="noopener">☁ Drive yedeği</a>`);
+  return `<div class="hist-item"><div class="hist-icon${isFeed ? ' long' : ''}">${isFeed ? '📷' : '📱'}</div><div class="hist-main">` +
+    `<div class="hist-title">${esc(title)}</div>` +
+    `<div class="hist-meta">${metaBits.join('<span style="opacity:.45">•</span>')}</div>` +
+    `<div class="hist-badges">${badges.join('')}</div>` +
+    (links.length ? `<div class="hist-links">${links.join('')}</div>` : '') +
+    '</div></div>';
+}
+function renderHistory() {
+  const list = $('#historyList');
+  const filters = $('#histFilters');
+  if (!hasToken()) { filters.innerHTML = ''; list.innerHTML = needTokenBox('Üretim geçmişini görmek için'); return; }
+  const videos = ((state.history && state.history.videos) || []).slice().reverse();
+  const counts = { all: videos.length, reels: 0, feed: 0 };
+  for (const v of videos) { if (v.type === 'feed') counts.feed++; else counts.reels++; }
+  const active = state.histFilter || 'all';
+  const defs = [['all', `Tümü (${counts.all})`], ['reels', `📱 Reels (${counts.reels})`], ['feed', `📷 Feed (${counts.feed})`]];
+  filters.innerHTML = defs.map(([k, label]) => `<button class="chip${active === k ? ' sel' : ''}" type="button" data-hf="${k}">${label}</button>`).join('');
+  const filtered = videos.filter(v => active === 'all' || (active === 'feed' ? v.type === 'feed' : v.type !== 'feed'));
+  if (!filtered.length) {
+    list.innerHTML = emptyBox('🎬', videos.length ? 'Bu filtrede kayıt yok.' : 'Henüz üretim kaydı yok. İlk videonu <b>Üret</b> sekmesinden başlatabilirsin.');
+    return;
+  }
+  list.innerHTML = filtered.map(histItemHtml).join('');
+}
+
+/* ---------------- senaryo görüntüleyici (modal) ---------------- */
+function openModal(title, html) {
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = html;
+  $('#modal').classList.add('show');
+  $('#modal').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const box = $('#modal .modal-box');
+  if (box) box.scrollTop = 0;
+}
+function closeModal() {
+  $('#modal').classList.remove('show');
+  $('#modal').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+function renderScriptBundle(b) {
+  const parts = [];
+  const pills = [];
+  if (b.kind) pills.push(`<span class="pill">${b.kind === 'feed' ? '📷 Feed' : '📱 Reels'}</span>`);
+  if (b.mode) pills.push(`<span class="pill cyan">${esc(MODE_LABEL[b.mode] || b.mode)}</span>`);
+  if (b.duration_seconds) pills.push(`<span class="pill muted">⏱ ${esc(fmtDuration(b.duration_seconds))}</span>`);
+  if (b.publish_at_utc) pills.push(`<span class="pill muted">🗓 ${esc(fmtDate(b.publish_at_utc))}</span>`);
+  const postUrl = safeUrl(b.instagram_url) || igPostUrl(b.video_id, b.kind);
+  if (postUrl) pills.push(`<a class="pill good" href="${esc(postUrl)}" target="_blank" rel="noopener">▶ Instagram</a>`);
+  if (pills.length) parts.push(`<div class="hist-badges" style="margin:0 0 10px">${pills.join('')}</div>`);
+  if (b.topic) parts.push(`<div class="hint" style="margin:0 0 10px">Konu: <b>${esc(b.topic)}</b>${b.trend_ref ? ` · Trend: ${esc(b.trend_ref)}` : ''}</div>`);
+  if (b.description) parts.push(`<div class="sc"><div class="n">📝 AÇIKLAMA</div><pre>${esc(b.description)}</pre></div>`);
+  if (Array.isArray(b.hashtags) && b.hashtags.length) parts.push(`<div class="sc"><div class="n">#️⃣ HASHTAGLER</div><pre>${esc(b.hashtags.join(' '))}</pre></div>`);
+  const st = b.story;
+  if (st && typeof st === 'object') {
+    let html = '';
+    if (st.series_title) html += `<p><b>Seri:</b> ${esc(st.series_title)} · <b>Bölüm:</b> ${esc(st.episode_number || '?')}${st.episode_title ? ' — ' + esc(st.episode_title) : ''}</p>`;
+    if (st.summary) html += `<p><b>Özet:</b> ${esc(st.summary)}</p>`;
+    if (st.ending_hook) html += `<p><b>Kanca:</b> ${esc(st.ending_hook)}</p>`;
+    if (Array.isArray(st.continuity_notes) && st.continuity_notes.length) html += `<p><b>Süreklilik:</b> ${st.continuity_notes.map(esc).join(' · ')}</p>`;
+    if (html) parts.push(`<div class="sc"><div class="n">📖 HİKÂYE</div>${html}</div>`);
+  }
+  const evidence = Array.isArray(b.evidence) ? b.evidence : [];
+  if (evidence.length) {
+    parts.push(`<div class="sc"><div class="n">🔎 KANITLAR</div>` + evidence.map((e, i) =>
+      `<p style="margin:0 0 6px"><b>${i + 1}. ${esc(e.claim || '')}</b> ${esc(e.proof || '')}${e.source ? ` <span style="color:var(--muted)">(${esc(e.source)})</span>` : ''}</p>`
+    ).join('') + '</div>');
+  }
+  const sources = Array.isArray(b.sources) ? b.sources : [];
+  if (sources.length) {
+    parts.push(`<div class="sc"><div class="n">📚 KAYNAKÇA</div>` + sources.map((s, i) => {
+      const url = safeUrl(s.url);
+      return `<p style="margin:0 0 5px">${i + 1}. ${esc(s.title || 'Kaynak')}${s.publisher ? ` (${esc(s.publisher)})` : ''}` +
+        (url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener" style="font-size:12px;word-break:break-all">${esc(url)}</a>` : '') + '</p>';
+    }).join('') + '</div>');
+  }
+  const scenes = Array.isArray(b.scenes) ? b.scenes : [];
+  if (scenes.length) {
+    const inner = scenes.map((sc, i) => {
+      const vt = sc.visual_type === 'stock' ? '🎞 stok video' : sc.visual_type === 'text' ? '🔤 yazı kartı' : '🖼 AI görsel';
+      let s = `<div class="n"><span class="pill muted">S${i + 1}</span><span class="pill muted">${vt}</span>${sc.text_overlay ? `<span class="pill">${esc(sc.text_overlay)}</span>` : ''}</div><pre>${esc(sc.narration || '')}</pre>`;
+      if (sc.source_note) s += `<div class="note">🏷 ${esc(sc.source_note)}</div>`;
+      return s;
+    }).join('<hr style="border:none;border-top:1px solid var(--line);margin:8px 0">');
+    parts.push(`<div class="sc"><div class="n">🎬 SAHNELER (${scenes.length})</div>${inner}</div>`);
+  }
+  if (!parts.length) parts.push(`<pre class="mono" style="white-space:pre-wrap;word-break:break-word">${esc(JSON.stringify(b, null, 2))}</pre>`);
+  return parts.join('');
+}
+async function openScript(path) {
+  if (!hasToken()) { toast('Önce GitHub bağlantısını kur', 'err'); return; }
+  if (!/^state\/archive\/[A-Za-z0-9._-]+\.json$/.test(String(path || ''))) { toast('Geçersiz arşiv yolu', 'err'); return; }
+  openModal('Senaryo yükleniyor…', '<div class="empty"><span class="spinner"></span></div>');
+  try {
+    const f = await getFile(path, true);
+    if (f.missing || !f.json) { $('#modalBody').innerHTML = emptyBox('🗂', 'Arşiv kaydı bulunamadı veya okunamadı.'); return; }
+    $('#modalTitle').textContent = f.json.title || 'Senaryo';
+    $('#modalBody').innerHTML = renderScriptBundle(f.json);
+  } catch (e) {
+    $('#modalBody').innerHTML = emptyBox('⚠️', esc(e.message));
+  }
+}
+
+/* ====================================================================
+   5) AYARLAR (bağlantı + config.yaml), TEMA, OLAY BAĞLAMALARI, BAŞLATMA
+   ==================================================================== */
+const CFG_FIELDS = {
+  cfgAccountName: 'account.name', cfgVoice: 'account.voice', cfgPitch: 'account.pitch',
+  cfgRateReels: 'account.voice_rate_reels', cfgRateFeed: 'account.voice_rate_feed',
+  cfgContentType: 'content.type', cfgReelsSeconds: 'video.reels.target_seconds', cfgFeedSeconds: 'video.feed.target_seconds',
+  cfgScifiChance: 'trends.scifi_chance', cfgMinSources: 'content.min_sources', cfgMaxSources: 'content.max_sources',
+  cfgMaxHashtags: 'upload.max_hashtags', cfgMusicVol: 'music.volume',
+  cfgStoryActive: 'story.active_series', cfgDisclaimer: 'upload.fiction_disclaimer',
+  cfgDriveFolder: 'storage.drive_folder',
+  cfgPreferTrends: 'trends.prefer_over_queue', cfgMusicEnabled: 'music.enabled', cfgHumanize: 'humanize.enabled',
+  cfgVoiceFx: 'voice_fx.enabled', cfgSubtitles: 'subtitles.enabled', cfgDriveBackup: 'storage.drive_backup',
+};
+
+function updateConnForm() {
+  $('#setOwner').value = conn.owner || '';
+  $('#setRepo').value = conn.repo || '';
+  $('#setBranch').value = conn.branch || 'main';
+  const t = $('#setToken');
+  t.value = '';
+  t.placeholder = conn.token ? '•••••••• (kayıtlı — değiştirmek için yeni token yaz)' : 'github_pat_… veya ghp_…';
+}
+function updateCfgUi() {
+  const dirty = state.configDirty;
+  $('#cfgDirty').classList.toggle('hidden', !dirty);
+  const st = $('#cfgState');
+  if (!hasToken()) { st.className = 'pill muted'; st.textContent = 'token yok'; }
+  else if (state.configSha) { st.className = 'pill ' + (dirty ? 'warn' : 'good'); st.textContent = dirty ? 'değişti' : 'güncel'; }
+  else { st.className = 'pill warn'; st.textContent = 'dosya bulunamadı'; }
+}
+function setSelectVal(id, val) {
+  const el = $('#' + id);
+  if (!el) return;
+  const s = String(val == null ? '' : val);
+  if (!Array.from(el.options).some(o => o.value === s)) {
+    const o = document.createElement('option');
+    o.value = s; o.textContent = s + ' (özel)';
+    el.appendChild(o);
+  }
+  el.value = s;
+}
+function fillConfigForm() {
+  const cfg = state.config;
+  const text = state.configText;
+  if (!cfg || !text) { updateCfgUi(); return; }
+  $('#cfgRaw').value = text;
+  const val = p => yamlGet(cfg, p);
+  const setText = (id, p, fallback = '') => { const el = $('#' + id); if (el) el.value = val(p) == null ? fallback : String(val(p)); };
+  const setChk = (id, p, fallback = false) => { const el = $('#' + id); if (el) { const v = val(p); el.checked = v === undefined ? fallback : !!v; } };
+  const setNum = (id, p, fallback) => { const el = $('#' + id); if (!el) return; const v = val(p); el.value = (typeof v === 'number' && !isNaN(v)) ? v : fallback; };
+  setText('cfgAccountName', 'account.name');
+  setSelectVal('cfgVoice', val('account.voice') || 'tr-TR-EmelNeural');
+  setSelectVal('cfgPitch', val('account.pitch') || '+0Hz');
+  setSelectVal('cfgRateReels', val('account.voice_rate_reels') || '+8%');
+  setSelectVal('cfgRateFeed', val('account.voice_rate_feed') || '+0%');
+  setSelectVal('cfgContentType', val('content.type') || 'auto');
+  setNum('cfgReelsSeconds', 'video.reels.target_seconds', 52);
+  setNum('cfgFeedSeconds', 'video.feed.target_seconds', 300);
+  setNum('cfgScifiChance', 'trends.scifi_chance', 0.25);
+  setNum('cfgMinSources', 'content.min_sources', 2);
+  setNum('cfgMaxSources', 'content.max_sources', 5);
+  setNum('cfgMaxHashtags', 'upload.max_hashtags', 10);
+  setNum('cfgMusicVol', 'music.volume', 0.07);
+  setChk('cfgPreferTrends', 'trends.prefer_over_queue', true);
+  setChk('cfgMusicEnabled', 'music.enabled', true);
+  setChk('cfgHumanize', 'humanize.enabled', true);
+  setChk('cfgVoiceFx', 'voice_fx.enabled', true);
+  setChk('cfgSubtitles', 'subtitles.enabled', true);
+  setChk('cfgDriveBackup', 'storage.drive_backup', true);
+  setText('cfgStoryActive', 'story.active_series');
+  const disc = val('upload.fiction_disclaimer');
+  const discEl = $('#cfgDisclaimer');
+  if (discEl) discEl.value = (disc == null || disc === '') ? DEFAULT_FICTION_DISCLAIMER : String(disc);
+  const folder = val('storage.drive_folder');
+  const folderEl = $('#cfgDriveFolder');
+  if (folderEl) folderEl.value = (folder == null || folder === '') ? 'Instagram Otomasyon Arşivi' : String(folder);
+  state.configDirty = false;
+  updateCfgUi();
+}
+function onCfgFormChange(e) {
+  const el = e.target;
+  if (!el || !el.id || !state.configText) return;
+  const cfgPath = CFG_FIELDS[el.id];
+  if (!cfgPath) return;
+  let value;
+  if (el.type === 'checkbox') value = el.checked;
+  else if (el.type === 'number') {
+    if (el.value === '') return;
+    value = Number(el.value);
+    if (isNaN(value)) return;
+    if (el.min !== '' && !isNaN(Number(el.min))) value = Math.max(Number(el.min), value);
+    if (el.max !== '' && !isNaN(Number(el.max))) value = Math.min(Number(el.max), value);
+  } else value = el.value;
+  state.configText = yamlSet(state.configText, cfgPath, value);
+  const parsed = parseYaml(state.configText);
+  if (parsed && typeof parsed === 'object') state.config = parsed;
+  $('#cfgRaw').value = state.configText;
+  state.configDirty = true;
+  updateCfgUi();
+}
+async function saveConfig() {
+  if (!hasToken()) { toast('Önce GitHub bağlantısını kur', 'err'); return; }
+  if (!state.configText) { toast('config.yaml yüklenmedi', 'err'); return; }
+  let parsed = null;
+  try { parsed = parseYaml(state.configText); } catch (e) { parsed = null; }
+  if (!parsed || typeof parsed !== 'object') { toast('YAML okunamadı — sözdizimini kontrol et', 'err'); return; }
+  const btn = $('#btnCfgSave');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Kaydediliyor…';
+  try {
+    const res = await putFile('config.yaml', state.configText, 'chore(instagram): config.yaml panelden güncellendi', state.configSha);
+    state.configSha = (res && res.content && res.content.sha) || state.configSha;
+    state.config = parsed;
+    state.configDirty = false;
+    delete state.cache['config.yaml'];
+    updateCfgUi();
+    renderScheduleHint();
+    toast('config.yaml kaydedildi ✅', 'ok');
+  } catch (e) {
+    toast(e.message, 'err');
+    if (e.status === 409) toast('Dosya başka yerde değişmiş — "Yeniden Yükle"ye bas', 'err');
+  }
+  btn.disabled = false; btn.innerHTML = '💾 config.yaml Kaydet';
+}
+async function saveConnection() {
+  const owner = $('#setOwner').value.trim();
+  const repo = $('#setRepo').value.trim();
+  const branch = $('#setBranch').value.trim() || 'main';
+  const token = $('#setToken').value.trim();
+  if (!owner || !repo) { toast('Depo sahibi ve depo adı gerekli', 'err'); return; }
+  conn.owner = owner; conn.repo = repo; conn.branch = branch;
+  if (token) conn.token = token;
+  saveConn();
+  state.cache = {}; state.repoInfo = null;
+  const ok = await checkConn(false);
+  updateConnForm();
+  if (ok) {
+    toast('Bağlantı kuruldu ✅', 'ok');
+    state.modeUserSet = false;
+    loadTab(state.tab);
+  }
+}
+function clearConnection() {
+  if (!confirm('Kayıtlı GitHub token\'ı bu tarayıcıdan silinsin mi?')) return;
+  conn.token = '';
+  saveConn();
+  state.cache = {}; state.repoInfo = null;
+  state.stories = null; state.history = null; state.trends = null;
+  state.config = null; state.configText = null; state.configSha = null; state.configDirty = false;
+  if (state.queue) { state.queue = { mode: state.queue.mode, base: [], draft: [], raw: '', rawBase: '', sha: null, dirty: false, rawDirty: false, loaded: false }; }
+  updateConnForm();
+  checkConn(true);
+  loadTab(state.tab);
+  toast('Token silindi', '');
+}
+function renderInfo() {
+  const el = $('#infoBox');
+  if (!el) return;
+  const pagesUrl = /^https?:/.test(location.protocol) ? location.origin + location.pathname : '';
+  el.innerHTML = [
+    '<b>⏰ Zamanlanmış işler (İstanbul):</b> Reels her gün 09:00\'da (06:00 UTC), Feed videosu Çarşamba ve Cumartesi 14:00\'te (11:00 UTC) üretilir; trendler günde 4 kez (06:00, 12:00, 18:00, 00:00) güncellenir. Üretim ve zamanlama <code>.github/workflows/</code> dosyalarındaki cron ifadeleriyle belirlenir.',
+    '<b>🔐 Gerekli GitHub secret\'ları:</b> <code>GEMINI_API_KEY</code> (veya <code>OPENROUTER_API_KEY</code>), <code>INSTAGRAM_ACCESS_TOKEN</code>, <code>INSTAGRAM_ACCOUNT_ID</code>. İsteğe bağlı: <code>INSTAGRAM_VIDEO_URL</code> (Graph API\'nin indirebileceği genel video adresi; yoksa yükleme atlanır, MP4 yerelde kalır), <code>PEXELS_API_KEY</code>, <code>POLLINATIONS_API_KEY</code>, <code>GDRIVE_FOLDER_ID</code> ve Drive yedeği için <code>YOUTUBE_CLIENT_ID</code>, <code>YOUTUBE_CLIENT_SECRET</code>, <code>YOUTUBE_REFRESH_TOKEN</code>.',
+    '<b>☁ Bulut:</b> Geçmiş, trendler, hikâyeler ve senaryo arşivi repodaki <code>state/</code> klasöründe tutulur; her videonun MP4\'ü, kapağı ve senaryosu ayrıca Google Drive\'a yedeklenir (Drive API etkinse).',
+    '<b>📸 Instagram notları:</b> Graph API zamanlanmış yayını (<code>publishAt</code>) desteklemez; video container hazır olunca hemen yayınlanır. Yükleme için içerik bir business/creator hesabına ve genel erişimli bir video URL\'sine ihtiyaç duyar. Açıklama en fazla 2200 karakter olabilir; panel hashtag sayısını <code>upload.max_hashtags</code> ile sınırlar.',
+    pagesUrl ? `<b>🔗 Panel adresi:</b> <a href="${esc(pagesUrl)}" target="_blank" rel="noopener">${esc(pagesUrl)}</a>` : '',
+  ].filter(Boolean).join('<br><br>');
+}
+async function loadSettingsTab(force = false) {
+  updateConnForm();
+  renderInfo();
+  if (!hasToken()) { updateCfgUi(); return; }
+  try {
+    await loadConfig(!force);
+    if (state.config && state.configText) fillConfigForm();
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+  updateCfgUi();
+}
+
+/* ---------------- tema ---------------- */
+function applyTheme() {
+  const light = conn.theme === 'light';
+  document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', light ? '#f5f0ff' : '#0a0a0f');
+}
+
+/* ---------------- olaylar ---------------- */
+function bindEvents() {
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab');
+    if (b) switchTab(b.dataset.tab);
+  });
+  $('#bannerGoSettings').addEventListener('click', () => switchTab('settings'));
+  $('#btnRefresh').addEventListener('click', async () => {
+    const icon = $('#btnRefresh');
+    icon.classList.add('spin');
+    state.cache = {};
+    try {
+      await checkConn(true);
+      loadTab(state.tab);
+      if (hasToken() && state.repoInfo) toast('Veriler yenilendi', 'ok');
+    } finally {
+      setTimeout(() => icon.classList.remove('spin'), 450);
+    }
+  });
+  $('#btnTheme').addEventListener('click', () => {
+    conn.theme = conn.theme === 'light' ? 'dark' : 'light';
+    saveConn();
+    applyTheme();
+  });
+
+  // üretim
+  $('#kindSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-kind]');
+    if (!b) return;
+    state.kind = b.dataset.kind;
+    applyProduceForm(); renderScheduleHint(); renderRunBox();
+  });
+  $('#modeGrid').addEventListener('click', e => {
+    const b = e.target.closest('.mode-card');
+    if (!b) return;
+    state.mode = b.dataset.mode;
+    state.modeUserSet = true;
+    applyProduceForm();
+  });
+  $('#storySeriesSel').addEventListener('change', applyProduceForm);
+  $('#btnProduce').addEventListener('click', onProduceClick);
+
+  // kuyruk
+  $('#qBtnList').addEventListener('click', () => { state.queue.mode = 'list'; updateQueueModeUi(); });
+  $('#qBtnRaw').addEventListener('click', () => {
+    const q = state.queue;
+    q.mode = 'raw';
+    if (!$('#queueRaw').value && q.rawBase) $('#queueRaw').value = q.rawBase;
+    updateQueueModeUi();
+  });
+  $('#btnAddTopic').addEventListener('click', addQueueTopic);
+  $('#newTopic').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addQueueTopic(); } });
+  $('#queueList').addEventListener('click', e => {
+    const b = e.target.closest('button[data-remove]');
+    if (!b) return;
+    const q = state.queue;
+    const i = Number(b.dataset.remove);
+    if (!isNaN(i) && i >= 0 && i < q.draft.length) { q.draft.splice(i, 1); q.dirty = true; renderQueueList(); }
+  });
+  $('#btnQueueSave').addEventListener('click', saveQueueList);
+  $('#btnQueueReset').addEventListener('click', () => {
+    const q = state.queue;
+    q.draft = q.base.slice(); q.dirty = false; renderQueueList();
+  });
+  $('#btnQueueRawSave').addEventListener('click', saveQueueRaw);
+  $('#btnQueueRawReset').addEventListener('click', () => {
+    const q = state.queue;
+    q.raw = q.rawBase; q.rawDirty = false; $('#queueRaw').value = q.rawBase; updateQueueModeUi();
+  });
+  $('#queueRaw').addEventListener('input', () => {
+    const q = state.queue;
+    q.raw = $('#queueRaw').value;
+    q.rawDirty = q.raw !== q.rawBase;
+    updateQueueModeUi();
+  });
+
+  // trendler
+  $('#trendFilters').addEventListener('click', e => {
+    const b = e.target.closest('button[data-src]');
+    if (!b) return;
+    state.trendFilter = b.dataset.src;
+    renderTrends();
+  });
+  $('#trendsList').addEventListener('click', e => {
+    const b = e.target.closest('button[data-use]');
+    if (!b) return;
+    const sig = (state.trends && state.trends.signals) || [];
+    const item = sig[Number(b.dataset.use)];
+    if (item) useTrendTopic(item.title);
+  });
+  $('#btnTrendsUpdate').addEventListener('click', onTrendsUpdate);
+
+  // hikâyeler
+  $('#storiesList').addEventListener('click', e => {
+    const cont = e.target.closest('[data-continue]');
+    if (cont) { startStoryFlow(cont.dataset.continue, cont.dataset.kind); return; }
+    const vs = e.target.closest('[data-viewscript]');
+    if (vs) openScript(vs.dataset.viewscript);
+  });
+  $('#btnNewStory').addEventListener('click', () => startStoryFlow('__new', state.kind || 'reels'));
+
+  // geçmiş
+  $('#histFilters').addEventListener('click', e => {
+    const b = e.target.closest('button[data-hf]');
+    if (!b) return;
+    state.histFilter = b.dataset.hf;
+    renderHistory();
+  });
+  $('#historyList').addEventListener('click', e => {
+    const vs = e.target.closest('[data-viewscript]');
+    if (vs) openScript(vs.dataset.viewscript);
+  });
+
+  // modal
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ayarlar
+  $('#btnSaveConn').addEventListener('click', saveConnection);
+  $('#btnClearToken').addEventListener('click', clearConnection);
+  $('#setToken').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveConnection(); } });
+  $('#cfgForm').addEventListener('input', onCfgFormChange);
+  $('#cfgForm').addEventListener('change', onCfgFormChange);
+  $('#cfgRaw').addEventListener('input', () => {
+    state.configText = $('#cfgRaw').value;
+    const parsed = parseYaml(state.configText);
+    if (parsed && typeof parsed === 'object') state.config = parsed;
+    state.configDirty = true;
+    updateCfgUi();
+  });
+  $('#btnCfgSave').addEventListener('click', saveConfig);
+  $('#btnCfgReload').addEventListener('click', async () => {
+    if (!hasToken()) { toast('Önce GitHub bağlantısını kur', 'err'); return; }
+    try {
+      delete state.cache['config.yaml'];
+      const cfg = await loadConfig(false);
+      if (!cfg) { toast('config.yaml bulunamadı', 'err'); updateCfgUi(); return; }
+      fillConfigForm();
+      renderScheduleHint();
+      toast('config.yaml yeniden yüklendi', 'ok');
+    } catch (e) { toast(e.message, 'err'); }
+  });
+}
+
+/* ---------------- başlatma ---------------- */
+function init() {
+  applyTheme();
+  loadWatching();
+  bindEvents();
+  renderInfo();
+  updateConnForm();
+  const hash = (location.hash || '').replace('#', '');
+  const startTab = ['produce', 'queue', 'trends', 'stories', 'history', 'settings'].includes(hash) ? hash : 'produce';
+  state.tab = startTab;
+  $$('#tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === startTab));
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + startTab));
+  fillStorySelect();
+  applyProduceForm();
+  renderScheduleHint();
+  renderRunBox();
+  checkConn(true).then(() => {
+    loadTab(startTab);
+    resumeWatching();
+  });
+}
+init();
+})();
+</script>
+</body>
+</html>

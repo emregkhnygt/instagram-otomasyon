@@ -1,0 +1,140 @@
+name: Instagram Reels Üretim
+
+# Her gün 09:00 İstanbul saati (06:00 UTC) çalışır.
+# Instagram Graph API zamanlanmış yayını (publishAt) desteklemez; video üretilip
+# container hazır olduğunda hemen yayınlanır. Elle tetiklendiğinde de hemen kuyruğa girer.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Video türü"
+        required: true
+        default: "reels"
+        type: choice
+        options:
+          - reels
+      topic:
+        description: "Konu (boş = otomatik/trend; hikâyede yönlendirme veya yeni seri öncülü)"
+        required: false
+        type: string
+      content_type:
+        description: "İçerik türü"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - realistic
+          - fiction
+          - story
+      series:
+        description: "Hikâye serisi kimliği ('new' = yeni seri, boş = son seri)"
+        required: false
+        default: ""
+        type: string
+      directive:
+        description: "Hikâye yönlendirmesi (opsiyonel)"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Sadece üret, Instagram'a yükleme (test modu)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-produce
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ffmpeg ve yazı tipleri
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Bağımlılıklar
+        run: pip install -r requirements.txt
+
+      - name: Üret ve yayınla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_VIDEO_URL: ${{ secrets.INSTAGRAM_VIDEO_URL }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
+          TOPIC_OVERRIDE: ${{ inputs.topic }}
+          CONTENT_TYPE: ${{ inputs.content_type }}
+          STORY_SERIES: ${{ inputs.series }}
+          STORY_DIRECTIVE: ${{ inputs.directive }}
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FORCE_FLAG="--force"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m src.main --type reels --dry-run $FORCE_FLAG
+          else
+            python -m src.main --type reels $FORCE_FLAG
+          fi
+
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          git config user.name "otomasyon-bot"
+          git config user.email "otomasyon-bot@users.noreply.github.com"
+          git add -A state/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Durum değişmedi."
+          else
+            git commit -m "chore(state): reels üretildi $(date -u +%Y-%m-%d)"
+            pushed=0
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then pushed=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 4
+            done
+            if [ "$pushed" != "1" ]; then
+              echo "::warning::Durum commit'i push edilemedi"
+            fi
+          fi
+
+      - name: Küçük çıktıları sakla (1 gün)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels-cikti-${{ github.run_id }}
+          path: |
+            output/*/script.json
+            output/*/thumb.jpg
+            output/*/final.mp4
+          retention-days: 3
+          if-no-files-found: ignore

@@ -1,0 +1,51 @@
+# ============================================================
+#  Instagram Konu Kuyruğu
+#  Trend motoru açıkken sistem önce güncel trendlerden konu seçer.
+#  Bu liste yedek ve manuel seçim içindir (panelden düzenlenebilir).
+#  Manuel üretim: panelde konuyu yaz ya da GitHub'da Actions > Run workflow.
+# ============================================================
+
+topics:
+  # --- Bilim ---
+  - "Uzayda ses neden duyulmaz?"
+  - "Beyninin %90'ını kullanmadığın efsanesi nereden çıktı?"
+  - "Işık hızında giden bir trenin içinde ne görürdün?"
+  - "Neden eski insanlar daha büyük hayvanlarla karşılaştı?"
+  - "Su neden bu kadar tuhaf bir madde?"
+
+  # --- Teknoloji ---
+  - "Bir yapay zeka gerçekten 'düşünüyor' olabilir mi?"
+  - "İnternet bir gün tamamen çökebilir mi?"
+  - "Kuantum bilgisayarlar şifrelerimizi gerçekten kırabilir mi?"
+  - "Telefonun bataryası neden zamanla ölüyor?"
+
+  # --- Tarih ---
+  - "Roma İmparatorluğu aslında neden çöktü?"
+  - "İpek Yolu olmasaydı dünya nasıl olurdu?"
+  - "Tarihin en büyük deniz kazası nasıl unutuldu?"
+
+  # --- Psikoloji ---
+  - "Beyin neden kötü haberleri daha çok hatırlar?"
+  - "Déjà vu tam olarak nedir?"
+  - "Neden hep aynı hatayı yapıyoruz?"
+
+  # --- Doğa ---
+  - "Okyanusun en derin noktasında ne yaşıyor?"
+  - "Ağaçlar birbirleriyle gerçekten konuşuyor mu?"
+  - "Dünyanın en sessiz odası insanı neden delirtiyor?"
+
+  # --- Ekonomi / Gündelik ---
+  - "Enflasyon cebinden tam olarak nasıl para çekiyor?"
+  - "Neden bazı ülkeler bu kadar zengin, bazıları bu kadar yoksul?"
+
+  # --- Gizem ---
+  - "Uçan Hollandalı gemisinin peşine düşenler ne buldu?"
+  - "İnsanlık tarihinin en eski hikayesi hangisi?"
+
+  # --- Bilim Kurgu / Ya Olsaydı ---
+  - "Dünya bir gün aniden dursaydı ne olurdu?"
+  - "İnsanlar Mars'ta ilk doğan bebek olsaydı hayatı nasıl olurdu?"
+  - "Bir yapay zeka kendi hedefini koyabilseydi ne yapardı?"
+  - "Uzaya giden bir gemiye 500 yıl boyunca kimse uyanmasa ne olurdu?"
+  - "Telepati mümkün olsaydı toplum nasıl değişirdi?"
+  - "Güneş sönseydi dünyada hayat kaç dakika daha sürerdi?"

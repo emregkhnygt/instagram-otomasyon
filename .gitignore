@@ -1,0 +1,39 @@
+# Üretilen medya ve geçici dosyalar
+output/
+*.mp4
+*.wav
+*.mp3
+*.ass
+*.srt
+*.jpg
+*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Kimlik bilgileri — ASLA commit edilmemeli
+.env
+.env.*
+client_secret*.json
+token.json
+credentials.json
+*.pem
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*.swp
+*.swo

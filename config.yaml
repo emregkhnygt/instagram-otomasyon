@@ -1,0 +1,153 @@
+# ============================================================
+#  Instagram Otomasyonu — Hesap Ayarları
+#  Bu dosyayı düzenleyerek sistemin Instagram davranışını değiştirebilirsin.
+#  Panel (docs/index.html) üzerinden de düzenlenebilir.
+# ============================================================
+
+account:
+  name: "Instagram Hesabın"
+  # Hesabın odaklandığı alan
+  niche: "insanların merak ettiği her şey: bilim, teknoloji, tarih, psikoloji, doğa, gizemler, ekonomi, kültür ve bilim kurgu"
+  language: "tr-TR"
+
+  # Türkçe sesler:
+  #   tr-TR-EmelNeural   -> kadın, sıcak ve akıcı (hikaye anlatımı için önerilen)
+  #   tr-TR-AhmetNeural  -> erkek, sıcak ve net
+  voice: "tr-TR-EmelNeural"
+
+  # Ses tonu inceliği: "-4Hz" daha koyu, "+3Hz" daha parlak.
+  pitch: "+0Hz"
+
+  # Konuşma hızı. Reels için "+8%" enerjik durur, feed video için "+0%".
+  voice_rate_reels: "+8%"
+  voice_rate_feed: "+0%"
+
+# İçerik türü seçimi (panelden, workflow'dan veya buradan değiştirilebilir):
+#   auto      : Trend motoru karar verir — çoğunlukla gerçekçi, trends.scifi_chance kadar hayal ürünü
+#   realistic : GERÇEKÇİ — her önemli iddia kanıt ve kaynakça ile; kaynaklar doğrulanır, açıklamada kaynak etiketi çıkar
+#   fiction   : HAYAL ÜRÜNÜ — bilim kurgu / fantastik / "ya olsaydı" kurgusu (açıklamada kurgu notu)
+#   story     : HİKÂYE SERİSİ — önceki bölümleri otomatik hatırlar, kaldığı yerden devam eder
+content:
+  type: "auto"
+  # Gerçekçi modda hedeflenen en az doğrulanmış kaynak. Bulunamazsa en çok 3 farklı konu denenir.
+  min_sources: 2
+  # true: yine de yeterli kaynak yoksa video o gün Instagram'a yüklenmez, iş hata verir.
+  # false: video yayınlanır, kaynak durumu açıklamada belirtilir.
+  require_min_sources: false
+  max_sources: 5
+  # LLM'in önerdiği ek kaynak adresleri açılıp okunur; açılmayan veya konudan söz etmeyenler atılır
+  verify_source_urls: true
+
+# Hikâye serisi ayarları (panelden de yönetilir; seriler state/stories.json'da tutulur)
+story:
+  # Boş = en son güncellenen seriye otomatik devam et
+  active_series: ""
+
+# Video formatları:
+#   reels : 9:16 dikey, 1080x1920, kısa (15-90 sn)
+#   feed  : 1:1 kare, 1080x1080, daha uzun (5-7 dk)
+video:
+  reels:
+    target_seconds: 52
+    min_scenes: 3
+    max_scenes: 5
+    width: 1080
+    height: 1920
+    fps: 30
+
+  feed:
+    target_seconds: 300
+    min_scenes: 5
+    max_scenes: 8
+    width: 1080
+    height: 1080
+    fps: 30
+
+# Zamanlanmış işlerin saat dilimi (GitHub Actions cron'ları UTC'dir; panel ve loglar bu dilimi kullanır)
+schedule:
+  timezone: "Europe/Istanbul"
+
+# Seslendirmeyi insanileştirme: cümle cümle hafif hız/perde varyasyonu + nefes payı.
+humanize:
+  enabled: true
+  rate_jitter: 4
+  pitch_jitter: 3
+  sentence_pause: 0.30
+  sentence_pause_jitter: 0.12
+
+# Kuru TTS hissini kıran ses işleme zinciri (EQ, kompresör, hafif oda).
+voice_fx:
+  enabled: true
+  warmth_db: 2.2
+  presence_db: 1.2
+  deess_db: -1.8
+  room: 0.05
+
+# Trend motoru: ücretsiz ve anahtarsız kaynaklardan (Google Trends TR,
+# Google Haberler TR, Wikipedia) güncel sinyaller çekilir; konu LLM'e
+# bu sinyallerle birlikte seçtirilir.
+trends:
+  enabled: true
+  # true: her üretimde önce güncel trendlerden konu türetilir; topics.yaml kuyruğu yedek/manuel seçim içindir.
+  # false: önce topics.yaml kuyruğu kullanılır, o bitince trend + AI devreye girer.
+  prefer_over_queue: true
+  geo: "TR"
+  wiki_language: "tr"
+  max_signals: 30
+  # Yaklaşık her 4 videodan 1'i bilim kurgu / "ya olsaydı" türünde seçilir.
+  scifi_chance: 0.25
+  sources: ["google_trends", "google_news", "wikipedia"]
+
+visuals:
+  # Sahne bazında kullanılabilecek görsel türleri.
+  # "image" = AI görsel (Pollinations, ücretsiz)
+  # "stock" = Pexels stok video (ücretsiz API anahtarı)
+  # "text"  = büyük yazı kartı (PIL ile üretilir)
+  allow: ["image", "stock", "text"]
+  ai_model: "flux"
+  # Pollinations ücretsiz katmanı ağ başına 45 saniyede 1 görsel verir.
+  # İstekler bu aralıkla sıraya sokulur (50 sn güvenli pay) ve kota dolunca/503 gelince beklenip yeniden denenir.
+  ai_min_interval_seconds: 50
+  ai_max_attempts: 5
+  pexels_enabled: true
+  # Pexels yoksa veya sonuç bulunamazsa otomatik olarak AI görsele düşer.
+
+thumbnail:
+  # Kapak arka planı yazı kartından başka görsel bulamazsa bulanıklaştırma yarıçapı
+  blur_text_bg: 16
+
+music:
+  enabled: true
+  volume: 0.07              # sesin altında kalan müzik seviyesi (0-1)
+  # assets/music/ klasörüne telifsiz .mp3/.wav koyarsan onlar kullanılır.
+  # Boşsa sistem ffmpeg ile yumuşak bir ambient yatak üretir.
+
+subtitles:
+  enabled: true
+  # Reels'ta kelime öbeği başına kelime sayısı
+  reels_chunk_words: 3
+  feed_chunk_words: 7
+  reels_font_size: 78
+  feed_font_size: 54
+
+# Instagram açıklama, hashtag ve yükleme ayarları:
+upload:
+  # Instagram Graph API ile yükleme. publishAt desteği yok, hemen yayınlanır.
+  privacy_status: "public"
+  # Instagram en fazla 30 hashtag kabul eder; panel 10 önerir.
+  max_hashtags: 10
+  default_hashtags: ["#keşfet", "#ilginç", "#bilgi", "#merak", "#reels"]
+  # Hayal ürünü videoların açıklamasına eklenen kurgu notu
+  fiction_disclaimer: "Bu video hayal ürünü bir kurgudur; gerçek olay, kişi ve kurumlarla ilgisi yoktur."
+  # Feed videolarının açıklamasına bölüm zaman damgalarını ekle
+  chapters: true
+  # Gerçekçi modda açıklamaya kanıt ve kaynakça listesini ekle
+  show_sources: true
+
+# Bulut depolama:
+#  - Durum dosyaları (geçmiş, trendler, hikâyeler, senaryo arşivi) GitHub deposunda tutulur;
+#    panel ve sonraki Actions çalışmaları bunları oradan okur.
+#  - Üretilen MP4 + kapak + senaryo JSON ayrıca Google Drive'a yedeklenir.
+storage:
+  drive_backup: true
+  drive_folder: "Instagram Otomasyon Arşivi"
