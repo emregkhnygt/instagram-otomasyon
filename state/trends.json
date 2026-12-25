@@ -1,79 +1,59 @@
 {
-  "fetched_at": "2026-12-24T20:25:56Z",
+  "fetched_at": "2026-12-25T01:00:08Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "başak dizer",
+      "title": "kocaeli hava durumu",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "foden",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "ösym aday işlemleri",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "hbo max",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "zelal",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "denetim",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "beşiktaş puan durumu",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "sam altman",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "mükemmel anneler",
+      "title": "jake paul",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "yenibelde neresi",
+      "title": "aydın hava durumu",
       "source": "google_trends",
       "meta": "500+"
+    },
+    {
+      "title": "hadise",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "yeraltı dizisinin 29 bölüm fragmanı",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "manisa hava durumu",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "ay",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "bodrum hava durumu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "dın 13164 2022 ilk yardım çantası",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "masterchef 4. ceketi kim kazandı",
+      "source": "google_trends",
+      "meta": "10000+"
     },
     {
       "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Mehmet Şimşek'ten emekli maaşı açıklaması: \"Ailemde de emekliler var\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "'Darp' iddialarının ardından: YRP'li Suat Kılıç istifa ettiğini duyurdu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "AK Parti Sözcüsü Ömer Çelik'ten Kılıçdaroğlu'na tepki",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Kalkınma Yolu Projesi'nde imzalar atıldı",
       "source": "google_news",
       "meta": ""
     },
@@ -83,32 +63,42 @@
       "meta": ""
     },
     {
-      "title": "Kıdem, GSS, borçlanma, işsizlik ödeneği: Yeni asgari ücretle birlikte hangi ödemeler değişti?",
+      "title": "Milyonların beklediği emekli maaş artışı haberi Bakan Şimşek'ten geldi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Termometre dibi gördü! Sokaklarda sıra dışı çözümler devreye girdi: Güneşin üşüdüğü şehir",
+      "title": "'YÖK üyelerinin kişisel bilgilerini yayma' davasında duruşma yarın",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bakan Kacır: Türkiye'nin otomotiv sektörü \"Made in EU\"ya hazır",
+      "title": "Yeniden Refah'ta darp iddialarının ardından bir istifa daha: Suat Kılıç partiden ayrıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Merdan Yanardağ: \"TELE 1'i geri almak için elimizden geleni yapacağız\"",
+      "title": "Van'daki depremde 150 kova boya patladı, zarar 1,5 milyona ulaştı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Şam'da araç patlaması: 2 ölü, 6 yaralı",
+      "title": "2027 yılı asgari ücreti Resmi Gazete'de yayımlandı: 'Gerekçesini' açıkladılar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Rusya'dan AB'ye misilleme: 146 kişi kara listeye alındı",
+      "title": "İzmir'de iki ayrı operasyonda 46 kaçak göçmen yakalandı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Merdan Yanardağ’dan Fatma Betül Sayan Kaya açıklaması: ‘Ağlarken görmedim, tam tersine çok neşeliydi’",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Tutuklu gazeteci Tuğba Tekerek ve Kaos GL yöneticileri hakkında tahliye edildi",
       "source": "google_news",
       "meta": ""
     },
@@ -123,7 +113,17 @@
       "meta": ""
     },
     {
-      "title": "Altında toparlanma arayışı: İşte 24 Aralık 2026 çeyrek, gram ve yarım altın satış fiyatları",
+      "title": "Özbekistan Cumhurbaşkanı’nın kızı Mekke'de! Görüntülere büyük tepki var",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Küba olası ABD saldırısına hazırlanıyor: Asker çalılıkta, öküzler hazırda",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İlk: Direksiyonsuz Tesla kendi kendini teslim etti",
       "source": "google_news",
       "meta": ""
     },
