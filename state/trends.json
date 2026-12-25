@@ -1,129 +1,129 @@
 {
-  "fetched_at": "2026-12-25T09:45:34Z",
+  "fetched_at": "2026-12-25T20:22:10Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "yapay zekâ",
+      "title": "balogun",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "ankara",
+      "source": "google_trends",
+      "meta": "10000+"
+    },
+    {
+      "title": "celtics - heat",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ezan saatleri",
+      "title": "istiklal",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "paraguay",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "arjantin",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "şili",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "istanbul boğazı",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "kızılcık şerbeti oyuncuları",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "devlet personel alımı",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "25 aralık cuma hutbesi",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "goldie hawn",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "jandarma",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "fatma betül sayan kaya",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "doğal gaz",
-      "source": "google_trends",
-      "meta": "5000+"
-    },
-    {
-      "title": "altı üstü istanbul",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "emrecan sabancı",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "ferdi kadıoğlu",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "Milli muharip uçağı KAAN P1 ilk uçuşunu gerçekleştirdi. Dünya basını ne dedi?",
+      "title": "S-400'lerin Endonezya'ya transferi başladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yerli üretim savunmada tuttu sıra otomotivde",
+      "title": "Yolda yürüyen 2 kadına çarptı, sonra aracından inip bıçakla saldırdı: Kadınlardan biri hayatını kaybetti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Belçikalı üst düzey diplomat, İmamoğlu’nun diplomasına ilişkin konuştu: ‘Biz bu sürecin içinde yokuz’",
+      "title": "Mehmet Şimşek'ten emekli maaşı açıklaması: \"Ailemde de emekliler var\"",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "MSB'den S-400 açıklaması: Sahiplikten çıkma sürecini başlattık",
+      "title": "İBB Soruşturması: 19 kişiye tutuklama talebi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bilal Erdoğan Moskova'da Putin ile görüştü",
+      "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Asgari ücrete güçlü destek",
+      "title": "İmamoğlu'nun 'diploma' davası ertelendi... 'Mutabakat içinde rekabet' sözlerine sert tepki: 'Recep Tayyip Kılıçdaroğlu'nu tebrik ederim!'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İzmir açıklarında 40 düzensiz göçmen yakalandı",
+      "title": "ekonomim.com açıklıyor: Seçilemeyen Yönetim Kurulu üyeleri TOBB seçimlerini öne çekti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İnönü'nün mezarı başında soğuk rüzgarlar... Özel'den Kılıçdaroğlu'na dikkat çeken tavır",
+      "title": "Mansur Yavaş'tan AK Parti'ye katılacağı iddialarına net yanıt",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İBB Başkanvekili Nuri Aslan’dan parti değiştirme iddialarına yanıt: 'Beni bu siyasi karmaşanın içine sokmayın'",
+      "title": "300 milyon lirayı Türkiye'de aklayacaklardı! Interpol'ün aradığı çete lideri İstanbul'da yakalandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'Müstehcenlikten' gözaltına alınan Zelal'in aylık kazancı dudak uçuklattı",
+      "title": "Semicenk Gazze’nin yarım kalan hayalleri için söyledi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump'tan Küba açıklaması. \"Silaha ve orduya sahip olmalarını istemiyoruz\"",
+      "title": "Çin’den ABD’ye Küba uyarısı: Trump saldırı için gelecek haftaya işaret etmişti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "BM'deki yarışta 11 turda sonuç çıkmadı! Guterres'in yerine geçici genel sekreter geldi",
+      "title": "Satılmak üzere bekletilen 22 bebek bir evde bulundu! Kıyafetlerine numara bile takmışlar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Zelenskiy'den Putin'e açık çağrı: Biz hazırız",
+      "title": "2026’da karbon emisyonlarında beklenmedik düşüş",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump’ın tek bir korkusu var: Ya Türkiye İsrail’e saldırırsa! İsrail Başbakanı’nın yüzüne: “Sakın Türkiye’yi karşına alma, buna gücün yetmez”. Araplar, İsrail savaşlarının bedelini artık ödememeli. İntihar ederler, Körfez yok olur. Türkiye’nin İsrail için bir “zaman pla",
+      "title": "Finlandiya: Düşürülen nesne Rus seyir füzesi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Altın fiyatlarında yükseliş sürüyor: Gram, çeyrek ve Cumhuriyet altını bugün ne kadar oldu? Güncel altın fiyatları 25 Aralık 2026 Cuma...",
+      "title": "Bugün altın fiyatları 25 Aralık 2026 Güncel Altın Fiyatları Tablosu: 1 gram altın, çeyrek altın, yarım altın ve Cumhuriyet altını kaç TL? Altında son rakamlar...",
       "source": "google_news",
       "meta": ""
     },
