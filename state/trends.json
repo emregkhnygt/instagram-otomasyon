@@ -1,109 +1,114 @@
 {
-  "fetched_at": "2026-12-25T01:00:08Z",
+  "fetched_at": "2026-12-25T09:45:34Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "kocaeli hava durumu",
+      "title": "yapay zekâ",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ezan saatleri",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "25 aralık cuma hutbesi",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "goldie hawn",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "jake paul",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "aydın hava durumu",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "hadise",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "yeraltı dizisinin 29 bölüm fragmanı",
+      "title": "jandarma",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "manisa hava durumu",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "ay",
+      "title": "fatma betül sayan kaya",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "bodrum hava durumu",
+      "title": "doğal gaz",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "5000+"
     },
     {
-      "title": "dın 13164 2022 ilk yardım çantası",
+      "title": "altı üstü istanbul",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "masterchef 4. ceketi kim kazandı",
+      "title": "emrecan sabancı",
       "source": "google_trends",
-      "meta": "10000+"
+      "meta": "500+"
     },
     {
-      "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
+      "title": "ferdi kadıoğlu",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "Milli muharip uçağı KAAN P1 ilk uçuşunu gerçekleştirdi. Dünya basını ne dedi?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "MSB’den S-400 açıklaması: S-400’lerin sahipliğinden çıkma sürecini başlattık",
+      "title": "Yerli üretim savunmada tuttu sıra otomotivde",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Milyonların beklediği emekli maaş artışı haberi Bakan Şimşek'ten geldi",
+      "title": "Belçikalı üst düzey diplomat, İmamoğlu’nun diplomasına ilişkin konuştu: ‘Biz bu sürecin içinde yokuz’",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "'YÖK üyelerinin kişisel bilgilerini yayma' davasında duruşma yarın",
+      "title": "MSB'den S-400 açıklaması: Sahiplikten çıkma sürecini başlattık",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Yeniden Refah'ta darp iddialarının ardından bir istifa daha: Suat Kılıç partiden ayrıldı",
+      "title": "Bilal Erdoğan Moskova'da Putin ile görüştü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Van'daki depremde 150 kova boya patladı, zarar 1,5 milyona ulaştı",
+      "title": "Asgari ücrete güçlü destek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2027 yılı asgari ücreti Resmi Gazete'de yayımlandı: 'Gerekçesini' açıkladılar",
+      "title": "İzmir açıklarında 40 düzensiz göçmen yakalandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İzmir'de iki ayrı operasyonda 46 kaçak göçmen yakalandı",
+      "title": "İnönü'nün mezarı başında soğuk rüzgarlar... Özel'den Kılıçdaroğlu'na dikkat çeken tavır",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Merdan Yanardağ’dan Fatma Betül Sayan Kaya açıklaması: ‘Ağlarken görmedim, tam tersine çok neşeliydi’",
+      "title": "İBB Başkanvekili Nuri Aslan’dan parti değiştirme iddialarına yanıt: 'Beni bu siyasi karmaşanın içine sokmayın'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Tutuklu gazeteci Tuğba Tekerek ve Kaos GL yöneticileri hakkında tahliye edildi",
+      "title": "'Müstehcenlikten' gözaltına alınan Zelal'in aylık kazancı dudak uçuklattı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "BM'de büyük güçler uzlaşamadı, tarihî bir ilk yaşandı",
+      "title": "Trump'tan Küba açıklaması. \"Silaha ve orduya sahip olmalarını istemiyoruz\"",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "BM'deki yarışta 11 turda sonuç çıkmadı! Guterres'in yerine geçici genel sekreter geldi",
       "source": "google_news",
       "meta": ""
     },
@@ -113,44 +118,39 @@
       "meta": ""
     },
     {
-      "title": "Özbekistan Cumhurbaşkanı’nın kızı Mekke'de! Görüntülere büyük tepki var",
+      "title": "Trump’ın tek bir korkusu var: Ya Türkiye İsrail’e saldırırsa! İsrail Başbakanı’nın yüzüne: “Sakın Türkiye’yi karşına alma, buna gücün yetmez”. Araplar, İsrail savaşlarının bedelini artık ödememeli. İntihar ederler, Körfez yok olur. Türkiye’nin İsrail için bir “zaman pla",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Küba olası ABD saldırısına hazırlanıyor: Asker çalılıkta, öküzler hazırda",
+      "title": "Altın fiyatlarında yükseliş sürüyor: Gram, çeyrek ve Cumhuriyet altını bugün ne kadar oldu? Güncel altın fiyatları 25 Aralık 2026 Cuma...",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İlk: Direksiyonsuz Tesla kendi kendini teslim etti",
-      "source": "google_news",
-      "meta": ""
+      "title": "Güneşli Günler",
+      "source": "wikipedia",
+      "meta": "7.617 görüntülenme"
     },
     {
       "title": "Clint Eastwood",
       "source": "wikipedia",
-      "meta": "19.138 görüntülenme"
+      "meta": "5.037 görüntülenme"
     },
     {
-      "title": "Has Murad Paşa",
+      "title": "Olgun Şimşek",
       "source": "wikipedia",
-      "meta": "9.125 görüntülenme"
+      "meta": "4.652 görüntülenme"
     },
     {
-      "title": "Bir sonraki Türkiye genel seçimleri",
+      "title": "XHamster",
       "source": "wikipedia",
-      "meta": "5.114 görüntülenme"
+      "meta": "4.388 görüntülenme"
     },
     {
-      "title": "Özgür Çevik",
+      "title": "Burçin Orhon",
       "source": "wikipedia",
-      "meta": "4.444 görüntülenme"
-    },
-    {
-      "title": "M12 (İstanbul Metrosu)",
-      "source": "wikipedia",
-      "meta": "3.629 görüntülenme"
+      "meta": "4.138 görüntülenme"
     }
   ]
 }
