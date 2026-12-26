@@ -1,56 +1,71 @@
 {
-  "fetched_at": "2026-12-25T20:22:10Z",
+  "fetched_at": "2026-12-26T00:48:17Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "balogun",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "ankara",
-      "source": "google_trends",
-      "meta": "10000+"
-    },
-    {
-      "title": "celtics - heat",
+      "title": "lebron james",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "istiklal",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "paraguay",
+      "title": "salgın covid",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "arjantin",
+      "title": "emma watson",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "100+"
     },
     {
-      "title": "şili",
+      "title": "su kesintisi",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "yuri alberto",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "istanbul boğazı",
+      "title": "iski",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "kızılcık şerbeti oyuncuları",
+      "title": "iski su kesintisi",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "lakers - 76ers",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "devlet personel alımı",
+      "title": "elektrik arıza",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "100+"
+    },
+    {
+      "title": "bedaş",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "KAAN’ın seri üretime esas ilk prototipi uçtu. TUSAŞ, “vileda, paspas” diye alay edenlere taş attı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Peş peşe gelen istifaların ardından Erbakan sessizliğini bozdu!",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "İBB soruşturmasında 14 tutuklama: 5 kişi hakkında adli kontrol kararı",
+      "source": "google_news",
+      "meta": ""
     },
     {
       "title": "S-400'lerin Endonezya'ya transferi başladı",
@@ -58,27 +73,12 @@
       "meta": ""
     },
     {
-      "title": "Yolda yürüyen 2 kadına çarptı, sonra aracından inip bıçakla saldırdı: Kadınlardan biri hayatını kaybetti",
+      "title": "Bakan Gürlek'ten İmamoğlu'na zor soru: 'Belçika Üniversitesi bu diplomayı sana neyin karşılığında verdi?'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Mehmet Şimşek'ten emekli maaşı açıklaması: \"Ailemde de emekliler var\"",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İBB Soruşturması: 19 kişiye tutuklama talebi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Gök Vatan’da milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İmamoğlu'nun 'diploma' davası ertelendi... 'Mutabakat içinde rekabet' sözlerine sert tepki: 'Recep Tayyip Kılıçdaroğlu'nu tebrik ederim!'",
+      "title": "Ziyaret sonrası ortak açıklama: Mansur Yavaş ve Özgür Özel'den 'cumhurbaşkanı adaylığı' sorusuna yanıt",
       "source": "google_news",
       "meta": ""
     },
@@ -88,12 +88,7 @@
       "meta": ""
     },
     {
-      "title": "Mansur Yavaş'tan AK Parti'ye katılacağı iddialarına net yanıt",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "300 milyon lirayı Türkiye'de aklayacaklardı! Interpol'ün aradığı çete lideri İstanbul'da yakalandı",
+      "title": "Ekrem İmamoğlu, bugün 2'nci kez hakim karşısında: Her mahkemede yargılama yapıyorum",
       "source": "google_news",
       "meta": ""
     },
@@ -103,17 +98,17 @@
       "meta": ""
     },
     {
+      "title": "2027 asgari ücret kararı Resmi Gazete'de",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
       "title": "Çin’den ABD’ye Küba uyarısı: Trump saldırı için gelecek haftaya işaret etmişti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Satılmak üzere bekletilen 22 bebek bir evde bulundu! Kıyafetlerine numara bile takmışlar",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "2026’da karbon emisyonlarında beklenmedik düşüş",
+      "title": "Irak’taki İran destekli Ketaib Hizbullah’tan Kuveyt’teki ABD üssüne saldırı",
       "source": "google_news",
       "meta": ""
     },
@@ -123,34 +118,14 @@
       "meta": ""
     },
     {
-      "title": "Bugün altın fiyatları 25 Aralık 2026 Güncel Altın Fiyatları Tablosu: 1 gram altın, çeyrek altın, yarım altın ve Cumhuriyet altını kaç TL? Altında son rakamlar...",
+      "title": "Satılmak üzere bekletilen 22 bebek bir evde bulundu! Kıyafetlerine numara bile takmışlar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Güneşli Günler",
-      "source": "wikipedia",
-      "meta": "7.617 görüntülenme"
-    },
-    {
-      "title": "Clint Eastwood",
-      "source": "wikipedia",
-      "meta": "5.037 görüntülenme"
-    },
-    {
-      "title": "Olgun Şimşek",
-      "source": "wikipedia",
-      "meta": "4.652 görüntülenme"
-    },
-    {
-      "title": "XHamster",
-      "source": "wikipedia",
-      "meta": "4.388 görüntülenme"
-    },
-    {
-      "title": "Burçin Orhon",
-      "source": "wikipedia",
-      "meta": "4.138 görüntülenme"
+      "title": "Bugün altın fiyatları 25 Aralık 2026 Güncel Altın Fiyatları Tablosu: 1 gram altın, çeyrek altın, yarım altın ve Cumhuriyet altını kaç TL? Altında son rakamlar...",
+      "source": "google_news",
+      "meta": ""
     }
   ]
 }
