@@ -1,104 +1,109 @@
 {
-  "fetched_at": "2026-12-26T09:18:44Z",
+  "fetched_at": "2026-12-26T19:14:52Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "murat boz",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "uğur kaan yıldız",
+      "title": "adam driver",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "fatma betül sayan kaya",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "devrim özkan",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "max verstappen",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "phil foden",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "olay",
+      "title": "bim aktüel ürünler",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "burçlar",
+      "title": "kamu personel seçme sınavı",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "500+"
     },
     {
-      "title": "bilirkişi",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "yemekteyiz kim kazandı",
+      "title": "wizards - trail blazers",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "ABD'den çifte kıskaç! Uçuş rotaları değişti, savaş gemisi sınırda",
+      "title": "liverpool",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "rafael nadal",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "emirhan delibaş",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "nadal",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "rangers",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "harry potter felsefe taşı",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "Cumhurbaşkanı Erdoğan, İzmir Büyükşehir Belediyesi'ni ziyaret etti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ev sahibine 875 bin TL hibe, kiracıya 125 bin TL destek verilecek: Sadece tek bir şehirde uygulanacak",
+      "title": "Emekli maaşlarında yeni hesap! 65 yaş ve prim günü detayı ortaya çıktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump planı uygulanmalı",
+      "title": "Uludağ’da telesiyej arızası: Mahsur kalan 64 kişi kurtarıldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Semicenk Gazze’nin yarım kalan hayalleri için söyledi",
+      "title": "MİT'ten siber suçların 'kasasına' dev operasyon: 18 site kapatıldı, AlfaSystems çökertildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Şu İsrail meselesini yeniden konuşalım",
+      "title": "Murat Bakan, Cemil Tugay'ın iddialarını tek tek yanıtladı: “Savcılığa giden yazının altında imzanız var mı?”",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İki bakan imza attı: Resmi Gazete'de yayımlandı! Mal varlıkları donduruldu",
+      "title": "Ankara'da yarın bazı yollar araç trafiğine kapatılacak, otobüs güzergahları değişecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Balkanlar'dan gelen soğuk hava vuracak: Birçok ilde sağanak ve fırtına bekleniyor! AKOM'dan İstanbul için yılbaşı uyarısı",
+      "title": "Kılıçdaroğlu: Gemi limana ulaşınca siyaseti bırakacağım",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Emekli aylıkları düzenlemesinde sona gelindi, masada üç formül var",
+      "title": "13. Yargı Paketi'nde nafaka düzenlemesi iddiası: Alt sınır getirilecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "DİSK Başkanı Çerkezoğlu'ndan asgari ücrete tepki ve ortak mücadele çağrısı: 'Bu ücreti kabul etmiyoruz'",
+      "title": "Öğrencilerin anlattıkları kan dondurdu: Öğretmen sınıfa silah getirip tehdit etmiş!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ekonomim.com açıklıyor: Seçilemeyen Yönetim Kurulu üyeleri TOBB seçimlerini öne çekti",
+      "title": "TÜGVA’nın ‘gösterisi’ için seferberlik: Okullara 1 Ocak yürüyüşü talimatı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Uçuşlar kısıtlandı, savaş gemisi sınırda! Savaş hazırlıkları başladı: ABD'ye yeryüzündeki cehennem' uyarısı",
       "source": "google_news",
       "meta": ""
     },
@@ -118,12 +123,7 @@
       "meta": ""
     },
     {
-      "title": "Güney Kıbrıs'ta Türkçe selam krizi! İlk kadın rektöre tepki yağdı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Borsa İstanbul'da hareketlilik: Dev banka harekete geçti, 24 şirket hisselerini geri aldı",
+      "title": "Çeyrek, gram ve yarım altın fiyatları bugün ne kadar? (26 Aralık 2026 güncel altın satış fiyatları)",
       "source": "google_news",
       "meta": ""
     },
