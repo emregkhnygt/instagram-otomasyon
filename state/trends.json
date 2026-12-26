@@ -1,94 +1,69 @@
 {
-  "fetched_at": "2026-12-26T00:48:17Z",
+  "fetched_at": "2026-12-26T09:18:44Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "lebron james",
+      "title": "murat boz",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "salgın covid",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "emma watson",
+      "title": "uğur kaan yıldız",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "su kesintisi",
+      "title": "fatma betül sayan kaya",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "devrim özkan",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "max verstappen",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "yuri alberto",
+      "title": "phil foden",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "iski",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "iski su kesintisi",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "lakers - 76ers",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "elektrik arıza",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "bedaş",
+      "title": "olay",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "KAAN’ın seri üretime esas ilk prototipi uçtu. TUSAŞ, “vileda, paspas” diye alay edenlere taş attı",
+      "title": "burçlar",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "bilirkişi",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "yemekteyiz kim kazandı",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ABD'den çifte kıskaç! Uçuş rotaları değişti, savaş gemisi sınırda",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Peş peşe gelen istifaların ardından Erbakan sessizliğini bozdu!",
+      "title": "Ev sahibine 875 bin TL hibe, kiracıya 125 bin TL destek verilecek: Sadece tek bir şehirde uygulanacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İBB soruşturmasında 14 tutuklama: 5 kişi hakkında adli kontrol kararı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "S-400'lerin Endonezya'ya transferi başladı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Bakan Gürlek'ten İmamoğlu'na zor soru: 'Belçika Üniversitesi bu diplomayı sana neyin karşılığında verdi?'",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Ziyaret sonrası ortak açıklama: Mansur Yavaş ve Özgür Özel'den 'cumhurbaşkanı adaylığı' sorusuna yanıt",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ekonomim.com açıklıyor: Seçilemeyen Yönetim Kurulu üyeleri TOBB seçimlerini öne çekti",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Ekrem İmamoğlu, bugün 2'nci kez hakim karşısında: Her mahkemede yargılama yapıyorum",
+      "title": "Trump planı uygulanmalı",
       "source": "google_news",
       "meta": ""
     },
@@ -98,17 +73,42 @@
       "meta": ""
     },
     {
-      "title": "2027 asgari ücret kararı Resmi Gazete'de",
+      "title": "Şu İsrail meselesini yeniden konuşalım",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çin’den ABD’ye Küba uyarısı: Trump saldırı için gelecek haftaya işaret etmişti",
+      "title": "İki bakan imza attı: Resmi Gazete'de yayımlandı! Mal varlıkları donduruldu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Irak’taki İran destekli Ketaib Hizbullah’tan Kuveyt’teki ABD üssüne saldırı",
+      "title": "Balkanlar'dan gelen soğuk hava vuracak: Birçok ilde sağanak ve fırtına bekleniyor! AKOM'dan İstanbul için yılbaşı uyarısı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Emekli aylıkları düzenlemesinde sona gelindi, masada üç formül var",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "DİSK Başkanı Çerkezoğlu'ndan asgari ücrete tepki ve ortak mücadele çağrısı: 'Bu ücreti kabul etmiyoruz'",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "ekonomim.com açıklıyor: Seçilemeyen Yönetim Kurulu üyeleri TOBB seçimlerini öne çekti",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Noel ateşkesi bitti! Rusya 1 saat sonra füze yağdırdı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Saida Mirziyoyeva Kabe'ye konvoyla geldi... Polis eşliğinde ibadetini yaptı, 5 kamerayla klip çektirdi",
       "source": "google_news",
       "meta": ""
     },
@@ -118,14 +118,39 @@
       "meta": ""
     },
     {
-      "title": "Satılmak üzere bekletilen 22 bebek bir evde bulundu! Kıyafetlerine numara bile takmışlar",
+      "title": "Güney Kıbrıs'ta Türkçe selam krizi! İlk kadın rektöre tepki yağdı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Bugün altın fiyatları 25 Aralık 2026 Güncel Altın Fiyatları Tablosu: 1 gram altın, çeyrek altın, yarım altın ve Cumhuriyet altını kaç TL? Altında son rakamlar...",
+      "title": "Borsa İstanbul'da hareketlilik: Dev banka harekete geçti, 24 şirket hisselerini geri aldı",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "XHamster",
+      "source": "wikipedia",
+      "meta": "4.875 görüntülenme"
+    },
+    {
+      "title": "Güneşli Günler",
+      "source": "wikipedia",
+      "meta": "4.203 görüntülenme"
+    },
+    {
+      "title": "TUSAŞ Kaan",
+      "source": "wikipedia",
+      "meta": "3.693 görüntülenme"
+    },
+    {
+      "title": "Noel",
+      "source": "wikipedia",
+      "meta": "3.344 görüntülenme"
+    },
+    {
+      "title": "Bir sonraki Türkiye genel seçimleri",
+      "source": "wikipedia",
+      "meta": "3.322 görüntülenme"
     }
   ]
 }
