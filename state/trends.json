@@ -1,56 +1,96 @@
 {
-  "fetched_at": "2026-12-27T00:17:35Z",
+  "fetched_at": "2026-12-27T09:43:14Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "sara",
+      "title": "burçlar",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "denizli elektrik kesintisi",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "burdur hava durumu",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "jazz - pacers",
+      "title": "cemre baysel",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "bergüzar korel",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "bulgaristan covid salgını",
+      "title": "onuralp çevikkan",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "at yarışı",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "2026",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "uyap vatandaş",
+      "title": "gonca vuslateri",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "200+"
     },
     {
-      "title": "sylvester stallone",
+      "title": "devrim özkan",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "200+"
     },
     {
-      "title": "candan yüceer",
-      "source": "google_trends",
-      "meta": "100+"
+      "title": "Küba'ya müdahale kapıda: Trump'tan dikkat çeken hamle",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "standard liège - union saint-gilloise",
-      "source": "google_trends",
-      "meta": "100+"
+      "title": "Murat Kurum duyurdu: Van'daki depremlerin ardından hasar tespiti tamamlandı",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "belçika ligi",
-      "source": "google_trends",
-      "meta": "100+"
+      "title": "Son dakika: MHP Genel Başkanı Devlet Bahçeli'den \"Barış 2027\" mesajı | Son dakika haberleri",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "harry potter film",
-      "source": "google_trends",
-      "meta": "100+"
+      "title": "Dışişleri'nden Husiler'e kınama",
+      "source": "google_news",
+      "meta": ""
     },
     {
-      "title": "gönül dağı taner diziden ayrılıyor mu",
-      "source": "google_trends",
-      "meta": "500+"
+      "title": "Kesenin ağzı açıldı... Cumhurbaşkanı Erdoğan'ın ziyareti öncesi müjde geldi: 1 milyon 750 bin TL verilecek! 12 ay faizsiz, 120 ay vade...",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "S-400’ün, F-35’in derdi İngiliz’i ve Alman’ı gerdi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Âkif’ten bize ne kaldı?",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "AKOM açıkladı: İstanbul'da yılbaşında hava nasıl olacak?",
+      "source": "google_news",
+      "meta": ""
     },
     {
       "title": "Erdoğan’ın İzmir mitingi: 40 noktadan servis, yarım meydan",
@@ -58,99 +98,59 @@
       "meta": ""
     },
     {
-      "title": "Emekli maaşlarında yeni hesap! 65 yaş ve prim günü detayı ortaya çıktı",
+      "title": "1+1 eve 60 bin liralık su faturası şoku: 'Hamam mı işletiyorum?'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kılıçdaroğlu siyaseti bırakacağı tarihi açıkladı",
+      "title": "Sırbistan'da cumhurbaşkanlığı yarışı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ankara'da yarın bazı yollar araç trafiğine kapatılacak, otobüs güzergahları değişecek",
+      "title": "Ateşkes biter bitmez Rusya Kiev’i vurdu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sınıfta yaşananları duyan veliler harekete geçti: İddialar sonrası öğretmen açığa alındı",
+      "title": "Hizbullah duyurdu: Muhammed Ali Şeref, İsrail saldırısında öldü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kocaeli’de asgari ücreti vatandaşa sorduk! İşte sokağın sesi",
+      "title": "İsrail’de Netanyahu destekçileri polisle çatıştı: En az 31 polis yaralandı, yaklaşık 100 kişi gözaltında",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "13. Yargı Paketi'nde nafaka düzenlemesi iddiası: Alt sınır getirilecek",
+      "title": "Togg'dan sonra yeni yerli otomobil Gebze sokaklarında görüntülendi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Pendik'te binada patlama: Yaralılar var",
-      "source": "google_news",
-      "meta": ""
+      "title": "Nene Hatun",
+      "source": "wikipedia",
+      "meta": "10.727 görüntülenme"
     },
     {
-      "title": "MHP MYK yedek üyesi Mesut Gönül hayatını kaybetti",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İzmir'de başlatılan 'Yarısı Bizden' kampanyasının detayları belli oldu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "ABD’den Küba’ya askeri harekat hazırlığı mı? Florida’da dikkat çeken hareketlilik",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Husiler, Suudi Arabistan'da iki elektrik santralini hedef aldıklarını duyurdu",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Saida Mirziyoyeva Kabe'ye konvoyla geldi... Polis eşliğinde ibadetini yaptı, 5 kamerayla klip çektirdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Ateşkes bitti! Rusya füze yağdırdı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Dev bankalardan altın tahmini: İbre tersine dönecek",
-      "source": "google_news",
-      "meta": ""
+      "title": "Pakize Barışta",
+      "source": "wikipedia",
+      "meta": "8.495 görüntülenme"
     },
     {
       "title": "XHamster",
       "source": "wikipedia",
-      "meta": "4.875 görüntülenme"
+      "meta": "5.385 görüntülenme"
     },
     {
       "title": "Güneşli Günler",
       "source": "wikipedia",
-      "meta": "4.203 görüntülenme"
-    },
-    {
-      "title": "TUSAŞ Kaan",
-      "source": "wikipedia",
-      "meta": "3.693 görüntülenme"
-    },
-    {
-      "title": "Noel",
-      "source": "wikipedia",
-      "meta": "3.344 görüntülenme"
+      "meta": "3.698 görüntülenme"
     },
     {
       "title": "Bir sonraki Türkiye genel seçimleri",
       "source": "wikipedia",
-      "meta": "3.322 görüntülenme"
+      "meta": "3.533 görüntülenme"
     }
   ]
 }
