@@ -1,129 +1,129 @@
 {
-  "fetched_at": "2026-12-27T09:43:14Z",
+  "fetched_at": "2026-12-27T19:22:10Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "burçlar",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "denizli elektrik kesintisi",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "burdur hava durumu",
+      "title": "umut nayir",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "cemre baysel",
+      "title": "bedaş",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "bergüzar korel",
+      "title": "teşkilat oyuncuları",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "200+"
     },
     {
-      "title": "onuralp çevikkan",
+      "title": "suruç hava durumu",
       "source": "google_trends",
-      "meta": "100+"
+      "meta": "200+"
     },
     {
-      "title": "at yarışı",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "2026",
+      "title": "al-nassr vs al wasl f.c. standings",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "gonca vuslateri",
+      "title": "oktay kaynarca",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "devrim özkan",
+      "title": "الأهرام ضد الزمالك",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "Küba'ya müdahale kapıda: Trump'tan dikkat çeken hamle",
+      "title": "orhan gencebay",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "crystal palace - arsenal",
+      "source": "google_trends",
+      "meta": "10000+"
+    },
+    {
+      "title": "siyaset",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "Meteoroloji'den sağanak yağış, kuvvetli rüzgar ve kar uyarısı | Antalya'da ve Muğla'da sağanak: Sokaklar suya gömüldü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Murat Kurum duyurdu: Van'daki depremlerin ardından hasar tespiti tamamlandı",
+      "title": "Bakan Tekin'den 'yarı yıl' ve 'ara tatil' sorularına yanıt: Son noktayı koydu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Son dakika: MHP Genel Başkanı Devlet Bahçeli'den \"Barış 2027\" mesajı | Son dakika haberleri",
+      "title": "Depremin yaşandığı Muradiye afet bölgesi ilan edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Dışişleri'nden Husiler'e kınama",
+      "title": "CANLI | Galatasaray Çağdaş Faktoring - Fenerbahçe Tarfin! (Halkbank Kadınlar Türkiye Kupası finali)",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kesenin ağzı açıldı... Cumhurbaşkanı Erdoğan'ın ziyareti öncesi müjde geldi: 1 milyon 750 bin TL verilecek! 12 ay faizsiz, 120 ay vade...",
+      "title": "Havana'dan Washington'a 'hazırlık yapıyoruz' mesajı: 'Ne teslimiyet ne de sürpriz olacak'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "S-400’ün, F-35’in derdi İngiliz’i ve Alman’ı gerdi",
+      "title": "5 milyon kişi tapuya koştu. 2B arazilerinde engel kalktı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Âkif’ten bize ne kaldı?",
+      "title": "Fatih Altaylı: Kılıçdaroğlu'nun güvenli limanının koordinatları; Erdoğan’ın bir kez daha aday olması ve seçilebilmesi için gereken şartları oluşturmak ve CHP'ye kolay kolay toparlanamayacağı bir hasar vermek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "AKOM açıkladı: İstanbul'da yılbaşında hava nasıl olacak?",
+      "title": "Tepki çeken görüntülerin ardından Aslan Park hakkında karar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Erdoğan’ın İzmir mitingi: 40 noktadan servis, yarım meydan",
+      "title": "Kuşadalı’nın kaleminden Mehmed Âkif’e veda",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "1+1 eve 60 bin liralık su faturası şoku: 'Hamam mı işletiyorum?'",
+      "title": "Adana'da korkunç olay... Müdür yardımcısını darbedip, silahla vurarak öldürdü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sırbistan'da cumhurbaşkanlığı yarışı",
+      "title": "Rusya lideri Vladimir Putin’den yeni yıl öncesi Trump, Avrupa ve Ukrayna çıkışı! 'Kulağıma fısıldadığını açıklamayacağım'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ateşkes biter bitmez Rusya Kiev’i vurdu",
+      "title": "İsrail sokakları yine gergin: Netanyahu yeni hükümeti devirmek istiyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Hizbullah duyurdu: Muhammed Ali Şeref, İsrail saldırısında öldü",
+      "title": "Sırbistan'daki erken cumhurbaşkanı seçiminde oy verme işlemi başladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail’de Netanyahu destekçileri polisle çatıştı: En az 31 polis yaralandı, yaklaşık 100 kişi gözaltında",
+      "title": "İran: Nükleer politikamız değişmedi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Togg'dan sonra yeni yerli otomobil Gebze sokaklarında görüntülendi",
+      "title": "Güney Koreli şirketten yeni hamle: Çipte liderlik yarışı kızışıyor",
       "source": "google_news",
       "meta": ""
     },
