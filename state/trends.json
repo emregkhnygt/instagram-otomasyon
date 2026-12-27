@@ -1,59 +1,59 @@
 {
-  "fetched_at": "2026-12-26T19:14:52Z",
+  "fetched_at": "2026-12-27T00:17:35Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "adam driver",
+      "title": "sara",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "jazz - pacers",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "bim aktüel ürünler",
+      "title": "bulgaristan covid salgını",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "kamu personel seçme sınavı",
+      "title": "uyap vatandaş",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "wizards - trail blazers",
+      "title": "sylvester stallone",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "liverpool",
+      "title": "candan yüceer",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "100+"
     },
     {
-      "title": "rafael nadal",
+      "title": "standard liège - union saint-gilloise",
       "source": "google_trends",
-      "meta": "500+"
+      "meta": "100+"
     },
     {
-      "title": "emirhan delibaş",
+      "title": "belçika ligi",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "nadal",
+      "title": "harry potter film",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "rangers",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "harry potter felsefe taşı",
+      "title": "gönül dağı taner diziden ayrılıyor mu",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "Cumhurbaşkanı Erdoğan, İzmir Büyükşehir Belediyesi'ni ziyaret etti",
+      "title": "Erdoğan’ın İzmir mitingi: 40 noktadan servis, yarım meydan",
       "source": "google_news",
       "meta": ""
     },
@@ -63,17 +63,7 @@
       "meta": ""
     },
     {
-      "title": "Uludağ’da telesiyej arızası: Mahsur kalan 64 kişi kurtarıldı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "MİT'ten siber suçların 'kasasına' dev operasyon: 18 site kapatıldı, AlfaSystems çökertildi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Murat Bakan, Cemil Tugay'ın iddialarını tek tek yanıtladı: “Savcılığa giden yazının altında imzanız var mı?”",
+      "title": "Kılıçdaroğlu siyaseti bırakacağı tarihi açıkladı",
       "source": "google_news",
       "meta": ""
     },
@@ -83,7 +73,12 @@
       "meta": ""
     },
     {
-      "title": "Kılıçdaroğlu: Gemi limana ulaşınca siyaseti bırakacağım",
+      "title": "Sınıfta yaşananları duyan veliler harekete geçti: İddialar sonrası öğretmen açığa alındı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Kocaeli’de asgari ücreti vatandaşa sorduk! İşte sokağın sesi",
       "source": "google_news",
       "meta": ""
     },
@@ -93,22 +88,27 @@
       "meta": ""
     },
     {
-      "title": "Öğrencilerin anlattıkları kan dondurdu: Öğretmen sınıfa silah getirip tehdit etmiş!",
+      "title": "Pendik'te binada patlama: Yaralılar var",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "TÜGVA’nın ‘gösterisi’ için seferberlik: Okullara 1 Ocak yürüyüşü talimatı",
+      "title": "MHP MYK yedek üyesi Mesut Gönül hayatını kaybetti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Uçuşlar kısıtlandı, savaş gemisi sınırda! Savaş hazırlıkları başladı: ABD'ye yeryüzündeki cehennem' uyarısı",
+      "title": "İzmir'de başlatılan 'Yarısı Bizden' kampanyasının detayları belli oldu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Noel ateşkesi bitti! Rusya 1 saat sonra füze yağdırdı",
+      "title": "ABD’den Küba’ya askeri harekat hazırlığı mı? Florida’da dikkat çeken hareketlilik",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Husiler, Suudi Arabistan'da iki elektrik santralini hedef aldıklarını duyurdu",
       "source": "google_news",
       "meta": ""
     },
@@ -118,12 +118,12 @@
       "meta": ""
     },
     {
-      "title": "Finlandiya: Düşürülen nesne Rus seyir füzesi",
+      "title": "Ateşkes bitti! Rusya füze yağdırdı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çeyrek, gram ve yarım altın fiyatları bugün ne kadar? (26 Aralık 2026 güncel altın satış fiyatları)",
+      "title": "Dev bankalardan altın tahmini: İbre tersine dönecek",
       "source": "google_news",
       "meta": ""
     },
