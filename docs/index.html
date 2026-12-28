@@ -908,7 +908,7 @@ function watchHtml(meta) {
   } else if (meta.conclusion === 'success') {
     if (meta.key === 'trends') parts.push('<div>Trendler güncellendi.</div>');
     else if (meta.dryRun) parts.push('<div>Test üretimi tamamlandı; Instagram\'a yükleme yapılmadı, hikâye hafızası değişmedi.</div>');
-    else parts.push('<div>Video üretildi ve Instagram\'a yüklendi (INSTAGRAM_VIDEO_URL yoksa yükleme atlanır, MP4 yerelde kalır). Kayıt birkaç dakika içinde <b>Geçmiş</b> sekmesine düşer.</div>');
+    else parts.push('<div>Video üretildi ve Instagram\'a yüklendi (test modunda yükleme atlanır). Kayıt birkaç dakika içinde <b>Geçmiş</b> sekmesine düşer.</div>');
   } else {
     parts.push(`<div>${esc(meta.error || 'Çalışma başarısız oldu. Ayrıntılar Actions loglarında.')}</div>`);
   }
@@ -1813,9 +1813,9 @@ function renderInfo() {
   const pagesUrl = /^https?:/.test(location.protocol) ? location.origin + location.pathname : '';
   el.innerHTML = [
     '<b>⏰ Zamanlanmış işler (İstanbul):</b> Reels her gün 09:00\'da (06:00 UTC), Feed videosu Çarşamba ve Cumartesi 14:00\'te (11:00 UTC) üretilir; trendler günde 4 kez (06:00, 12:00, 18:00, 00:00) güncellenir. Üretim ve zamanlama <code>.github/workflows/</code> dosyalarındaki cron ifadeleriyle belirlenir.',
-    '<b>🔐 Gerekli GitHub secret\'ları:</b> <code>GEMINI_API_KEY</code> (veya <code>OPENROUTER_API_KEY</code>), <code>INSTAGRAM_ACCESS_TOKEN</code>, <code>INSTAGRAM_ACCOUNT_ID</code>. İsteğe bağlı: <code>INSTAGRAM_VIDEO_URL</code> (Graph API\'nin indirebileceği genel video adresi; yoksa yükleme atlanır, MP4 yerelde kalır), <code>PEXELS_API_KEY</code>, <code>POLLINATIONS_API_KEY</code>, <code>GDRIVE_FOLDER_ID</code> ve Drive yedeği için <code>YOUTUBE_CLIENT_ID</code>, <code>YOUTUBE_CLIENT_SECRET</code>, <code>YOUTUBE_REFRESH_TOKEN</code>.',
+    '<b>🔐 Gerekli GitHub secret\'ları:</b> <code>GEMINI_API_KEY</code> (veya <code>OPENROUTER_API_KEY</code>), <code>INSTAGRAM_ACCESS_TOKEN</code>, <code>INSTAGRAM_ACCOUNT_ID</code>. İsteğe bağlı: <code>INSTAGRAM_VIDEO_URL</code> (normalde boş bırak; tanımlanırsa hep bu adresteki video yayınlanır), <code>PEXELS_API_KEY</code>, <code>POLLINATIONS_API_KEY</code>, <code>GDRIVE_FOLDER_ID</code> ve Drive yedeği için <code>YOUTUBE_CLIENT_ID</code>, <code>YOUTUBE_CLIENT_SECRET</code>, <code>YOUTUBE_REFRESH_TOKEN</code>.',
     '<b>☁ Bulut:</b> Geçmiş, trendler, hikâyeler ve senaryo arşivi repodaki <code>state/</code> klasöründe tutulur; her videonun MP4\'ü, kapağı ve senaryosu ayrıca Google Drive\'a yedeklenir (Drive API etkinse).',
-    '<b>📸 Instagram notları:</b> Graph API zamanlanmış yayını (<code>publishAt</code>) desteklemez; video container hazır olunca hemen yayınlanır. Yükleme için içerik bir business/creator hesabına ve genel erişimli bir video URL\'sine ihtiyaç duyar. Açıklama en fazla 2200 karakter olabilir; panel hashtag sayısını <code>upload.max_hashtags</code> ile sınırlar.',
+    '<b>📸 Instagram notları:</b> Graph API zamanlanmış yayını (<code>publishAt</code>) desteklemez; video container hazır olunca hemen yayınlanır. Yükleme için Instagram hesabının business/creator olması ve bir Facebook sayfasına bağlı olması gerekir. Açıklama en fazla 2200 karakter olabilir; panel hashtag sayısını <code>upload.max_hashtags</code> ile sınırlar.',
     pagesUrl ? `<b>🔗 Panel adresi:</b> <a href="${esc(pagesUrl)}" target="_blank" rel="noopener">${esc(pagesUrl)}</a>` : '',
   ].filter(Boolean).join('<br><br>');
 }
