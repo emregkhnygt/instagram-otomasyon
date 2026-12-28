@@ -55,7 +55,7 @@ Aşağıdaki secret'leri GitHub repo'sunda **Settings > Secrets and variables > 
 | `OPENROUTER_API_KEY` | OpenRouter API anahtarı (yedek LLM sağlayıcısı) |
 | `INSTAGRAM_ACCESS_TOKEN` | Instagram Graph API erişim token'ı (zorunlu) |
 | `INSTAGRAM_ACCOUNT_ID` | Instagram business/creator hesabı ID'si (zorunlu) |
-| `INSTAGRAM_VIDEO_URL` | Video dosyasının genel erişimli URL'si (yoksa yükleme atlanır, MP4 yerelde/Drive'da kalır) |
+| `INSTAGRAM_VIDEO_URL` | Normalde boş bırak: üretilen MP4 doğrudan gönderilir. Tanımlanırsa her seferinde bu sabit adresteki video yayınlanır |
 | `PEXELS_API_KEY` | Pexels stok video API anahtarı (opsiyonel) |
 | `POLLINATIONS_API_KEY` | Pollinations API anahtarı (opsiyonel, kota beklemesini azaltır) |
 | `YOUTUBE_CLIENT_ID` | Google OAuth client ID (Drive yedeği için; YouTube'daki değer kullanılabilir) |
@@ -100,7 +100,7 @@ python -m src.main --type feed --dry-run --topic "Uzayda ses neden duyulmaz?"
 
 `--dry-run` bayrağı yükleme yapmadan sadece videoyu üretir. Diğer seçenekler: `--content-type realistic|fiction|story|auto`, `--series new|<seri-id>`, `--directive "..."`, `--force`, `--verbose`.
 
-Gerçek yükleme için (`INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_ACCOUNT_ID` ve `INSTAGRAM_VIDEO_URL` gerekli):
+Gerçek yükleme için (`INSTAGRAM_ACCESS_TOKEN` ve `INSTAGRAM_ACCOUNT_ID` gerekli; video herkese açık yayınlanır):
 
 ```bash
 python -m src.main --type reels
@@ -183,8 +183,9 @@ Tüm cron ifadeleri UTC'dir; saatler İstanbul (Europe/Istanbul) saatine göre y
 
 ## Notlar
 
-- Instagram Graph API video yüklemesi için videonun **genel erişimli bir URL'de** olması gerekir (`INSTAGRAM_VIDEO_URL`). Graph API `publishAt` zamanlanmış yayınını desteklemez; container hazır olunca video hemen yayınlanır.
-- `INSTAGRAM_VIDEO_URL` tek bir sabit adrestir; her yeni video için bu adresin güncel MP4'ü göstermesi gerekir. Kaynak yoksa üretim başarısız olmaz: MP4 yerelde kalır (workflow'da artifact ve mümkünse Drive yedeği).
+- Üretilen MP4 Instagram'a doğrudan gönderilir (resumable upload). Graph API `publishAt` zamanlanmış yayınını desteklemez; container hazır olunca video hemen yayınlanır.
+- `INSTAGRAM_ACCESS_TOKEN` ya da `INSTAGRAM_ACCOUNT_ID` yoksa zamanlanmış çalışmalar üretimi uyarıyla atlar; elle başlatılan gerçek çalışma ise hata verir (test modu secret istemez).
+- Video üretilip yayınlanamazsa çalışma hatayla biter; MP4 artifact'ta (ve mümkünse Drive'da) kalır.
 - Reels videoları 9:16 (1080x1920), feed videoları 1:1 (1080x1080) formatında üretilir.
 - Drive yedeği, `storage.drive_backup` açıkken ve `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` tanımlıyken devreye girer; tanımlı değilse sessizce atlanır.
 - Yönetim paneli tamamen istemci tarafında (HTML/JS) çalışır; sunucu gerektirmez.

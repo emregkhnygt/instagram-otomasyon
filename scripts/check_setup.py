@@ -60,8 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     token_ok = check_env("INSTAGRAM_ACCESS_TOKEN")
     ig_account_ok = check_env("INSTAGRAM_ACCOUNT_ID")
     ig_ok = token_ok and ig_account_ok
-    if not check_env("INSTAGRAM_VIDEO_URL", required=False):
-        print("     -> INSTAGRAM_VIDEO_URL yok: video yine üretilir, Instagram'a otomatik yüklenmez; MP4 yerelde kalır")
+    if check_env("INSTAGRAM_VIDEO_URL", required=False) and os.environ.get("INSTAGRAM_VIDEO_URL"):
+        print("     -> UYARI: INSTAGRAM_VIDEO_URL tanımlı: üretilen dosya yerine her seferinde bu adresteki video yayınlanır")
     print("     Not: Instagram token'ları ~60 günde dolar; süresi dolunca yenile (scripts/setup_instagram_auth.py).")
 
     print("\n4) Ortam değişkenleri (Google Drive yedeği, opsiyonel)")

@@ -30,7 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-GRAPH = "https://graph.facebook.com/v18.0"
+GRAPH = "https://graph.facebook.com/v25.0"
 TOKEN_URL = f"{GRAPH}/oauth/access_token"
 
 
@@ -202,9 +202,9 @@ def main() -> int:
         print("3) Token ve hesap doğrulanıyor…")
         info = _graph_get(
             account_id,
-            {"fields": "id,username,account_type", "access_token": token},
+            {"fields": "id,username", "access_token": token},
         )
-        print(f"   OK: @{info.get('username', '?')} · {info.get('account_type', '?')} · id={info.get('id')}")
+        print(f"   OK: @{info.get('username', '?')} · id={info.get('id')}")
     except Exception as exc:  # noqa: BLE001
         print(f"HATA: {exc}")
         return 1
@@ -242,8 +242,7 @@ def main() -> int:
         print("\nDeğerler güvenlik için ekrana tam basılmadı.")
         print(f"Bir yedek dosyası da burada: {out_path.resolve()} (gitignore'da, commit edilmez).")
         print("Kontrol: gh secret list --repo " + repo)
-        print("\nHatırlatma: INSTAGRAM_VIDEO_URL her videoda güncel değilse boş bırakabilirsin;")
-        print("o zaman video üretilir ama Instagram'a otomatik yüklenmez, MP4 yerelde kalır.")
+        print("\nDİKKAT: Bundan sonraki zamanlanmış çalışmalar videoyu Instagram'da herkese açık yayınlar.")
     else:
         print(" BASARILI! GitHub Secret olarak eklenecek değerler:")
         print("=" * 66)

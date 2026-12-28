@@ -1,13 +1,13 @@
 """Instagram Graph API yükleme.
 
-Instagram Graph API doğrudan dosya yükleme yapmaz. Akış:
-  1. Video bir genel erişimli URL'de olmalı (YouTube unlisted, Dropbox, kendi sunucu, vb.)
-  2. POST /{ig-user-id}/media  → media container oluştur (video_url, caption)
-  3. POST /{ig-user-id}/media_publish → container'ı yayınla
+Akış (resumable upload; videonun internette ayrı bir adresi olması gerekmez):
+  1. POST /{ig-user-id}/media (upload_type=resumable) → media container oluştur
+  2. POST rupload.facebook.com/ig-api-upload/{container-id} → MP4'ü doğrudan gönder
+  3. Container FINISHED olana kadar bekle
+  4. POST /{ig-user-id}/media_publish → container'ı yayınla
 
-Eğer video henüz genel erişimli bir URL'de değilse, modül yalnızca yerel
-MP4'yi üretir ve "manual upload" uyarısı verir. Video URL'si
-INSTAGRAM_VIDEO_URL ortam değişkeni veya panelden ayarlanabilir.
+INSTAGRAM_VIDEO_URL tanımlıysa 2. adım atlanır, Instagram videoyu o adresten çeker.
+Adres sabit olduğu için her çalışmada güncel videoyu göstermelidir; normalde boş bırak.
 
 Zorunlu ortam değişkenleri:
   INSTAGRAM_ACCESS_TOKEN  — Instagram Graph API erişim token'ı
@@ -28,8 +28,9 @@ HASHTAG_RE = re.compile(r"#[\wçğıöşüÇĞİÖŞÜ]+")
 DEFAULT_HASHTAGS = ["#keşfet", "#ilginç", "#bilgi", "#merak", "#reels"]
 DEFAULT_FICTION_DISCLAIMER = "Bu video hayal ürünü bir kurgudur; gerçek olay, kişi ve kurumlarla ilgisi yoktur."
 
-GRAPH_VERSION = "v18.0"
+GRAPH_VERSION = "v25.0"
 GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_VERSION}"
+RUPLOAD_BASE = f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}"
 
 
 def _clip_title(text: str, limit: int) -> str:
@@ -355,6 +356,37 @@ def _poll_container(container_id: str, token: str, *, attempts: int = 30, interv
     return False
 
 
+def _upload_file(container_id: str, token: str, video_path: Path) -> bool:
+    """MP4'ü resumable upload ile doğrudan Instagram container'ına gönder."""
+    import requests
+
+    size = video_path.stat().st_size
+    try:
+        with video_path.open("rb") as fh:
+            resp = requests.post(
+                f"{RUPLOAD_BASE}/{container_id}",
+                headers={
+                    "Authorization": f"OAuth {token}",
+                    "offset": "0",
+                    "file_size": str(size),
+                },
+                data=fh,
+                timeout=600,
+            )
+    except Exception as exc:  # noqa: BLE001
+        log.error("Video Instagram'a gönderilemedi: %s", exc)
+        return False
+    try:
+        ok = resp.status_code == 200 and bool(resp.json().get("success"))
+    except ValueError:
+        ok = False
+    if not ok:
+        log.error("Instagram videoyu kabul etmedi: HTTP %d — %s", resp.status_code, resp.text[:500])
+        return False
+    log.info("Video Instagram'a gönderildi: %.1f MB", size / 1e6)
+    return True
+
+
 def upload_video(
     video_path: Path,
     script: dict[str, Any],
@@ -365,26 +397,14 @@ def upload_video(
 ) -> str:
     """Videoyu Instagram'a yükle ve yayınla.
 
-    Instagram Graph API video yüklemesi iki aşamalıdır:
-      1. Media container oluştur (video_url gerekli — genel erişimli URL)
-      2. Container FINISHED olana kadar bekle, sonra publish et
+    Container oluşturulur, MP4 doğrudan gönderilir (ya da INSTAGRAM_VIDEO_URL
+    tanımlıysa o adresten çekilir), FINISHED olunca yayınlanır.
 
-    Eğer INSTAGRAM_VIDEO_URL ortam değişkeni tanımlıysa, o URL kullanılır.
-    Aksi durumda yükleme yapılmaz, uyarı verilir ve yerel MP4 korunur.
-
-    Dönüş: Instagram media ID (veya "", dry-run / URL yoksa / hata varsa)
+    Dönüş: Instagram media ID (hata varsa "")
     """
     from .config import env
 
     video_url = (env("INSTAGRAM_VIDEO_URL") or "").strip()
-    if not video_url:
-        log.warning(
-            "INSTAGRAM_VIDEO_URL tanımlı değil. Instagram'a doğrudan yükleme yapılamaz. "
-            "Video yerelde hazırlandı: %s. Elle Instagram'a yüklemen gerekecek.",
-            video_path,
-        )
-        return ""
-
     account_id = _ig_account_id(cfg)
     token = _access_token(cfg)
 
@@ -393,12 +413,18 @@ def upload_video(
     import requests
 
     # 1. Media container oluştur
+    #    Tekil videolarda (kare feed videosu dahil) geçerli tek tür REELS'tir;
+    #    share_to_feed ile gönderi akışta da görünür.
     container_body = {
-        "video_url": video_url,
         "caption": description,
         "access_token": token,
-        "media_type": "REELS" if kind == "reels" else "VIDEO",
+        "media_type": "REELS",
+        "share_to_feed": "true",
     }
+    if video_url:
+        container_body["video_url"] = video_url
+    else:
+        container_body["upload_type"] = "resumable"
 
     try:
         container_resp = requests.post(
@@ -424,15 +450,17 @@ def upload_video(
         return ""
     log.info("Instagram media container oluşturuldu: %s", creation_id)
 
-    # 2. Container hazır olana kadar bekle
+    # 2. Videoyu gönder, container hazır olana kadar bekle (en fazla ~10 dk)
+    if not video_url and not _upload_file(str(creation_id), token, video_path):
+        return ""
     try:
-        attempts = int((env("INSTAGRAM_POLL_ATTEMPTS") or "30").strip())
+        attempts = int((env("INSTAGRAM_POLL_ATTEMPTS") or "60").strip())
     except ValueError:
-        attempts = 30
+        attempts = 60
     try:
-        interval = float((env("INSTAGRAM_POLL_SECONDS") or "5").strip())
+        interval = float((env("INSTAGRAM_POLL_SECONDS") or "10").strip())
     except ValueError:
-        interval = 5.0
+        interval = 10.0
     if not _poll_container(str(creation_id), token, attempts=attempts, interval=interval):
         return ""
 
@@ -476,13 +504,13 @@ def verify_credentials() -> None:
     token = env("INSTAGRAM_ACCESS_TOKEN", required=True)
     resp = requests.get(
         f"{_service_url()}/{account_id}",
-        params={"fields": "id,username,account_type", "access_token": token},
+        params={"fields": "id,username", "access_token": token},
         timeout=30,
     )
     if resp.status_code != 200:
         raise RuntimeError(f"Instagram kimlik doğrulama başarısız: HTTP {resp.status_code} — {resp.text[:300]}")
     data = resp.json()
-    log.info("Instagram hesap doğrulandı: @%s (%s)", data.get("username"), data.get("account_type"))
+    log.info("Instagram hesap doğrulandı: @%s", data.get("username"))
 
 
 def instagram_url(media_id: str | None, kind: str = "reels") -> str | None:

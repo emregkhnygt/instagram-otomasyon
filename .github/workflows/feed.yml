@@ -61,24 +61,45 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # Zamanlanmış çalışmada Instagram secret'ları yoksa hata verme, üretimi atla.
+      # Elle başlatılan çalışmada eksik secret yine açık bir hatayla bildirilir.
+      - name: Instagram bağlantısını kontrol et
+        id: hazir
+        env:
+          OLAY: ${{ github.event_name }}
+          TOKEN_VAR: ${{ secrets.INSTAGRAM_ACCESS_TOKEN != '' }}
+          HESAP_VAR: ${{ secrets.INSTAGRAM_ACCOUNT_ID != '' }}
+        run: |
+          uret=true
+          if [ "$OLAY" = "schedule" ] && { [ "$TOKEN_VAR" != "true" ] || [ "$HESAP_VAR" != "true" ]; }; then
+            uret=false
+            echo "::warning::Instagram bağlı değil (INSTAGRAM_ACCESS_TOKEN / INSTAGRAM_ACCOUNT_ID eksik); bugünkü üretim atlandı."
+          fi
+          echo "uret=$uret" >> "$GITHUB_OUTPUT"
+
       - name: Depoyu çek
+        if: steps.hazir.outputs.uret == 'true'
         uses: actions/checkout@v4
 
       - name: Python kur
+        if: steps.hazir.outputs.uret == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
       - name: ffmpeg ve yazı tipleri
+        if: steps.hazir.outputs.uret == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
 
       - name: Bağımlılıklar
+        if: steps.hazir.outputs.uret == 'true'
         run: pip install -r requirements.txt
 
       - name: Üret ve yayınla
+        if: steps.hazir.outputs.uret == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -107,7 +128,7 @@ jobs:
           fi
 
       - name: Durumu kaydet
-        if: always()
+        if: always() && steps.hazir.outputs.uret == 'true'
         run: |
           git config user.name "otomasyon-bot"
           git config user.email "otomasyon-bot@users.noreply.github.com"
@@ -128,7 +149,7 @@ jobs:
           fi
 
       - name: Küçük çıktıları sakla (1 gün)
-        if: always()
+        if: always() && steps.hazir.outputs.uret == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: feed-cikti-${{ github.run_id }}
