@@ -1,94 +1,74 @@
 {
-  "fetched_at": "2026-12-28T00:28:48Z",
+  "fetched_at": "2026-12-28T10:43:32Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "airbnb",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "muğla deprem",
+      "title": "kademeli emeklilik son dakika",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "lobotka",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "bennett stirtz",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "chris hemsworth",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "eşref tek 3 bölüm",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "antalya elektrik kesintisi",
-      "source": "google_trends",
-      "meta": "20000+"
-    },
-    {
-      "title": "alperen şengün",
+      "title": "tesla",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "merkezi atama sonuçları",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "oryantiring",
+      "title": "wilfried singo",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "Bakan Tekin'den 'yarı yıl' ve 'ara tatil' sorularına yanıt: Son noktayı koydu",
+      "title": "evlilik",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "forvet",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "ödeme",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "öğle namazı",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "kevin de bruyne",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "arek cevizi nedir",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "paul onuachu",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "ABD'den Küba'ya nokta atışı saldırı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Muğla'da 4.8 büyüklüğünde deprem",
+      "title": "Bakanlık genelge gönderdi: AVM'lerde cuma namazı kararı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Aksaray'da Otobüs Durağında Cinayet! 17 Yaşındaki Suhanmir Başbuğ Hayatını Kaybetti | Aksaray Haberleri",
+      "title": "Depremin yaşandığı Muradiye afet bölgesi ilan edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "1+1 evde yaşayan gence 60 bin liralık su faturası: Hamam mı işletiyorum?",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "KAAN uçtu dünya konuştu! Sosyal medyada küresel gündem: Türkiye yapıyor ve üretiyor",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Kuşadalı’nın kaleminden Mehmed Âkif’e veda",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Aslan Park’ta mevzuata aykırılıklar tespit edildi: Hayvanlar başka tesislere nakledilecek",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Fatih Altaylı: Kılıçdaroğlu'nun güvenli limanının koordinatları; Erdoğan’ın bir kez daha aday olması ve seçilebilmesi için gereken şartları oluşturmak ve CHP'ye kolay kolay toparlanamayacağı bir hasar vermek",
+      "title": "İstanbul'da okul müdürünün şüpheli ölümü: 2 öğrenci tutuklandı",
       "source": "google_news",
       "meta": ""
     },
@@ -98,59 +78,79 @@
       "meta": ""
     },
     {
-      "title": "Adana'da okul müdür yardımcısı Burak Çolak silahla vurularak yaşamını yitirdi",
+      "title": "28 Aralık... Atatürk... Ve ‘içeride birlik’",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Türkiye dahil 6 ülke, Sudan'ın doğu sınırında yaşanan son gelişmelerden endişe duyduğunu bildirdi",
+      "title": "YENİ Parti'den fon raporu: Ekonomiye maliyeti en az 270 milyar dolar",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sırbistan'da cumhurbaşkanlığı seçimi: Öğrenci Listesi'nin adayı Saicic, zaferini ilan etti",
+      "title": "Hatay'da çorbacıya pompalı tüfekli saldırı: 2 kişi hayatını kaybetti, 4 yaralı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail sokakları yine gergin: Netanyahu yeni hükümeti devirmek istiyor",
+      "title": "70 yaşındaki iş insanı karısının son isteğine dayanamadı... 32 yıllık yuvayı yıkan talep",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ABD Büyükelçisi: Küba rejimi 'sallantıda'",
+      "title": "Kuşadalı’nın kaleminden Mehmed Âkif’e veda",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Güney Koreli şirketten yeni hamle: Çipte liderlik yarışı kızışıyor",
+      "title": "Brezilya'da 5. seviye ısı alarmı ilk kez devreye alındı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Nene Hatun",
+      "title": "Beyrut'ta art arda patlamalar",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Polonya hava sahasını ihlal eden Rus İHA'sı tarlaya düştü",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Sırbistan'da öğrenci hareketinin adayı cumhurbaşkanı seçildi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "SPK: Tasfiye edilen yatırım fonlarında 199,5 milyar TL ödeme yapıldı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Naim Süleymanoğlu",
       "source": "wikipedia",
-      "meta": "10.727 görüntülenme"
-    },
-    {
-      "title": "Pakize Barışta",
-      "source": "wikipedia",
-      "meta": "8.495 görüntülenme"
+      "meta": "6.631 görüntülenme"
     },
     {
       "title": "XHamster",
       "source": "wikipedia",
-      "meta": "5.385 görüntülenme"
+      "meta": "4.115 görüntülenme"
     },
     {
-      "title": "Güneşli Günler",
+      "title": "Pakize Barışta",
       "source": "wikipedia",
-      "meta": "3.698 görüntülenme"
+      "meta": "4.050 görüntülenme"
+    },
+    {
+      "title": "Mehmet Âkif Ersoy",
+      "source": "wikipedia",
+      "meta": "3.640 görüntülenme"
     },
     {
       "title": "Bir sonraki Türkiye genel seçimleri",
       "source": "wikipedia",
-      "meta": "3.533 görüntülenme"
+      "meta": "3.581 görüntülenme"
     }
   ]
 }
