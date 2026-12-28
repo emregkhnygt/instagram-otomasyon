@@ -1,61 +1,56 @@
 {
-  "fetched_at": "2026-12-27T19:22:10Z",
+  "fetched_at": "2026-12-28T00:28:48Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "umut nayir",
+      "title": "airbnb",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "muğla deprem",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "bedaş",
+      "title": "lobotka",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "teşkilat oyuncuları",
+      "title": "bennett stirtz",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "chris hemsworth",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "suruç hava durumu",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "al-nassr vs al wasl f.c. standings",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "oktay kaynarca",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "الأهرام ضد الزمالك",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "orhan gencebay",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "crystal palace - arsenal",
-      "source": "google_trends",
-      "meta": "10000+"
-    },
-    {
-      "title": "siyaset",
+      "title": "eşref tek 3 bölüm",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "Meteoroloji'den sağanak yağış, kuvvetli rüzgar ve kar uyarısı | Antalya'da ve Muğla'da sağanak: Sokaklar suya gömüldü",
-      "source": "google_news",
-      "meta": ""
+      "title": "antalya elektrik kesintisi",
+      "source": "google_trends",
+      "meta": "20000+"
+    },
+    {
+      "title": "alperen şengün",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "merkezi atama sonuçları",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "oryantiring",
+      "source": "google_trends",
+      "meta": "200+"
     },
     {
       "title": "Bakan Tekin'den 'yarı yıl' ve 'ara tatil' sorularına yanıt: Son noktayı koydu",
@@ -63,32 +58,22 @@
       "meta": ""
     },
     {
-      "title": "Depremin yaşandığı Muradiye afet bölgesi ilan edildi",
+      "title": "Muğla'da 4.8 büyüklüğünde deprem",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "CANLI | Galatasaray Çağdaş Faktoring - Fenerbahçe Tarfin! (Halkbank Kadınlar Türkiye Kupası finali)",
+      "title": "Aksaray'da Otobüs Durağında Cinayet! 17 Yaşındaki Suhanmir Başbuğ Hayatını Kaybetti | Aksaray Haberleri",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Havana'dan Washington'a 'hazırlık yapıyoruz' mesajı: 'Ne teslimiyet ne de sürpriz olacak'",
+      "title": "1+1 evde yaşayan gence 60 bin liralık su faturası: Hamam mı işletiyorum?",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "5 milyon kişi tapuya koştu. 2B arazilerinde engel kalktı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Fatih Altaylı: Kılıçdaroğlu'nun güvenli limanının koordinatları; Erdoğan’ın bir kez daha aday olması ve seçilebilmesi için gereken şartları oluşturmak ve CHP'ye kolay kolay toparlanamayacağı bir hasar vermek",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Tepki çeken görüntülerin ardından Aslan Park hakkında karar",
+      "title": "KAAN uçtu dünya konuştu! Sosyal medyada küresel gündem: Türkiye yapıyor ve üretiyor",
       "source": "google_news",
       "meta": ""
     },
@@ -98,12 +83,32 @@
       "meta": ""
     },
     {
-      "title": "Adana'da korkunç olay... Müdür yardımcısını darbedip, silahla vurarak öldürdü",
+      "title": "Aslan Park’ta mevzuata aykırılıklar tespit edildi: Hayvanlar başka tesislere nakledilecek",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Rusya lideri Vladimir Putin’den yeni yıl öncesi Trump, Avrupa ve Ukrayna çıkışı! 'Kulağıma fısıldadığını açıklamayacağım'",
+      "title": "Fatih Altaylı: Kılıçdaroğlu'nun güvenli limanının koordinatları; Erdoğan’ın bir kez daha aday olması ve seçilebilmesi için gereken şartları oluşturmak ve CHP'ye kolay kolay toparlanamayacağı bir hasar vermek",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Meteoroloji'den sağanak yağış, kuvvetli rüzgar ve kar uyarısı | Antalya'da ve Muğla'da sağanak: Sokaklar suya gömüldü",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Adana'da okul müdür yardımcısı Burak Çolak silahla vurularak yaşamını yitirdi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Türkiye dahil 6 ülke, Sudan'ın doğu sınırında yaşanan son gelişmelerden endişe duyduğunu bildirdi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Sırbistan'da cumhurbaşkanlığı seçimi: Öğrenci Listesi'nin adayı Saicic, zaferini ilan etti",
       "source": "google_news",
       "meta": ""
     },
@@ -113,12 +118,7 @@
       "meta": ""
     },
     {
-      "title": "Sırbistan'daki erken cumhurbaşkanı seçiminde oy verme işlemi başladı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İran: Nükleer politikamız değişmedi",
+      "title": "ABD Büyükelçisi: Küba rejimi 'sallantıda'",
       "source": "google_news",
       "meta": ""
     },
