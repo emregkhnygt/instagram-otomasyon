@@ -1,54 +1,54 @@
 {
-  "fetched_at": "2026-12-29T00:01:56Z",
+  "fetched_at": "2026-12-29T10:20:10Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "ana gabriela",
+      "title": "orlando",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "raul castro",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "tv8 yayın akışı",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "davy gui",
+      "title": "src kurye belgesi",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "spk fon",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "roberto fernandez",
+      "title": "erzincan",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "milli piyango online",
+      "title": "özgür bakıcı",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "milli piyango bilet fiyatları",
+      "title": "yusuf yazıcı",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "lojman",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "otoyol",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "uzak şehir 80 bölüm fragmanı",
+      "title": "aselsan hisse",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "1000+"
     },
     {
-      "title": "resmi gazete bugün",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "ogeday",
+      "title": "forvet",
       "source": "google_trends",
       "meta": "200+"
     },
@@ -58,74 +58,99 @@
       "meta": ""
     },
     {
-      "title": "Esenyurt'ta 16 katlı bina yıkım sırasında yola çöktü",
+      "title": "Yapay zekayla şantaj: Lise müdürü intihar etti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İstanbul'da çifte cinayetin perde arkası ortaya çıktı",
+      "title": "Çorbacıdaki silahlı saldırıda ölen uzman çavuş ve imamla ilgili kahreden detay",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Depremin yaşandığı Muradiye afet bölgesi ilan edildi",
+      "title": "Kamu konutlarında 2027 kira bedelleri açıklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "YENİ Parti gündeme getirmişti: Hulusi Akar'dan 'Muhammed Yarız' iddiasına yanıt",
+      "title": "Ergani’de 6’ncı sınıf öğrencisi Elif Kılıç hayatını kaybetti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Sırbistan’da seçim sonucu belli oldu: Saicic yüzde 86,6 ile kazandı",
+      "title": "Rusya'dan Akkuyu açıklaması: Santralde üretilen elektriğin şebekeye verileceği tarih açıklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İçişleri Bakanı Çiftçi’den kimlik kartı uyarısı",
+      "title": "395 internet sitesine erişim engeli getirildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Çanakkale’nin Bayramiçli evladı Akif, bir milletin istiklâlini destanlaştırdı",
+      "title": "Başvurusu reddedilmişti: Mahkemeden yeşil pasaport kararı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Kırşehir’de feci kaza. 4 kişi hayatını kaybetti",
+      "title": "Yaklaşık 9 milyon kimlik kartının süresi doluyor: İçişleri bakanı topa tutuldu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Teoman'ın asgari ücret açıklaması gündem oldu: 'Devletin elinden gelen de budur'",
+      "title": "Son dakika haberi: Meteoroloji'den uyarı! Sağanak yağmur ve karla karışık yağmur uyarısı | Son dakika haberleri",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail Meclisi'nde ortalık fena karıştı! Ben-Gvir ve Feiglin salondan çıkarıldı",
+      "title": "ABD Başkanı Trump, Küba’ya karşı askeri saldırı başlattıklarını duyurdu",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Almanya'dan silah ihracatına 21 milyar euroluk rekor izin: İsrail yeniden ilk 10'da",
+      "title": "Telegraph: Raul Castro ailesine öldürülmesini vasiyet etti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Lübnan'ın başkenti Beyrut'ta Dahiye bölgesinde patlama sesleri duyuldu",
+      "title": "Sudan'da sınır ötesi çatışma büyüyor! Tek günde binlerce kişi kasabasını terk etti",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Türkiye'nin de aralarında bulunduğu 6 ülkeden \"Sudan\" açıklaması",
+      "title": "Suriyeliler gittikleri ülkede mahsur kaldı: Dönmek istiyorlar ama devlet izin vermiyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Google'dan Gemini için kısıtlama adımı",
+      "title": "Altın ve gümüşte dengeler değişiyor! Piyasaların gözü kritik kararda",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "Küba",
+      "source": "wikipedia",
+      "meta": "17.596 görüntülenme"
+    },
+    {
+      "title": "Uludere Olayı",
+      "source": "wikipedia",
+      "meta": "6.138 görüntülenme"
+    },
+    {
+      "title": "Fidel Castro",
+      "source": "wikipedia",
+      "meta": "5.060 görüntülenme"
+    },
+    {
+      "title": "Miguel Díaz-Canel",
+      "source": "wikipedia",
+      "meta": "4.378 görüntülenme"
+    },
+    {
+      "title": "Che Guevara",
+      "source": "wikipedia",
+      "meta": "3.853 görüntülenme"
     }
   ]
 }
