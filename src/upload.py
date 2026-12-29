@@ -6,6 +6,9 @@ Akış (resumable upload; videonun internette ayrı bir adresi olması gerekmez)
   3. Container FINISHED olana kadar bekle
   4. POST /{ig-user-id}/media_publish → container'ı yayınla
 
+1. ya da 2. adım kabul edilmezse video, GitHub'daki taslak bir release'ten alınan kısa
+ömürlü adresle (video_url) çektirilir ve taslak hemen silinir.
+
 INSTAGRAM_VIDEO_URL tanımlıysa 2. adım atlanır, Instagram videoyu o adresten çeker.
 Adres sabit olduğu için her çalışmada güncel videoyu göstermelidir; normalde boş bırak.
 
@@ -18,6 +21,9 @@ from __future__ import annotations
 
 import logging
 import re
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +37,7 @@ DEFAULT_FICTION_DISCLAIMER = "Bu video hayal ürünü bir kurgudur; gerçek olay
 GRAPH_VERSION = "v25.0"
 GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_VERSION}"
 RUPLOAD_BASE = f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}"
+GITHUB_API = "https://api.github.com"
 
 
 def _clip_title(text: str, limit: int) -> str:
@@ -315,7 +322,6 @@ def _poll_container(container_id: str, token: str, *, attempts: int = 30, interv
     hazır olmadan publish etmek hata verir. Durum: IN_PROGRESS → FINISHED,
     ya da ERROR / EXPIRED / PUBLISHED.
     """
-    import time
 
     import requests
 
@@ -387,6 +393,101 @@ def _upload_file(container_id: str, token: str, video_path: Path) -> bool:
     return True
 
 
+def _create_container(account_id: str, body: dict[str, Any]) -> tuple[str, bool]:
+    """Media container oluştur. Dönüş: (container id ya da "", token geçersiz mi)."""
+    import requests
+
+    try:
+        resp = requests.post(f"{_service_url()}/{account_id}/media", data=body, timeout=60)
+    except Exception as exc:  # noqa: BLE001
+        log.error("Instagram media container isteği başarısız: %s", exc)
+        return "", False
+    try:
+        data = resp.json()
+    except ValueError:
+        data = {}
+    creation_id = str(data.get("id") or "") if resp.status_code in (200, 201) else ""
+    if creation_id:
+        log.info("Instagram media container oluşturuldu: %s", creation_id)
+        return creation_id, False
+    log.error("Instagram media container oluşturulamadı: HTTP %d — %s", resp.status_code, resp.text[:500])
+    return "", (data.get("error") or {}).get("code") == 190
+
+
+def _container_status(container_id: str, token: str) -> str:
+    import requests
+
+    try:
+        resp = requests.get(
+            f"{_service_url()}/{container_id}",
+            params={"fields": "status_code", "access_token": token},
+            timeout=30,
+        )
+        return str(resp.json().get("status_code") or "").upper()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+@contextmanager
+def _gecici_adres(video_path: Path) -> Iterator[str]:
+    """MP4'e Instagram'ın çekebileceği kısa ömürlü bir adres ver, çıkışta sil.
+
+    GitHub'da taslak (listelenmeyen, etiketsiz) bir release'e eklenir; adres GitHub'ın
+    süreli imzalı bağlantısıdır. Actions dışında ya da hata olursa "" verir.
+    """
+    import requests
+
+    from .config import env
+
+    repo, gh_token = env("GITHUB_REPOSITORY"), env("GITHUB_TOKEN")
+    if not repo or not gh_token:
+        log.error("Geçici adres açılamadı: GITHUB_TOKEN / GITHUB_REPOSITORY yok.")
+        yield ""
+        return
+    headers = {"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json"}
+    release_url = ""
+    adres = ""
+    try:
+        try:
+            etiket = f"gecici-yayin-{int(time.time())}"
+            resp = requests.post(
+                f"{GITHUB_API}/repos/{repo}/releases",
+                headers=headers,
+                json={"tag_name": etiket, "name": etiket, "draft": True},
+                timeout=60,
+            )
+            resp.raise_for_status()
+            release = resp.json()
+            release_url = release["url"]
+            with video_path.open("rb") as fh:
+                resp = requests.post(
+                    release["upload_url"].split("{")[0],
+                    params={"name": "video.mp4"},
+                    headers={**headers, "Content-Type": "video/mp4"},
+                    data=fh,
+                    timeout=600,
+                )
+            resp.raise_for_status()
+            resp = requests.get(
+                resp.json()["url"],
+                headers={**headers, "Accept": "application/octet-stream"},
+                allow_redirects=False,
+                timeout=60,
+            )
+            adres = resp.headers.get("Location", "")
+            if not adres:
+                log.error("Geçici adres alınamadı: HTTP %d", resp.status_code)
+        except Exception as exc:  # noqa: BLE001
+            log.error("Geçici adres açılamadı: %s", exc)
+        yield adres
+    finally:
+        if release_url:
+            try:
+                requests.delete(release_url, headers=headers, timeout=60).raise_for_status()
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Geçici taslak release silinemedi, elle sil: %s", exc)
+
+
 def upload_video(
     video_path: Path,
     script: dict[str, Any],
@@ -412,7 +513,7 @@ def upload_video(
 
     import requests
 
-    # 1. Media container oluştur
+    # 1. Container oluştur ve videoyu ilet
     #    Tekil videolarda (kare feed videosu dahil) geçerli tek tür REELS'tir;
     #    share_to_feed ile gönderi akışta da görünür.
     container_body = {
@@ -421,38 +522,6 @@ def upload_video(
         "media_type": "REELS",
         "share_to_feed": "true",
     }
-    if video_url:
-        container_body["video_url"] = video_url
-    else:
-        container_body["upload_type"] = "resumable"
-
-    try:
-        container_resp = requests.post(
-            f"{_service_url()}/{account_id}/media",
-            data=container_body,
-            timeout=60,
-        )
-    except Exception as exc:  # noqa: BLE001
-        log.error("Instagram media container isteği başarısız: %s", exc)
-        return ""
-    if container_resp.status_code not in (200, 201):
-        log.error(
-            "Instagram media container oluşturulamadı: HTTP %d — %s",
-            container_resp.status_code,
-            container_resp.text[:500],
-        )
-        return ""
-
-    container_data = container_resp.json() if container_resp.content else {}
-    creation_id = container_data.get("id")
-    if not creation_id:
-        log.error("Instagram media container yanıtında id yok: %s", container_resp.text[:300])
-        return ""
-    log.info("Instagram media container oluşturuldu: %s", creation_id)
-
-    # 2. Videoyu gönder, container hazır olana kadar bekle (en fazla ~10 dk)
-    if not video_url and not _upload_file(str(creation_id), token, video_path):
-        return ""
     try:
         attempts = int((env("INSTAGRAM_POLL_ATTEMPTS") or "60").strip())
     except ValueError:
@@ -461,8 +530,33 @@ def upload_video(
         interval = float((env("INSTAGRAM_POLL_SECONDS") or "10").strip())
     except ValueError:
         interval = 10.0
-    if not _poll_container(str(creation_id), token, attempts=attempts, interval=interval):
-        return ""
+
+    def hazir_mi(container_id: str) -> bool:
+        # 2. Container hazır olana kadar bekle (en fazla ~10 dk)
+        return _poll_container(container_id, token, attempts=attempts, interval=interval)
+
+    if video_url:
+        creation_id, _ = _create_container(account_id, {**container_body, "video_url": video_url})
+        if not creation_id or not hazir_mi(creation_id):
+            return ""
+    else:
+        creation_id, token_gecersiz = _create_container(account_id, {**container_body, "upload_type": "resumable"})
+        if token_gecersiz:
+            return ""
+        if creation_id and _upload_file(creation_id, token, video_path):
+            if not hazir_mi(creation_id):
+                return ""
+        else:
+            # Meta doğrudan yüklemeyi Facebook Login for Business uygulamalarıyla sınırlıyor.
+            # Kabul edilmezse aynı video kısa ömürlü bir adresten çektirilir; henüz hiçbir
+            # şey yayınlanmadığı için çift paylaşım olmaz.
+            log.warning("Doğrudan yükleme olmadı, geçici adres yöntemi deneniyor.")
+            with _gecici_adres(video_path) as adres:
+                if not adres:
+                    return ""
+                creation_id, _ = _create_container(account_id, {**container_body, "video_url": adres})
+                if not creation_id or not hazir_mi(creation_id):
+                    return ""
 
     # 3. Container'ı yayınla
     try:
@@ -472,7 +566,11 @@ def upload_video(
             timeout=60,
         )
     except Exception as exc:  # noqa: BLE001
-        log.error("Instagram media publish isteği başarısız: %s", exc)
+        log.error("Instagram media publish isteği başarısız: %s", type(exc).__name__)
+        # Cevap yolda kaybolmuş olabilir: yayınlandıysa başarısız sayıp ertesi gün tekrar paylaşma.
+        if _container_status(creation_id, token) == "PUBLISHED":
+            log.warning("Video yine de yayınlanmış; gönderi kimliği alınamadı.")
+            return creation_id
         return ""
     if publish_resp.status_code not in (200, 201):
         log.error(
