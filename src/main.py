@@ -15,7 +15,8 @@ Formatlar:
 Bulut: durum dosyaları repoda (state/), video + kapak + senaryo ayrıca Google Drive'a yedeklenir.
 
 Video Instagram'a doğrudan dosya olarak gönderilir (upload.py, resumable upload).
-Yayın başarısız olursa durum ve MP4 yine saklanır, çalışma hata koduyla biter.
+Yayın başarısız olursa senaryo ve MP4 saklanır, konu ve hikâye bölümü harcanmaz,
+çalışma hata koduyla biter.
 """
 
 from __future__ import annotations
@@ -619,6 +620,10 @@ def run(args: argparse.Namespace) -> int:
         archive_path = _write_archive(stamp, kind, bundle)
         archive_rel = str(archive_path.relative_to(ROOT)).replace("\\", "/")
         log.info("Senaryo arşivi: %s", archive_rel)
+        if not video_id:
+            # Yayınlanmayan konu kullanılmış, bölüm yayınlanmış sayılmaz; sonraki çalışma tekrar dener.
+            log.error("Video üretildi ama Instagram'da yayınlanamadı; nedeni yukarıdaki hata satırında.")
+            return 1
 
     # ------------------------------------------------- hikâye devamlılığı kaydı
     if mode == "story" and series is not None and story_data is not None and not args.dry_run:
@@ -692,9 +697,6 @@ def run(args: argparse.Namespace) -> int:
         log.info("Yayın: %s (İstanbul)", now.strftime("%d.%m.%Y %H:%M"))
     log.info("Kuyrukta kalan konu: %d", state_mod.remaining_topics(st))
     log.info("=" * 60)
-    if not args.dry_run and not video_id:
-        log.error("Video üretildi ama Instagram'da yayınlanamadı; nedeni yukarıdaki hata satırında.")
-        return 1
     return 0
 
 

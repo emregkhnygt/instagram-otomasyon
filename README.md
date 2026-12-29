@@ -183,9 +183,9 @@ Tüm cron ifadeleri UTC'dir; saatler İstanbul (Europe/Istanbul) saatine göre y
 
 ## Notlar
 
-- Üretilen MP4 Instagram'a doğrudan gönderilir (resumable upload). Graph API `publishAt` zamanlanmış yayınını desteklemez; container hazır olunca video hemen yayınlanır.
+- Üretilen MP4 Instagram'a doğrudan gönderilir (resumable upload). Meta bu yolu Facebook Login for Business uygulamalarıyla sınırladığı için, kabul edilmezse video GitHub'da taslak bir release'e konur, Instagram kısa ömürlü adresten çeker ve taslak silinir. Graph API `publishAt` zamanlanmış yayınını desteklemez; container hazır olunca video hemen yayınlanır.
 - `INSTAGRAM_ACCESS_TOKEN` ya da `INSTAGRAM_ACCOUNT_ID` yoksa zamanlanmış çalışmalar üretimi uyarıyla atlar; elle başlatılan gerçek çalışma ise hata verir (test modu secret istemez).
-- Video üretilip yayınlanamazsa çalışma hatayla biter; MP4 artifact'ta (ve mümkünse Drive'da) kalır.
+- Video üretilip yayınlanamazsa çalışma hatayla biter, konu ve hikâye bölümü harcanmaz; MP4 artifact'ta (ve mümkünse Drive'da) kalır.
 - Reels videoları 9:16 (1080x1920), feed videoları 1:1 (1080x1080) formatında üretilir.
 - Drive yedeği, `storage.drive_backup` açıkken ve `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` / `YOUTUBE_REFRESH_TOKEN` tanımlıyken devreye girer; tanımlı değilse sessizce atlanır.
 - Yönetim paneli tamamen istemci tarafında (HTML/JS) çalışır; sunucu gerektirmez.
