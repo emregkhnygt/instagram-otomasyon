@@ -1,56 +1,61 @@
 {
-  "fetched_at": "2026-12-31T01:33:52Z",
+  "fetched_at": "2026-12-31T10:02:25Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "gram altın tahmini 2027",
+      "title": "çılgın sayisal loto sonuçları",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "silvester",
+      "title": "tünel",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "bakır",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "ليلة رأس السنة",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "talisca",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "resmi gazete bugün",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "florian thauvin",
+      "title": "gustavo varela",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "resmi gazete",
+      "title": "zara indirim ne zaman",
       "source": "google_trends",
-      "meta": "5000+"
+      "meta": "100+"
     },
     {
-      "title": "ingiltere ligi",
+      "title": "aston villa fc",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "çağla şıkel",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "euroleague puan durumu",
+      "title": "tombala",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "100+"
     },
     {
-      "title": "new year's eve",
+      "title": "yılbaşı menüsü",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "500+"
+    },
+    {
+      "title": "golden state warriors - houston rockets",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "Erzurum'da şarampole devrilen otobüsteki 23 kişi öldü",
+      "source": "google_news",
+      "meta": ""
     },
     {
       "title": "MSB: S-400 Uzun Menzilli Hava ve Füze Savunma Sistemleri ülkemizden ayrıldı",
@@ -58,12 +63,17 @@
       "meta": ""
     },
     {
-      "title": "Kocaeli'de kaldırım dördüncü kez çöktü: Bir ölü",
+      "title": "Emekli maaşlarında yeni hesap: Zam oranları ve yaş sınırı değişiyor! EYT’liler zararlı çıkacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ahmet Türk’ün kızı Mizgin Türk yaşamını yitirdi",
+      "title": "Yanlış hesap Bağdat’a varmadan dönüyor… - Fehmi Koru",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Ünlü isimlerden Galata Köprüsü'ndeki Gazze'ye destek yürüyüşüne katılım çağrısı",
       "source": "google_news",
       "meta": ""
     },
@@ -73,22 +83,12 @@
       "meta": ""
     },
     {
-      "title": "Milyonlarca araç sahibini ilgilendiriyor: Bakanlık'tan MTV zammı kararı",
+      "title": "AYM'nin yeni üyesi Şükran Doğan",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2026 yılının kelimesi belli oldu! 317 bin kişi oyladı, o kelime seçildi: İşte Türk halkının tercihi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Kars’ta olumsuz hava koşulları nedeniyle eğitime 1 gün ara verildi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "2 Kilometrelik yolda sona doğru",
+      "title": "Cumhurbaşkanı Erdoğan'ın yeni yıl programı belli oldu",
       "source": "google_news",
       "meta": ""
     },
@@ -98,59 +98,59 @@
       "meta": ""
     },
     {
-      "title": "Okul müdürü İsmail Bayram'ın ölümüne ilişkin soruşturmaya yayın yasağı",
+      "title": "Markette kediyi tekmelemişti: 2 ay barınakta temizlik yapacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Ukrayna'dan ateşkes öncesi saldırı: 10 ölü",
+      "title": "NYT: Trump, İran’a yönelik yeni saldırıları değerlendiriyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İsrail medyasından 'İran' iddiası: 'ABD yeniden saldırılara başlayabilir'",
+      "title": "Peş peşe 7 patlama! Hürmüz gece boyu alev alev yandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Türkiye zirveye yerleşti, Hindistan'da konu Meclis'e taşındı",
+      "title": "Yasak aşk baskını! Karısını başka bir erkekle yakalayan adam dayak yedi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "11 yaşında Moğolistan'ın en üst Budist lideri oldu; Çin öfkeli",
+      "title": "40 yaşındaki eski müdür yardımcısı uyuşturucu soruşturmasında tutuklandı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Grok'un eğitiminde Anthropic iddiası: Gizlice kullanıldı",
+      "title": "Ev ve arsa alıp satacaklar dikkat! Tapuda yeni dönem yarın başlıyor, artık zorunlu olacak",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "Ediz Gürel",
+      "source": "wikipedia",
+      "meta": "6.960 görüntülenme"
     },
     {
       "title": "Cem Sultan",
       "source": "wikipedia",
-      "meta": "18.946 görüntülenme"
+      "meta": "6.957 görüntülenme"
     },
     {
-      "title": "Küba",
+      "title": "Ahmet Türk",
       "source": "wikipedia",
-      "meta": "9.253 görüntülenme"
-    },
-    {
-      "title": "Otlukbeli Muharebesi",
-      "source": "wikipedia",
-      "meta": "6.150 görüntülenme"
+      "meta": "4.293 görüntülenme"
     },
     {
       "title": "II. Mehmed",
       "source": "wikipedia",
-      "meta": "5.924 görüntülenme"
+      "meta": "3.396 görüntülenme"
     },
     {
-      "title": "Fidel Castro",
+      "title": "Eskipazar",
       "source": "wikipedia",
-      "meta": "5.861 görüntülenme"
+      "meta": "3.239 görüntülenme"
     }
   ]
 }
