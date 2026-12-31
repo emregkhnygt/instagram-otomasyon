@@ -1,69 +1,59 @@
 {
-  "fetched_at": "2026-12-30T20:59:45Z",
+  "fetched_at": "2026-12-31T01:33:52Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "tv8 canlı izle",
+      "title": "gram altın tahmini 2027",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "cuneyd zapsu",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "celtic",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "30 aralık 2026 sayısal loto sonuçları",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "diyarbakırspor",
+      "title": "silvester",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "manchester united",
+      "title": "ليلة رأس السنة",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "500+"
     },
     {
-      "title": "manu",
+      "title": "talisca",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "resmi gazete bugün",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "florian thauvin",
       "source": "google_trends",
       "meta": "1000+"
     },
     {
-      "title": "man utd",
+      "title": "resmi gazete",
+      "source": "google_trends",
+      "meta": "5000+"
+    },
+    {
+      "title": "ingiltere ligi",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "nesibe aydın gsk",
+      "title": "euroleague puan durumu",
       "source": "google_trends",
       "meta": "200+"
     },
     {
-      "title": "pl",
+      "title": "new year's eve",
       "source": "google_trends",
-      "meta": "200+"
+      "meta": "2000+"
     },
     {
       "title": "MSB: S-400 Uzun Menzilli Hava ve Füze Savunma Sistemleri ülkemizden ayrıldı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Ahmet Türk’ün kızı Mizgin Türk yaşamını yitirdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Milyonlarca araç sahibini ilgilendiriyor: Bakanlık'tan MTV zammı kararı",
       "source": "google_news",
       "meta": ""
     },
@@ -73,7 +63,7 @@
       "meta": ""
     },
     {
-      "title": "Meteorolojiden kuvvetli kar uyarısı. İşte yeni yıla kar altında girecek şehirler",
+      "title": "Ahmet Türk’ün kızı Mizgin Türk yaşamını yitirdi",
       "source": "google_news",
       "meta": ""
     },
@@ -83,7 +73,22 @@
       "meta": ""
     },
     {
-      "title": "Miçotakis'ten telekulak skandalına Türkiye bahanesi: 'Çöküş burada sona ermeli'",
+      "title": "Milyonlarca araç sahibini ilgilendiriyor: Bakanlık'tan MTV zammı kararı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "2026 yılının kelimesi belli oldu! 317 bin kişi oyladı, o kelime seçildi: İşte Türk halkının tercihi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Kars’ta olumsuz hava koşulları nedeniyle eğitime 1 gün ara verildi",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "2 Kilometrelik yolda sona doğru",
       "source": "google_news",
       "meta": ""
     },
@@ -98,32 +103,27 @@
       "meta": ""
     },
     {
-      "title": "Sağlık Bakanlığı'na 29 bin 51 personel alınacak",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
       "title": "Ukrayna'dan ateşkes öncesi saldırı: 10 ölü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "NATO açık açık hedef gösterdi: Savaş dünyanın ötesine taşınıyor!",
+      "title": "İsrail medyasından 'İran' iddiası: 'ABD yeniden saldırılara başlayabilir'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump, Putin'le görüştü: Moskova ateşkese saatler kala Kiev'i vurdu",
+      "title": "Türkiye zirveye yerleşti, Hindistan'da konu Meclis'e taşındı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Husiler: Suudi Arabistan'ın çeşitli bölgelerinde 4 farklı noktayı hedef aldık",
+      "title": "11 yaşında Moğolistan'ın en üst Budist lideri oldu; Çin öfkeli",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "THY’den Airbus’a 10 yeni uçak siparişi! 25 uçağın modeli değişti",
+      "title": "Grok'un eğitiminde Anthropic iddiası: Gizlice kullanıldı",
       "source": "google_news",
       "meta": ""
     },
