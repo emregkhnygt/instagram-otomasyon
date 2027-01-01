@@ -1,64 +1,69 @@
 {
-  "fetched_at": "2026-12-31T21:09:58Z",
+  "fetched_at": "2027-01-01T10:33:15Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "new year countdown",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "takvim",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "yıl",
-      "source": "google_trends",
-      "meta": "500+"
-    },
-    {
-      "title": "yeni yıla geri sayım",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "yeni yil geri sayim",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "первый канал онлайн",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "yılbaşına geri sayım",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "2027 kaç gün kaldı",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "saa",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "mp",
+      "title": "viyana filarmoni orkestrası",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "MİLLİ PİYANGO ÇEKİLİŞİ CANLI İZLE | 2027 Milli Piyango sonuçları ve bilet sorgulama ekranı: Yılbaşı çekilişi başladı, dakika dakika kazanan numaralar ve sıralı tam liste - 1 milyar TL büyük ikramiye ne zaman, saat kaçta çekiliyor? Milli Piyango sonuçları ne z",
+      "title": "1 ocak toplu taşıma ücretsiz mi",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "ramazan ne zaman",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "mirac kandili ne zaman",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "chibuike nwaiwu",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "kızılcık şerbeti",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "virüs",
+      "source": "google_trends",
+      "meta": "500+"
+    },
+    {
+      "title": "el-ittihad",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "ezan",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "cuma namazı",
+      "source": "google_trends",
+      "meta": "10000+"
+    },
+    {
+      "title": "Ünlü isimlerden anlamlı destek: Gazze için Galata Köprüsü'ne akın ettiler",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Son dakika... AK Parti'den kademeli emeklilik iddialarına cevap",
+      "title": "2027 gelir vergisi dilimleri belli oldu",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Emekli zammı teklifi pazartesi veya salı günü Meclis'e sunulacak",
       "source": "google_news",
       "meta": ""
     },
@@ -68,17 +73,22 @@
       "meta": ""
     },
     {
-      "title": "MSB'den yeni S400 açıklaması",
+      "title": "2027 MİLLİ PİYANGO ÇEKİLİŞ SONUÇLARI VE BİLET SORGULAMA EKRANI | 31 Aralık Milli Piyango Sıralı tam listeye göre 1 milyar TL ve Amorti kazandıran numaralar! QR ile Çeyrek-Yarım-Tam bilet sorgulama",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Başkan Erdoğan 2027’nin yol haritasını çizdi! Ekonomi, Terörsüz Türkiye ve 467 ruhu",
+      "title": "MSB: S-400'lerin devredildiği ülke şu aşamada açıklanmayacak",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Resmi Gazete'de yayınlandı: Yurt dışı çıkış harcı, imei kayıt ücreti, Özel İletişim Vergisine yeni zam",
+      "title": "Fon soruşturmasının ardından TBMM’den SMS kararı: Milletvekillerinin verileri silinecek",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Otoyol ve köprü geçiş ücretlerine zam",
       "source": "google_news",
       "meta": ""
     },
@@ -88,42 +98,32 @@
       "meta": ""
     },
     {
-      "title": "Yılbaşı öncesi denetimde şoke eden manzaralar! Zabıta bile isyan etti",
+      "title": "Lütfü Türkkan'a hakaret etti, tazminatı ödeyemeyince 2 otomobili haczedildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İstanbul’un simgeleri kefiye kuşandı: Galata Kulesi ve Kız Kulesi’nden Filistin’e destek",
+      "title": "Gazze yeni yıla bombalarla uyandı: 6 kişi öldü",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İstanbul’da yılbaşı ve Galata Köprüsü’ndeki yürüyüş nedeniyle kapanacak yollar açıklandı",
+      "title": "Trump yeni yıla girmeden bir dizi yasayı onayladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Dışişleri’nden İsrail’in Suriye’deki saldırılarına kınama!",
+      "title": "Hürmüz Boğazı'nda mayın kabusu! İki buçuk saatte 7 tanker alev aldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Küba lideri Diaz-Canel'den ABD'ye \"Boyun eğmeyeceğiz\" mesajı",
+      "title": "Yeni yılda 3 büyük yasak devrede: Yapay zeka, sosyal medya ve sigaraya ağır darbe",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Dünya 2027'ye merhaba diyor! Yeni Zelanda yeni yıla girdi",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Baba Vanga'nın 2027 kehanetinde 4 burcun yüzü gülecek, 1 burç için zor bir yıl başlayacak",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "SPK, yeniden değerlemeye tabi tutarlarda düzenlemeye gitti",
+      "title": "İstanbul enflasyonu Aralık'ta yüzde 1,73 arttı",
       "source": "google_news",
       "meta": ""
     },
