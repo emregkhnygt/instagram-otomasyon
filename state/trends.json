@@ -1,79 +1,84 @@
 {
-  "fetched_at": "2027-01-01T10:33:15Z",
+  "fetched_at": "2027-01-01T21:32:53Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "viyana filarmoni orkestrası",
+      "title": "eşref tek izle 1. bölüm izle",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "amir rrahmani",
+      "source": "google_trends",
+      "meta": "2000+"
+    },
+    {
+      "title": "fernando muslera",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "2 ocak",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "ليدز ضد إيفرتون",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "1 ocak toplu taşıma ücretsiz mi",
+      "title": "2027 kidem tazminat tavan",
       "source": "google_trends",
-      "meta": "1000+"
+      "meta": "200+"
     },
     {
-      "title": "ramazan ne zaman",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "mirac kandili ne zaman",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "chibuike nwaiwu",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "kızılcık şerbeti",
-      "source": "google_trends",
-      "meta": "1000+"
-    },
-    {
-      "title": "virüs",
+      "title": "emine erdoğan",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "el-ittihad",
+      "title": "melek angun",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "leeds united",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "ezan",
+      "title": "göcek tüneli",
       "source": "google_trends",
       "meta": "2000+"
     },
     {
-      "title": "cuma namazı",
-      "source": "google_trends",
-      "meta": "10000+"
-    },
-    {
-      "title": "Ünlü isimlerden anlamlı destek: Gazze için Galata Köprüsü'ne akın ettiler",
+      "title": "Galata'da vitrin bu yıl sönük kaldı: Fidan ve Albayrak katılmadı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2027 gelir vergisi dilimleri belli oldu",
+      "title": "Memur ve emekliye zam takvimi netleşti: Geri sayım başladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Emekli zammı teklifi pazartesi veya salı günü Meclis'e sunulacak",
+      "title": "ABD saldırısı sonrası Çin’den Küba kararı: ABD’yi rahatsız edecek gelişme",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Erzurum'da tur otobüsünün şarampole devrildiği kazada 23 kişi hayatını kaybetti, 26 kişi yaralandı",
+      "title": "İyi Partili Çömez ev hapsindeki Fatma Betül Sayan Kaya’nın alışveriş yaptığını iddia ettiği fotoğrafları paylaştı; Başsavcılık'tan açıklama!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "2027 MİLLİ PİYANGO ÇEKİLİŞ SONUÇLARI VE BİLET SORGULAMA EKRANI | 31 Aralık Milli Piyango Sıralı tam listeye göre 1 milyar TL ve Amorti kazandıran numaralar! QR ile Çeyrek-Yarım-Tam bilet sorgulama",
+      "title": "Emeklileri ilgilendiriyor: Mehmet Şimşek'ten dikkat çeken açıklama",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Erzurum'daki otobüs kazasında yeni gelişme: Yaralı şoför hakkında karar verildi! Hayatını kaybedenlere son veda",
       "source": "google_news",
       "meta": ""
     },
@@ -83,42 +88,37 @@
       "meta": ""
     },
     {
-      "title": "Fon soruşturmasının ardından TBMM’den SMS kararı: Milletvekillerinin verileri silinecek",
+      "title": "İddia bomba! Tarih belli oldu, Besim Dutlulu AK Parti'ye geçiyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Otoyol ve köprü geçiş ücretlerine zam",
+      "title": "Şırnak Valisi Murat Sefa Demiryürek’in X hesabına erişim engeli!",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "81 ilde alarm... Bakan Çiftçi'den valilere yılbaşı talimatı",
+      "title": "Van'ın Muradiye ilçesinde okullar bir hafta tatil edildi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Lütfü Türkkan'a hakaret etti, tazminatı ödeyemeyince 2 otomobili haczedildi",
+      "title": "Trump, Türkiye'ye ver verilmeyen Doğu Akdeniz yasa tasarısını imzaladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Gazze yeni yıla bombalarla uyandı: 6 kişi öldü",
+      "title": "ABD basını: Trump İran'da yeni askeri hamle düşünüyor",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump yeni yıla girmeden bir dizi yasayı onayladı",
+      "title": "Almanya'da yılbaşı kutlamalarında 2 kişi öldü, çok sayıda kişi yaralandı | Dış Haberler",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Hürmüz Boğazı'nda mayın kabusu! İki buçuk saatte 7 tanker alev aldı",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Yeni yılda 3 büyük yasak devrede: Yapay zeka, sosyal medya ve sigaraya ağır darbe",
+      "title": "Siber saldırılar ABD'yi alarma geçirdi! 5 eyalette OHAL ilan edildi",
       "source": "google_news",
       "meta": ""
     },
@@ -128,29 +128,29 @@
       "meta": ""
     },
     {
-      "title": "Ediz Gürel",
+      "title": "Yılbaşı",
       "source": "wikipedia",
-      "meta": "6.960 görüntülenme"
+      "meta": "10.028 görüntülenme"
     },
     {
-      "title": "Cem Sultan",
+      "title": "Necati Akpınar",
       "source": "wikipedia",
-      "meta": "6.957 görüntülenme"
+      "meta": "8.947 görüntülenme"
     },
     {
-      "title": "Ahmet Türk",
+      "title": "Serdar Ortaç",
       "source": "wikipedia",
-      "meta": "4.293 görüntülenme"
+      "meta": "7.381 görüntülenme"
     },
     {
-      "title": "II. Mehmed",
+      "title": "Seda Sayan",
       "source": "wikipedia",
-      "meta": "3.396 görüntülenme"
+      "meta": "6.504 görüntülenme"
     },
     {
-      "title": "Eskipazar",
+      "title": "Burak Sevinç",
       "source": "wikipedia",
-      "meta": "3.239 görüntülenme"
+      "meta": "6.019 görüntülenme"
     }
   ]
 }
