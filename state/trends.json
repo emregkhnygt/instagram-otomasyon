@@ -1,79 +1,69 @@
 {
-  "fetched_at": "2027-01-01T21:32:53Z",
+  "fetched_at": "2027-01-02T09:49:12Z",
   "geo": "TR",
   "signals": [
     {
-      "title": "eşref tek izle 1. bölüm izle",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "amir rrahmani",
-      "source": "google_trends",
-      "meta": "2000+"
-    },
-    {
-      "title": "fernando muslera",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "2 ocak",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "ليدز ضد إيفرتون",
-      "source": "google_trends",
-      "meta": "100+"
-    },
-    {
-      "title": "2027 kidem tazminat tavan",
-      "source": "google_trends",
-      "meta": "200+"
-    },
-    {
-      "title": "emine erdoğan",
+      "title": "van bommel",
       "source": "google_trends",
       "meta": "500+"
     },
     {
-      "title": "melek angun",
+      "title": "abdellah ouazane",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "mert müldür",
+      "source": "google_trends",
+      "meta": "200+"
+    },
+    {
+      "title": "kerbela",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "bir milyar",
       "source": "google_trends",
       "meta": "100+"
     },
     {
-      "title": "leeds united",
+      "title": "sağlık bakanlığı kura sonuçları",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "100+"
     },
     {
-      "title": "göcek tüneli",
+      "title": "süper kupa maçları",
       "source": "google_trends",
-      "meta": "2000+"
+      "meta": "1000+"
     },
     {
-      "title": "Galata'da vitrin bu yıl sönük kaldı: Fidan ve Albayrak katılmadı",
+      "title": "zubimendi",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "nasr suresi",
+      "source": "google_trends",
+      "meta": "1000+"
+    },
+    {
+      "title": "yarış",
+      "source": "google_trends",
+      "meta": "100+"
+    },
+    {
+      "title": "ABD ve İsrail, İran'a saldırdı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Memur ve emekliye zam takvimi netleşti: Geri sayım başladı",
+      "title": "Emekli maaşlarını noktası virgülüne hesapladı: Emeklinin beklediği zam detayını verdi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ABD saldırısı sonrası Çin’den Küba kararı: ABD’yi rahatsız edecek gelişme",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "İyi Partili Çömez ev hapsindeki Fatma Betül Sayan Kaya’nın alışveriş yaptığını iddia ettiği fotoğrafları paylaştı; Başsavcılık'tan açıklama!",
-      "source": "google_news",
-      "meta": ""
-    },
-    {
-      "title": "Emeklileri ilgilendiriyor: Mehmet Şimşek'ten dikkat çeken açıklama",
+      "title": "MTV’ye rekor zam geldi: 2027’de hangi araç sahibi ne kadar ödeyecek? İşte motor motor yeni vergi tarifesi",
       "source": "google_news",
       "meta": ""
     },
@@ -83,74 +73,84 @@
       "meta": ""
     },
     {
-      "title": "MSB: S-400'lerin devredildiği ülke şu aşamada açıklanmayacak",
+      "title": "Galata'da vitrin bu yıl sönük kaldı: Fidan ve Albayrak katılmadı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İddia bomba! Tarih belli oldu, Besim Dutlulu AK Parti'ye geçiyor",
+      "title": "Aşure götürdüğü komşusunu öldürdü: Kadına ağırlaştırılmış müebbet istemi",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Şırnak Valisi Murat Sefa Demiryürek’in X hesabına erişim engeli!",
+      "title": "Meclis’in yeni yıl gündemi: Emekli zammı, fon düzenlemesi, Hal Kanunu ve nafaka...",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Van'ın Muradiye ilçesinde okullar bir hafta tatil edildi",
+      "title": "'SGK'dan evrak getirdik' deyip imza aldılar: 40,5 milyon liralık senet şoku",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Trump, Türkiye'ye ver verilmeyen Doğu Akdeniz yasa tasarısını imzaladı",
+      "title": "'Artık canıma tak etti' demişti... Anıl öğretmenden acı haber geldi, geriye bu son sözler kaldı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "ABD basını: Trump İran'da yeni askeri hamle düşünüyor",
+      "title": "İYİ Partili Çömez, 'Sayan Kaya AVM'ye mi gitti?' diye sordu; başsavcılık yalanladı",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Almanya'da yılbaşı kutlamalarında 2 kişi öldü, çok sayıda kişi yaralandı | Dış Haberler",
+      "title": "Trump saldırının sebebini açıkladı: 'Uyuşturucuyla şehirleri vuracaklardı'",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "Siber saldırılar ABD'yi alarma geçirdi! 5 eyalette OHAL ilan edildi",
+      "title": "Orta Doğu'da yayılan ateş! İran körfez ülkelerine saldırıyor: HSS'ler devrede",
       "source": "google_news",
       "meta": ""
     },
     {
-      "title": "İstanbul enflasyonu Aralık'ta yüzde 1,73 arttı",
+      "title": "ABD-İsrail, İran'a saldırdı, Irak hava sahasını kapattı! ABD'nin Bağdat Büyükelçiliği'ne İHA saldırısı düzenlendi",
       "source": "google_news",
       "meta": ""
+    },
+    {
+      "title": "Ankara-Tahran hattında kritik trafik! Hande Fırat, CNN TÜRK'te anlattı",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Bloomberg analizi: Savaş tırmanırsa petrol 130 doları görebilir",
+      "source": "google_news",
+      "meta": ""
+    },
+    {
+      "title": "Hamal (dizi)",
+      "source": "wikipedia",
+      "meta": "11.832 görüntülenme"
+    },
+    {
+      "title": "Oktay Kaynarca",
+      "source": "wikipedia",
+      "meta": "5.975 görüntülenme"
+    },
+    {
+      "title": "Emel Sayın",
+      "source": "wikipedia",
+      "meta": "5.921 görüntülenme"
+    },
+    {
+      "title": "Kâzım Koyuncu",
+      "source": "wikipedia",
+      "meta": "4.705 görüntülenme"
     },
     {
       "title": "Yılbaşı",
       "source": "wikipedia",
-      "meta": "10.028 görüntülenme"
-    },
-    {
-      "title": "Necati Akpınar",
-      "source": "wikipedia",
-      "meta": "8.947 görüntülenme"
-    },
-    {
-      "title": "Serdar Ortaç",
-      "source": "wikipedia",
-      "meta": "7.381 görüntülenme"
-    },
-    {
-      "title": "Seda Sayan",
-      "source": "wikipedia",
-      "meta": "6.504 görüntülenme"
-    },
-    {
-      "title": "Burak Sevinç",
-      "source": "wikipedia",
-      "meta": "6.019 görüntülenme"
+      "meta": "4.398 görüntülenme"
     }
   ]
 }
